@@ -42,9 +42,6 @@ namespace Undercooked.Managers
             LevelData lv8 = Resources.Load<LevelData>("Levels/Level8");
             LevelData lv9 = Resources.Load<LevelData>("Levels/Level9");
             LevelData lv10 = Resources.Load<LevelData>("Levels/Level10");
-            //LevelData lvBase = (LevelData)Resources.Load("Data/LevelSample.asset");
-            //lvBase.levelIndex = 0;  
-            //lvBase.levelName = "Treino";
             this.levels[0] = lvTreino;
             this.levels[1] = lv1;
             this.levels[2] = lv2;
@@ -58,22 +55,6 @@ namespace Undercooked.Managers
             this.levels[10] = lv10;
             this.levels[11] = lvTreino;
         }
-        /*
-                private void Awake()
-                {
-
-                    // start of new code
-                    if (_instance != null)
-                    {
-                        Destroy(gameObject);
-                        return;
-                    }
-                    // end of new code
-
-                    _instance = this;
-                    DontDestroyOnLoad(gameObject);
-                }
-        */
         public static LevelManager GetInstance()
         {
             if (!_instance)

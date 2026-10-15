@@ -67,17 +67,9 @@ namespace Undercooked
 
         public void writeLine(string text)
         {
-            //  Debug.Log(">>writeLine>>>>>>>");
-            //#if !UNITY_WEBGL
             TextWriter writer = new StreamWriter(this.filename, true);
             writer.WriteLine(text);
             writer.Close();
-            /*#endif
-            #if UNITY_WEBGL && !UNITY_EDITOR
-                        this.writeLineInWeb(text);
-                        this.SyncFS();
-            #endif
-             */
         }
 
         [System.Obsolete]

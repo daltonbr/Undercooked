@@ -31,18 +31,15 @@ public class DatabaseToCsv : ScriptableObject
 
     [SerializeField] public FileManager fileRecord;
     [SerializeField] public FileManager filePanas;
-    //[SerializeField] public FileManager fileSam;
 
     public static DatabaseToCsv _instance;
 
     private void Awake()
     {
-        // string fil1 = @"C:\Users\mariu\
         this._timestamp = this.GetTimestamp(DateTime.Now);
         this._basepath = @Application.dataPath + "/results/" + this._timestamp + "";
         this.fileRecord = new FileManager(this._basepath + "_levels.csv");
         this.filePanas = new FileManager(this._basepath + "_panas.csv");
-        // this.fileSam = new FileManager(this._basepath + "_sam.csv");
 
         this._assistant = CreateInstance<AssistentModel>();
     }

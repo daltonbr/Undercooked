@@ -48,16 +48,6 @@ namespace Undercooked.Managers
                 OnScoreUpdate?.Invoke(_score, _score - previous);
             }
         }
-        /*
-                public int TimeRemaining
-                {
-                    get => TimeRemaining;
-                    private set
-                    {
-                        TimeRemaining = value;
-                        OnCountdownTick?.Invoke(TimeRemaining);
-                    }
-                }*/
 
         public static LevelData LevelData => Instance.level1;
 
@@ -110,32 +100,6 @@ namespace Undercooked.Managers
             await StartLevelAsync(currentLevel);
         }
 
-        //    private bool _userPressedStart;
-        /*    
-        private async Task StartMainMenuAsync()
-        {
-            await Task.Delay(1000);
-            cameraManager.SwitchDollyCamera();
-            
-            // activate MenuControls
-            inputController.EnableMenuControls();
-        //    inputController.OnStartPressedAtMenu += HandleStartAtMenu;
-            
-           /* while (_userPressedStart == false)
-            {
-                await Task.Delay(1000);
-            }
-
-           // MenuPanelUI.InitialMenuSetActive(false);
-            //inputController.OnStartPressedAtMenu -= HandleStartAtMenu;
-        }
-        */
-        /*
-            private void HandleStartAtMenu()
-            {
-                _userPressedStart = true;
-            }
-        */
 
         private async Task StartLevelAsync(LevelData levelData)
         {
@@ -231,14 +195,6 @@ namespace Undercooked.Managers
 
         private void HandlePlateDropped(Plate plate)
         {
-            /*
-                    if (plate.IsEmpty() || plate.IsClean == false)
-                    {
-                        Debug.Log("[HandlePlateDropped] 1 ");
-                        plate.RemoveAllIngredients();
-                        StartCoroutine(ReturnPlateDirty(plate));
-                        return;
-                    }    */
             orderManager.CheckIngredientsMatchOrder(plate.Ingredients);
             plate.RemoveAllIngredients();
             StartCoroutine(ReturnPlateDirty(plate));
