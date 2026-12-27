@@ -55,6 +55,7 @@ namespace Undercooked
             if (this.nextPanel == null)
             {
                 DatabaseToCsv.GetInstance().writeFooterPanas();
+                DatabaseToCsv.GetInstance().DownloadResults();
                 LevelManager.GetInstance().LoadMenuScene();
             }
             else

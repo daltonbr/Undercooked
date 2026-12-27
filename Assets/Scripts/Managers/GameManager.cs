@@ -91,7 +91,9 @@ namespace Undercooked.Managers
             cameraManager.SwitchDollyCamera();
 
             // MenuPanelUI.InitialMenuSetActive(true);
-            await Task.Delay(3000);
+            Debug.Log($"[CamDebug] GameLoop antes do Task.Delay(3000) t={Time.realtimeSinceStartup:F1}s");
+            await Awaitable.WaitForSecondsAsync(3f);
+            Debug.Log($"[CamDebug] GameLoop depois do Task.Delay(3000) t={Time.realtimeSinceStartup:F1}s");
             //await StartMainMenuAsync();  // maybe move this out to Start()
             LevelData currentLevel = LevelManager.GetInstance().getCurrentLevel();
             Debug.Log("----------------------------");
@@ -109,6 +111,7 @@ namespace Undercooked.Managers
             textPhaseName.text = levelData.levelName;
 
             cameraManager.FocusFirstPlayer();
+            Debug.Log($"[CamDebug] StartLevelAsync depois de FocusFirstPlayer t={Time.realtimeSinceStartup:F1}s");
 
             Score = 0;
             TimeRemaining = levelData.durationTime;

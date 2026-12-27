@@ -13,7 +13,7 @@ namespace Undercooked
         {
             this._timestamp = this.GetTimestamp(DateTime.Now);
 
-            this._basename = Application.dataPath + "/results/" + this._timestamp + "";
+            this._basename = DataExport.ResultsFolder() + this._timestamp;
 
             fileHandler = new FileManager(this._basename + "_logFile.txt");
 

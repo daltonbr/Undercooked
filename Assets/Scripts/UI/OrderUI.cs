@@ -196,7 +196,7 @@ namespace Undercooked.UI
                     .JoinTransition()
                     .anchoredPositionTransition_X(0, 0.15f)
                     .JoinTransition();
-                await Task.Delay(ShakeIntervalTimeMs);
+                await Awaitable.WaitForSecondsAsync(ShakeIntervalTimeMs / 1000f);
             }
 
             basePanel.anchoredPositionTransition_X(0, 0.15f);
@@ -223,13 +223,13 @@ namespace Undercooked.UI
                 .localRotationTransition(Quaternion.identity, .1f);
             
             _uiMaterial.colorTransition(colorProperty, flickerColor, minorDelaySeconds);
-            await Task.Delay(minorDelayMs);
+            await Awaitable.WaitForSecondsAsync(minorDelaySeconds);
             _uiMaterial.colorTransition(colorProperty, Color.white, minorDelaySeconds);
-            await Task.Delay(minorDelayMs);
+            await Awaitable.WaitForSecondsAsync(minorDelaySeconds);
             _uiMaterial.colorTransition(colorProperty, flickerColor, minorDelaySeconds);
-            await Task.Delay(minorDelayMs);
+            await Awaitable.WaitForSecondsAsync(minorDelaySeconds);
             _uiMaterial.colorTransition(colorProperty, Color.white, minorDelaySeconds);
-            await Task.Delay(minorDelayMs);
+            await Awaitable.WaitForSecondsAsync(minorDelaySeconds);
 
             if (audioClip != null)
             {

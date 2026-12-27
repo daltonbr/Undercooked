@@ -37,7 +37,7 @@ public class DatabaseToCsv : ScriptableObject
     private void Awake()
     {
         this._timestamp = this.GetTimestamp(DateTime.Now);
-        this._basepath = @Application.dataPath + "/results/" + this._timestamp + "";
+        this._basepath = DataExport.ResultsFolder() + this._timestamp;
         this.fileRecord = new FileManager(this._basepath + "_levels.csv");
         this.filePanas = new FileManager(this._basepath + "_panas.csv");
 
@@ -176,11 +176,27 @@ public class DatabaseToCsv : ScriptableObject
             textQuestion += currentAnswers[i].question + ";" + currentAnswers[i].answerIndex + ";";
         }
         this.filePanas.writeLine(textQuestion);
+        this.Persist();
     }
 
     public void writeFooterPanas()
     {
         this.filePanas.writeLine(";;;;;;;;;;");
+        this.Persist();
+    }
+
+    // Keeps the CSVs in browser storage (WebGL) right after each write.
+    private void Persist()
+    {
+        this.fileRecord.FlushToStorage();
+        this.filePanas.FlushToStorage();
+    }
+
+    // Offers this session's CSVs for download. Called at the end of the session.
+    public void DownloadResults()
+    {
+        DataExport.DownloadFile(this.fileRecord.FilePath);
+        DataExport.DownloadFile(this.filePanas.FilePath);
     }
 
     // Writers
@@ -235,6 +251,7 @@ public class DatabaseToCsv : ScriptableObject
     {
         this.writeHeader();
         this.writeLines();
+        this.Persist();
     }
 
     // Handlers

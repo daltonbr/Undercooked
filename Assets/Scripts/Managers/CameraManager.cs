@@ -1,4 +1,5 @@
-using Cinemachine;
+
+using System.Collections;
 using Lean.Transition;
 using Undercooked.Player;
 using UnityEngine;
@@ -8,9 +9,9 @@ namespace Undercooked.Managers
 {
     public class CameraManager : MonoBehaviour
     {
-        [SerializeField] private CinemachineVirtualCamera virtualCamera1;
-        [SerializeField] private CinemachineVirtualCamera virtualCamera2;
-        [SerializeField] private CinemachineVirtualCamera dollyCamera;
+        [SerializeField] private Unity.Cinemachine.CinemachineVirtualCamera virtualCamera1;
+        [SerializeField] private Unity.Cinemachine.CinemachineVirtualCamera virtualCamera2;
+        [SerializeField] private Unity.Cinemachine.CinemachineVirtualCamera dollyCamera;
         [SerializeField] private Transform dollyCameraTarget;
 
         private const float TransitionDelayInSeconds = 0.75f;
@@ -35,8 +36,28 @@ namespace Undercooked.Managers
                 _particleSystemTransform.position = _avatar1.position;
         }
 
+        // TEMP DEBUG [CamDebug]: remover depois da investigação do bug da câmera.
+        private void Start()
+        {
+            StartCoroutine(LogCameraStateForDebug());
+        }
+
+        // TEMP DEBUG [CamDebug]: registra o estado das câmeras a cada segundo durante 30 s.
+        private IEnumerator LogCameraStateForDebug()
+        {
+            for (int i = 0; i < 30; i++)
+            {
+                var brain = Camera.main != null ? Camera.main.GetComponent<Unity.Cinemachine.CinemachineBrain>() : null;
+                var live = brain != null && brain.ActiveVirtualCamera != null ? brain.ActiveVirtualCamera.Name : "none";
+                var blending = brain != null && brain.IsBlending;
+                Debug.Log($"[CamDebug] t={Time.realtimeSinceStartup:F1}s timeScale={Time.timeScale} live={live} blending={blending} vcam1={virtualCamera1.gameObject.activeInHierarchy} vcam2={virtualCamera2.gameObject.activeInHierarchy} dolly={dollyCamera.gameObject.activeInHierarchy} dollyTarget={dollyCameraTarget.gameObject.activeInHierarchy}");
+                yield return new WaitForSecondsRealtime(1f);
+            }
+        }
+
         public void FocusFirstPlayer()
         {
+            Debug.Log($"[CamDebug] FocusFirstPlayer chamado t={Time.realtimeSinceStartup:F1}s timeScale={Time.timeScale}");
             SwitchFocus(InputController.PlayerControllerIndex.First);
         }
 
@@ -74,6 +95,7 @@ namespace Undercooked.Managers
         internal void SwitchDollyCamera()
         {
             _lastActivatedPlayerController = InputController.PlayerControllerIndex.None;
+            Debug.Log($"[CamDebug] SwitchDollyCamera chamado t={Time.realtimeSinceStartup:F1}s");
             
             virtualCamera1.gameObject.SetActive(false);
             virtualCamera2.gameObject.SetActive(false);

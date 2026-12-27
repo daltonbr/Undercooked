@@ -142,9 +142,12 @@ namespace Undercooked.Requests
      
 
             if (!isAwake) { // I'm sleeping
-                assistentActions.BoringOperation(); 
-    
+                // Must be set BEFORE BoringOperation(): it calls setIsIdle(true) -> SaveRequestInData(),
+                // which logs _currentAssistantResponse. Setting it afterwards logged the previous
+                // request's face (bug found in the 2024 pilot data: "Was Realized" = sleep now AND before).
                 this._currentAssistantResponse =  ResponseType.Sleepy;
+
+                assistentActions.BoringOperation();
 
                 return;
             }

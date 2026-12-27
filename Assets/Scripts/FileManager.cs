@@ -11,6 +11,8 @@ namespace Undercooked
         private static extern void JS_FileSystem_Sync();
         private string filename = "";
 
+        public string FilePath => filename;
+
         public FileManager(string _filename)
         {
             this.filename = _filename;
@@ -80,6 +82,14 @@ namespace Undercooked
 
             Debug.Log("SyncFS called - part 2.");
             JS_FileSystem_Sync();
+        }
+
+        // WebGL only: copies the in-memory file system to IndexedDB, so the data survives a page reload.
+        public void FlushToStorage()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            JS_FileSystem_Sync();
+#endif
         }
 
         public TextWriter getWriter()

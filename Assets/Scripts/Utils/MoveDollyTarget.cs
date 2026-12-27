@@ -36,7 +36,7 @@ namespace Undercooked.Utils
                     .JoinTransition()
                     .positionTransition_X(-deltaX, oscillationDuration, LeanEase.Smooth);
             
-                await Task.Delay((int)oscillationDuration * 1000 * 2);   
+                await Awaitable.WaitForSecondsAsync((int)oscillationDuration * 2f);
             }
         }
 

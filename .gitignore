@@ -35,3 +35,6 @@ sysinfo.txt
 .idea/
 Assets/Results/*
 
+
+# Web/desktop build output (regenerated, not versioned)
+/dist/

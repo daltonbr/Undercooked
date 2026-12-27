@@ -22,9 +22,16 @@ namespace Undercooked.UI
             string textToDisplay, Color outlineColor, float timeToDisplayInSeconds = 2f)
         {
 
+            // The static reference can point to a destroyed text from a previous scene.
+            if (_text == null)
+            {
+                Debug.LogWarning("[NotificationUI] Text reference was destroyed; looking it up again.");
+                _text = FindAnyObjectByType<NotificationUI>()?.GetComponentInChildren<TextMeshProUGUI>(true);
+            }
+
             _text.text = textToDisplay;
             _text.outlineColor = outlineColor;
-            await Task.Delay((int)(timeToDisplayInSeconds * 1000f));
+            await Awaitable.WaitForSecondsAsync(timeToDisplayInSeconds);
             _text.text = string.Empty;
         }
     }
