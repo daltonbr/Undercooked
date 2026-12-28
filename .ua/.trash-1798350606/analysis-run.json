@@ -1,0 +1,17 @@
+{
+  "runId": "faea59e4-4a2a-469f-92f0-859007ae45cf",
+  "projectRoot": "C:\\Users\\CabeloFr\\Desktop\\code\\letscook\\LetCook",
+  "inputIdentity": "69464d19627fe5f7996cf7a4323b381e7ea06a54b63ecae7b9add13886abbc59",
+  "configuration": {
+    "outputLanguage": "pt-BR",
+    "exclude": "",
+    "review": false,
+    "mode": "full"
+  },
+  "context": {
+    "configurationFile": "C:\\Users\\CabeloFr\\Desktop\\code\\letscook\\LetCook\\.ua\\intermediate\\analysis-config.json"
+  },
+  "selectionDigest": "5e5ffa46fe07ba4a1fcb20ae3130933863d0a7eb3b6d276c89cdaa5b23a6e0ad",
+  "manifestFile": "batches.json",
+  "manifestDigest": "f700a36e02caf0974e4704f1867fa88bcea390b0e174f52383abeecf19cc3ddb"
+}

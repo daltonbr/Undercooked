@@ -1,0 +1,598 @@
+{
+  "scriptCompleted": true,
+  "contentDigest": "0955d29d81086996fc461e0a4aad7bd5b000f65ae9f696dfccec077a73d443c8",
+  "excludePatterns": [],
+  "excludeAnalysisData": true,
+  "files": [
+    {
+      "path": ".vsconfig",
+      "language": "unknown",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/2D Atlas Speechbubbles Alphabet Numbers/Assets/Scenes/Example_Demo_SceneSettings.lighting",
+      "language": "lighting",
+      "sizeLines": 64,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Art/Animations/BodyExceptHandsAvatarMask.mask",
+      "language": "mask",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Art/Animations/HandsAvatarMask.mask",
+      "language": "mask",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Art/Fonts/Boogaloo/OFL.txt",
+      "language": "txt",
+      "sizeLines": 94,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "Assets/EmojiGridHandler.cs",
+      "language": "csharp",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Fonts/Roboto/LICENSE.txt",
+      "language": "txt",
+      "sizeLines": 202,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "Assets/LastScoreController.cs",
+      "language": "csharp",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "language": "csharp",
+      "sizeLines": 163,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Appliances/CookingPot.cs",
+      "language": "csharp",
+      "sizeLines": 532,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Appliances/Countertop.cs",
+      "language": "csharp",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Appliances/DeliverCountertop.cs",
+      "language": "csharp",
+      "sizeLines": 59,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Appliances/DishTray.cs",
+      "language": "csharp",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Appliances/Extinguisher.cs",
+      "language": "csharp",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Appliances/Hob.cs",
+      "language": "csharp",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Appliances/IngredientCrate.cs",
+      "language": "csharp",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Appliances/Plate.cs",
+      "language": "csharp",
+      "sizeLines": 246,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Appliances/Sink.cs",
+      "language": "csharp",
+      "sizeLines": 154,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Appliances/Trash.cs",
+      "language": "csharp",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/AssistentModel.cs",
+      "language": "csharp",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/CharacterSelection.cs",
+      "language": "csharp",
+      "sizeLines": 155,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/DataExport.cs",
+      "language": "csharp",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/DatabaseToCsv.cs",
+      "language": "csharp",
+      "sizeLines": 340,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/DebugUndercooked.cs",
+      "language": "csharp",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/DialogueSystem.cs",
+      "language": "csharp",
+      "sizeLines": 158,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/FileManager.cs",
+      "language": "csharp",
+      "sizeLines": 100,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/LoadCharacter.cs",
+      "language": "csharp",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/LogToFile.cs",
+      "language": "csharp",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/LookAndRotate.cs",
+      "language": "csharp",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Managers/CameraManager.cs",
+      "language": "csharp",
+      "sizeLines": 114,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Managers/GameManager.cs",
+      "language": "csharp",
+      "sizeLines": 252,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Managers/LevelManager.cs",
+      "language": "csharp",
+      "sizeLines": 178,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Managers/OrderManager.cs",
+      "language": "csharp",
+      "sizeLines": 194,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Managers/PanasUI.cs",
+      "language": "csharp",
+      "sizeLines": 79,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Managers/SoftGameManager.cs",
+      "language": "csharp",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Managers/TutorialManager.cs",
+      "language": "csharp",
+      "sizeLines": 284,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Model/FaceData.cs",
+      "language": "csharp",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Model/IPickable.cs",
+      "language": "csharp",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Model/Ingredient.cs",
+      "language": "csharp",
+      "sizeLines": 102,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Model/IngredientStatus.cs",
+      "language": "csharp",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Model/IngredientType.cs",
+      "language": "csharp",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Model/Interactable.cs",
+      "language": "csharp",
+      "sizeLines": 104,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Model/Order.cs",
+      "language": "csharp",
+      "sizeLines": 114,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Model/PersonalityType.cs",
+      "language": "csharp",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Model/Request.cs",
+      "language": "csharp",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Model/RequestType.cs",
+      "language": "csharp",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Model/ResponseType.cs",
+      "language": "csharp",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Player/AssistantController.cs",
+      "language": "csharp",
+      "sizeLines": 91,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Player/BemMalHandler.cs",
+      "language": "csharp",
+      "sizeLines": 52,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Player/InputController.cs",
+      "language": "csharp",
+      "sizeLines": 188,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Player/InteractableController.cs",
+      "language": "csharp",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Player/PlayerController.cs",
+      "language": "csharp",
+      "sizeLines": 632,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Player/SamHandler.cs",
+      "language": "csharp",
+      "sizeLines": 81,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Player/TutorialHandler.cs",
+      "language": "csharp",
+      "sizeLines": 101,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Requests/ChangeFace.cs",
+      "language": "csharp",
+      "sizeLines": 81,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Requests/FollowAssistent.cs",
+      "language": "csharp",
+      "sizeLines": 287,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Requests/PathForActions.cs",
+      "language": "csharp",
+      "sizeLines": 579,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Requests/RequestController.cs",
+      "language": "csharp",
+      "sizeLines": 178,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Requests/RequestMade.cs",
+      "language": "csharp",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/UI/CountdownUI.cs",
+      "language": "csharp",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/UI/DeliverCountertopUI.cs",
+      "language": "csharp",
+      "sizeLines": 70,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/UI/FollowTarget.cs",
+      "language": "csharp",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/UI/MenuPanelUI.cs",
+      "language": "csharp",
+      "sizeLines": 411,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/UI/NotificationUI.cs",
+      "language": "csharp",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/UI/OrderUI.cs",
+      "language": "csharp",
+      "sizeLines": 250,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/UI/OrdersPanelUI.cs",
+      "language": "csharp",
+      "sizeLines": 88,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/UI/ScoreUI.cs",
+      "language": "csharp",
+      "sizeLines": 97,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/UI/VersionInfo.cs",
+      "language": "csharp",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Undercooked.asmdef",
+      "language": "asmdef",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Utils/MoveDollyTarget.cs",
+      "language": "csharp",
+      "sizeLines": 44,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs",
+      "language": "csharp",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Settings/New Lighting Settings.lighting",
+      "language": "lighting",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Settings/Undercooked.inputactions",
+      "language": "inputactions",
+      "sizeLines": 838,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Shaders/Flames.shadergraph",
+      "language": "shadergraph",
+      "sizeLines": 4601,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Shaders/Highlight.shadergraph",
+      "language": "shadergraph",
+      "sizeLines": 1787,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Shaders/HighlightFlame.shadergraph",
+      "language": "shadergraph",
+      "sizeLines": 3151,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Shaders/ScrollingTexture.shadergraph",
+      "language": "shadergraph",
+      "sizeLines": 1513,
+      "fileCategory": "code"
+    },
+    {
+      "path": "Assets/Shaders/SwingFlames.shadergraph",
+      "language": "shadergraph",
+      "sizeLines": 7101,
+      "fileCategory": "code"
+    },
+    {
+      "path": "License.txt",
+      "language": "txt",
+      "sizeLines": 19,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "Packages/manifest.json",
+      "language": "json",
+      "sizeLines": 55,
+      "fileCategory": "config"
+    },
+    {
+      "path": "Packages/packages-lock.json",
+      "language": "json",
+      "sizeLines": 564,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ProjectSettings/BurstAotSettings_StandaloneWindows.json",
+      "language": "json",
+      "sizeLines": 17,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ProjectSettings/BurstAotSettings_WebGL.json",
+      "language": "json",
+      "sizeLines": 14,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ProjectSettings/CommonBurstAotSettings.json",
+      "language": "json",
+      "sizeLines": 6,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ProjectSettings/Packages/com.unity.probuilder/Settings.json",
+      "language": "json",
+      "sizeLines": 150,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "language": "txt",
+      "sizeLines": 2,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ProjectSettings/SceneTemplateSettings.json",
+      "language": "json",
+      "sizeLines": 125,
+      "fileCategory": "config"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 198,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/contexto/README.md",
+      "language": "markdown",
+      "sizeLines": 17,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/contexto/contexto.md",
+      "language": "markdown",
+      "sizeLines": 101,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/contexto/dead-code.md",
+      "language": "markdown",
+      "sizeLines": 70,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/contexto/plano-distribuicao.md",
+      "language": "markdown",
+      "sizeLines": 147,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/contexto/pontos-de-atencao.md",
+      "language": "markdown",
+      "sizeLines": 74,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "scripts/publish-web.sh",
+      "language": "shell",
+      "sizeLines": 40,
+      "fileCategory": "script"
+    }
+  ],
+  "totalFiles": 94,
+  "filteredByIgnore": 2630,
+  "estimatedComplexity": "moderate",
+  "failures": [],
+  "stats": {
+    "filesScanned": 94,
+    "byCategory": {
+      "code": 76,
+      "docs": 10,
+      "config": 7,
+      "script": 1
+    },
+    "byLanguage": {
+      "unknown": 1,
+      "lighting": 2,
+      "mask": 2,
+      "txt": 4,
+      "csharp": 64,
+      "asmdef": 1,
+      "inputactions": 1,
+      "shadergraph": 5,
+      "json": 7,
+      "markdown": 6,
+      "shell": 1
+    }
+  }
+}

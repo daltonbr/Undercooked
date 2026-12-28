@@ -1,0 +1,8 @@
+﻿<Solution>
+  <Project Path="LeanGUI.csproj" />
+  <Project Path="Undercooked.csproj" />
+  <Project Path="LeanTransition.csproj" />
+  <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="LeanCommon.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+</Solution>

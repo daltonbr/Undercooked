@@ -1,0 +1,1582 @@
+{
+  "nodes": [
+    {
+      "id": "file:Assets/Scripts/Managers/CameraManager.cs",
+      "type": "file",
+      "name": "CameraManager.cs",
+      "filePath": "Assets/Scripts/Managers/CameraManager.cs",
+      "summary": "Controla as câmeras Cinemachine da fase (foco no avatar e dolly de apresentação) e o efeito de estrela que acompanha a transição. Contém logs temporários [CamDebug] para investigar um bug de câmera.",
+      "tags": [
+        "camera",
+        "cinemachine",
+        "manager",
+        "debug"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Managers/CameraManager.cs:CameraManager",
+      "type": "class",
+      "name": "CameraManager",
+      "filePath": "Assets/Scripts/Managers/CameraManager.cs",
+      "lineRange": [
+        10,
+        113
+      ],
+      "summary": "Alterna entre as câmeras virtuais do jogador e a dolly camera, movendo o ParticleSystem de destaque.",
+      "tags": [
+        "camera",
+        "cinemachine",
+        "component"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/CameraManager.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/Managers/CameraManager.cs",
+      "lineRange": [
+        25,
+        37
+      ],
+      "summary": "Valida referências, liga o efeito de estrela e guarda os transforms seguidos pelas câmeras virtuais.",
+      "tags": [
+        "inicializacao",
+        "camera",
+        "unity-lifecycle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/CameraManager.cs:LogCameraStateForDebug",
+      "type": "function",
+      "name": "LogCameraStateForDebug",
+      "filePath": "Assets/Scripts/Managers/CameraManager.cs",
+      "lineRange": [
+        46,
+        56
+      ],
+      "summary": "Coroutine temporária que registra o estado das câmeras a cada segundo durante 30 s.",
+      "tags": [
+        "debug",
+        "coroutine",
+        "camera"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/CameraManager.cs:FocusFirstPlayer",
+      "type": "function",
+      "name": "FocusFirstPlayer",
+      "filePath": "Assets/Scripts/Managers/CameraManager.cs",
+      "lineRange": [
+        58,
+        62
+      ],
+      "summary": "Ponto de entrada público que foca a câmera no primeiro jogador.",
+      "tags": [
+        "camera",
+        "api-publica",
+        "foco"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/CameraManager.cs:SwitchFocus",
+      "type": "function",
+      "name": "SwitchFocus",
+      "filePath": "Assets/Scripts/Managers/CameraManager.cs",
+      "lineRange": [
+        64,
+        93
+      ],
+      "summary": "Desativa a dolly camera e ativa a câmera virtual do índice de jogador informado; apenas o primeiro jogador é tratado.",
+      "tags": [
+        "camera",
+        "foco",
+        "estado"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/CameraManager.cs:SwitchDollyCamera",
+      "type": "function",
+      "name": "SwitchDollyCamera",
+      "filePath": "Assets/Scripts/Managers/CameraManager.cs",
+      "lineRange": [
+        95,
+        104
+      ],
+      "summary": "Desativa as câmeras de jogador e ativa a dolly camera e seu alvo.",
+      "tags": [
+        "camera",
+        "transicao",
+        "apresentacao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Managers/GameManager.cs",
+      "type": "file",
+      "name": "GameManager.cs",
+      "filePath": "Assets/Scripts/Managers/GameManager.cs",
+      "summary": "Orquestra o ciclo da fase: carrega o LevelData atual, exibe os avisos iniciais, inicia pedidos e tutorial, controla cronômetro e pontuação e encerra a partida abrindo o feedback.",
+      "tags": [
+        "game-loop",
+        "manager",
+        "singleton",
+        "pontuacao",
+        "event-handler"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Combina async/await (Awaitable) com coroutines e expõe o estado à UI por eventos estáticos C#."
+    },
+    {
+      "id": "class:Assets/Scripts/Managers/GameManager.cs:GameManager",
+      "type": "class",
+      "name": "GameManager",
+      "filePath": "Assets/Scripts/Managers/GameManager.cs",
+      "lineRange": [
+        16,
+        252
+      ],
+      "summary": "Singleton central da fase que publica eventos de cronômetro, pontuação, início e fim e reage a entregas e expirações de pedidos.",
+      "tags": [
+        "singleton",
+        "game-loop",
+        "manager",
+        "eventos"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/GameManager.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/Managers/GameManager.cs",
+      "lineRange": [
+        65,
+        76
+      ],
+      "summary": "Valida no editor as referências serializadas obrigatórias.",
+      "tags": [
+        "inicializacao",
+        "validacao",
+        "unity-lifecycle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/GameManager.cs:GameLoop",
+      "type": "function",
+      "name": "GameLoop",
+      "filePath": "Assets/Scripts/Managers/GameManager.cs",
+      "lineRange": [
+        89,
+        103
+      ],
+      "summary": "Ativa a dolly camera, aguarda 3 s e inicia a fase atual obtida do LevelManager.",
+      "tags": [
+        "game-loop",
+        "async",
+        "fase"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/GameManager.cs:StartLevelAsync",
+      "type": "function",
+      "name": "StartLevelAsync",
+      "filePath": "Assets/Scripts/Managers/GameManager.cs",
+      "lineRange": [
+        106,
+        137
+      ],
+      "summary": "Prepara a fase: nome, câmera, pontuação, tempo, avisos, geração de pedidos, tutorial, pausa e cronômetro.",
+      "tags": [
+        "fase",
+        "inicializacao",
+        "async"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/GameManager.cs:DisplayInitialNotifications",
+      "type": "function",
+      "name": "DisplayInitialNotifications",
+      "filePath": "Assets/Scripts/Managers/GameManager.cs",
+      "lineRange": [
+        148,
+        152
+      ],
+      "summary": "Exibe em sequência os avisos \"Pronto?\" e \"Vai!\".",
+      "tags": [
+        "notificacao",
+        "async",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/GameManager.cs:HandleOrderDelivered",
+      "type": "function",
+      "name": "HandleOrderDelivered",
+      "filePath": "Assets/Scripts/Managers/GameManager.cs",
+      "lineRange": [
+        174,
+        177
+      ],
+      "summary": "Soma à pontuação o valor base do prato mais a gorjeta.",
+      "tags": [
+        "event-handler",
+        "pontuacao",
+        "pedido"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/GameManager.cs:HandlePlateDropped",
+      "type": "function",
+      "name": "HandlePlateDropped",
+      "filePath": "Assets/Scripts/Managers/GameManager.cs",
+      "lineRange": [
+        199,
+        204
+      ],
+      "summary": "Confere o prato entregue contra os pedidos, esvazia o prato e agenda seu retorno.",
+      "tags": [
+        "event-handler",
+        "entrega",
+        "prato"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/GameManager.cs:ReturnPlateDirty",
+      "type": "function",
+      "name": "ReturnPlateDirty",
+      "filePath": "Assets/Scripts/Managers/GameManager.cs",
+      "lineRange": [
+        206,
+        213
+      ],
+      "summary": "Coroutine que devolve o prato ao DishTray após o tempo de espera; a mecânica de sujeira está desativada.",
+      "tags": [
+        "coroutine",
+        "prato",
+        "entrega"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/GameManager.cs:CountdownTimer",
+      "type": "function",
+      "name": "CountdownTimer",
+      "filePath": "Assets/Scripts/Managers/GameManager.cs",
+      "lineRange": [
+        215,
+        226
+      ],
+      "summary": "Coroutine que decrementa o tempo restante a cada segundo, emite o tick e encerra a fase ao zerar.",
+      "tags": [
+        "coroutine",
+        "cronometro",
+        "eventos"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/GameManager.cs:TimeOver",
+      "type": "function",
+      "name": "TimeOver",
+      "filePath": "Assets/Scripts/Managers/GameManager.cs",
+      "lineRange": [
+        228,
+        251
+      ],
+      "summary": "Encerra a fase: avisa o tempo esgotado, abre o menu de feedback de dificuldade e para os pedidos.",
+      "tags": [
+        "fim-de-fase",
+        "async",
+        "feedback"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/Managers/OrderManager.cs",
+      "type": "file",
+      "name": "OrderManager.cs",
+      "filePath": "Assets/Scripts/Managers/OrderManager.cs",
+      "summary": "Gera pedidos em intervalos a partir do LevelData, reaproveita-os em pool, confere os pratos entregues e calcula a gorjeta.",
+      "tags": [
+        "pedidos",
+        "manager",
+        "object-pool",
+        "eventos"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Managers/OrderManager.cs:OrderManager",
+      "type": "class",
+      "name": "OrderManager",
+      "filePath": "Assets/Scripts/Managers/OrderManager.cs",
+      "lineRange": [
+        12,
+        192
+      ],
+      "summary": "Gerencia o ciclo de vida dos pedidos e publica os eventos de criação, expiração e entrega.",
+      "tags": [
+        "pedidos",
+        "object-pool",
+        "eventos",
+        "manager"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/OrderManager.cs:Init",
+      "type": "function",
+      "name": "Init",
+      "filePath": "Assets/Scripts/Managers/OrderManager.cs",
+      "lineRange": [
+        43,
+        50
+      ],
+      "summary": "Define o nível, limpa a lista de pedidos e inicia a coroutine geradora.",
+      "tags": [
+        "inicializacao",
+        "pedidos",
+        "coroutine"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/OrderManager.cs:StopAndClear",
+      "type": "function",
+      "name": "StopAndClear",
+      "filePath": "Assets/Scripts/Managers/OrderManager.cs",
+      "lineRange": [
+        67,
+        74
+      ],
+      "summary": "Interrompe a geração de pedidos e esvazia a lista ativa.",
+      "tags": [
+        "pedidos",
+        "fim-de-fase",
+        "limpeza"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/OrderManager.cs:TrySpawnOrder",
+      "type": "function",
+      "name": "TrySpawnOrder",
+      "filePath": "Assets/Scripts/Managers/OrderManager.cs",
+      "lineRange": [
+        85,
+        101
+      ],
+      "summary": "Cria um pedido aleatório do pool se houver vaga, com tempo extra proporcional aos pedidos ativos.",
+      "tags": [
+        "pedidos",
+        "spawn",
+        "object-pool"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/OrderManager.cs:TrySpawnFirstOrder",
+      "type": "function",
+      "name": "TrySpawnFirstOrder",
+      "filePath": "Assets/Scripts/Managers/OrderManager.cs",
+      "lineRange": [
+        103,
+        110
+      ],
+      "summary": "Instancia o primeiro pedido do nível fora do gerador, permitindo controle externo da criação.",
+      "tags": [
+        "pedidos",
+        "spawn",
+        "api-publica"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/OrderManager.cs:CheckIngredientsMatchOrder",
+      "type": "function",
+      "name": "CheckIngredientsMatchOrder",
+      "filePath": "Assets/Scripts/Managers/OrderManager.cs",
+      "lineRange": [
+        155,
+        183
+      ],
+      "summary": "Compara os ingredientes do prato com os pedidos pendentes por ordem de chegada e conclui o primeiro compatível, com gorjeta.",
+      "tags": [
+        "pedidos",
+        "validacao",
+        "entrega",
+        "gorjeta"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/OrderManager.cs:CalculateTip",
+      "type": "function",
+      "name": "CalculateTip",
+      "filePath": "Assets/Scripts/Managers/OrderManager.cs",
+      "lineRange": [
+        185,
+        191
+      ],
+      "summary": "Calcula gorjeta de 0 a 6 conforme a fração de tempo restante do pedido.",
+      "tags": [
+        "gorjeta",
+        "pontuacao",
+        "calculo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Managers/SoftGameManager.cs",
+      "type": "file",
+      "name": "SoftGameManager.cs",
+      "filePath": "Assets/Scripts/Managers/SoftGameManager.cs",
+      "summary": "Singleton remanescente de um fluxo de menu; o Start apenas aguarda 1 s e o código de controle de menu está comentado.",
+      "tags": [
+        "singleton",
+        "manager",
+        "codigo-legado"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Managers/SoftGameManager.cs:SoftGameManager",
+      "type": "class",
+      "name": "SoftGameManager",
+      "filePath": "Assets/Scripts/Managers/SoftGameManager.cs",
+      "lineRange": [
+        10,
+        47
+      ],
+      "summary": "Singleton que valida o InputController e mantém um fluxo de menu principal inativo.",
+      "tags": [
+        "singleton",
+        "menu",
+        "codigo-legado"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/SoftGameManager.cs:StartMainMenuAsync",
+      "type": "function",
+      "name": "StartMainMenuAsync",
+      "filePath": "Assets/Scripts/Managers/SoftGameManager.cs",
+      "lineRange": [
+        29,
+        46
+      ],
+      "summary": "Método de inicialização do menu principal praticamente vazio, com a lógica original comentada.",
+      "tags": [
+        "menu",
+        "async",
+        "codigo-legado"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Model/Order.cs",
+      "type": "file",
+      "name": "Order.cs",
+      "filePath": "Assets/Scripts/Model/Order.cs",
+      "summary": "Modela um pedido ativo, com contagem regressiva, estado de entrega e eventos de alerta, atualização, expiração e conclusão.",
+      "tags": [
+        "data-model",
+        "pedidos",
+        "cronometro",
+        "eventos"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Eventos C# de instância notificam a UI. StopCoroutine recebe um novo IEnumerator, o que não interrompe a coroutine já em execução."
+    },
+    {
+      "id": "class:Assets/Scripts/Model/Order.cs:Order",
+      "type": "class",
+      "name": "Order",
+      "filePath": "Assets/Scripts/Model/Order.cs",
+      "lineRange": [
+        8,
+        113
+      ],
+      "summary": "MonoBehaviour que representa um pedido e controla seu tempo, reiniciando a contagem quando expira.",
+      "tags": [
+        "data-model",
+        "pedidos",
+        "cronometro"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Model/Order.cs:Setup",
+      "type": "function",
+      "name": "Setup",
+      "filePath": "Assets/Scripts/Model/Order.cs",
+      "lineRange": [
+        38,
+        46
+      ],
+      "summary": "Associa o OrderData, registra a chegada, soma o tempo inicial e começa a contagem.",
+      "tags": [
+        "inicializacao",
+        "pedidos",
+        "cronometro"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Model/Order.cs:CountdownCoroutine",
+      "type": "function",
+      "name": "CountdownCoroutine",
+      "filePath": "Assets/Scripts/Model/Order.cs",
+      "lineRange": [
+        83,
+        103
+      ],
+      "summary": "Decrementa o tempo por frame, dispara o alerta nos 10 s finais e a expiração ao zerar, depois reinicia.",
+      "tags": [
+        "coroutine",
+        "cronometro",
+        "eventos"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Model/Order.cs:SetOrderDelivered",
+      "type": "function",
+      "name": "SetOrderDelivered",
+      "filePath": "Assets/Scripts/Model/Order.cs",
+      "lineRange": [
+        105,
+        111
+      ],
+      "summary": "Registra o tempo restante, marca como entregue, tenta parar a contagem e notifica os assinantes.",
+      "tags": [
+        "pedidos",
+        "entrega",
+        "eventos"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Player/InputController.cs",
+      "type": "file",
+      "name": "InputController.cs",
+      "filePath": "Assets/Scripts/Player/InputController.cs",
+      "summary": "Ponte com o PlayerInput do Unity Input System: assina eventos de dispositivo e ações e expõe delegates de botão Start. Grande parte da troca de controles está comentada.",
+      "tags": [
+        "input",
+        "input-system",
+        "event-handler",
+        "player"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Player/InputController.cs:InputController",
+      "type": "class",
+      "name": "InputController",
+      "filePath": "Assets/Scripts/Player/InputController.cs",
+      "lineRange": [
+        8,
+        187
+      ],
+      "summary": "Componente que escuta o PlayerInput e repassa o Start por delegates, além de registrar perda e retorno de dispositivo.",
+      "tags": [
+        "input",
+        "component",
+        "eventos"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Player/InputController.cs:PlayerControllerIndex",
+      "type": "class",
+      "name": "PlayerControllerIndex",
+      "filePath": "Assets/Scripts/Player/InputController.cs",
+      "lineRange": [
+        10,
+        17
+      ],
+      "summary": "Enum dos índices de controlador de jogador, de None a Fourth.",
+      "tags": [
+        "enum",
+        "type-definition",
+        "player"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/InputController.cs:SubscribeInputEvents",
+      "type": "function",
+      "name": "SubscribeInputEvents",
+      "filePath": "Assets/Scripts/Player/InputController.cs",
+      "lineRange": [
+        81,
+        86
+      ],
+      "summary": "Assina os eventos de perda, retorno e ação do PlayerInput.",
+      "tags": [
+        "input",
+        "eventos",
+        "assinatura"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/InputController.cs:UnsubscribeInputEvents",
+      "type": "function",
+      "name": "UnsubscribeInputEvents",
+      "filePath": "Assets/Scripts/Player/InputController.cs",
+      "lineRange": [
+        88,
+        93
+      ],
+      "summary": "Remove as assinaturas dos eventos do PlayerInput.",
+      "tags": [
+        "input",
+        "eventos",
+        "limpeza"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/InputController.cs:Action",
+      "type": "function",
+      "name": "Action",
+      "filePath": "Assets/Scripts/Player/InputController.cs",
+      "lineRange": [
+        162,
+        165
+      ],
+      "summary": "Callback público que apenas registra um log ao acionar a ação.",
+      "tags": [
+        "input",
+        "callback",
+        "debug"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/UI/CountdownUI.cs",
+      "type": "file",
+      "name": "CountdownUI.cs",
+      "filePath": "Assets/Scripts/UI/CountdownUI.cs",
+      "summary": "HUD do cronômetro da fase: aparece no início, mostra o tempo em m:ss a cada tick e some no fim.",
+      "tags": [
+        "ui",
+        "component",
+        "cronometro",
+        "hud"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/UI/CountdownUI.cs:CountdownUI",
+      "type": "class",
+      "name": "CountdownUI",
+      "filePath": "Assets/Scripts/UI/CountdownUI.cs",
+      "lineRange": [
+        10,
+        56
+      ],
+      "summary": "Assina os eventos do GameManager e atualiza o texto e a visibilidade do cronômetro.",
+      "tags": [
+        "ui",
+        "cronometro",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/CountdownUI.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/UI/CountdownUI.cs",
+      "lineRange": [
+        16,
+        25
+      ],
+      "summary": "Obtém o CanvasGroup, valida referências e inicia o painel invisível.",
+      "tags": [
+        "inicializacao",
+        "ui",
+        "unity-lifecycle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/UI/DeliverCountertopUI.cs",
+      "type": "file",
+      "name": "DeliverCountertopUI.cs",
+      "filePath": "Assets/Scripts/UI/DeliverCountertopUI.cs",
+      "summary": "Feedback flutuante no balcão de entrega, avisando gorjeta recebida ou falta de prato.",
+      "tags": [
+        "ui",
+        "component",
+        "feedback",
+        "animacao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/UI/DeliverCountertopUI.cs:DeliverCountertopUI",
+      "type": "class",
+      "name": "DeliverCountertopUI",
+      "filePath": "Assets/Scripts/UI/DeliverCountertopUI.cs",
+      "lineRange": [
+        11,
+        69
+      ],
+      "summary": "Reage a entregas e à falta de prato exibindo texto animado que sobe e desaparece.",
+      "tags": [
+        "ui",
+        "event-handler",
+        "feedback"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/DeliverCountertopUI.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/UI/DeliverCountertopUI.cs",
+      "lineRange": [
+        23,
+        32
+      ],
+      "summary": "Obtém o texto filho e o CanvasGroup e valida as referências.",
+      "tags": [
+        "inicializacao",
+        "ui",
+        "unity-lifecycle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/DeliverCountertopUI.cs:ScrollAndFadeText",
+      "type": "function",
+      "name": "ScrollAndFadeText",
+      "filePath": "Assets/Scripts/UI/DeliverCountertopUI.cs",
+      "lineRange": [
+        57,
+        67
+      ],
+      "summary": "Posiciona o texto com as cores dadas e anima subida e desaparecimento com LeanTransition.",
+      "tags": [
+        "animacao",
+        "ui",
+        "feedback"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/UI/NotificationUI.cs",
+      "type": "file",
+      "name": "NotificationUI.cs",
+      "filePath": "Assets/Scripts/UI/NotificationUI.cs",
+      "summary": "Exibe avisos centrais temporizados na tela por um método estático assíncrono, recuperando a referência ao texto caso tenha sido destruída na troca de cena.",
+      "tags": [
+        "ui",
+        "notificacao",
+        "async",
+        "component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/UI/NotificationUI.cs:NotificationUI",
+      "type": "class",
+      "name": "NotificationUI",
+      "filePath": "Assets/Scripts/UI/NotificationUI.cs",
+      "lineRange": [
+        8,
+        37
+      ],
+      "summary": "Componente de notificações centrais com referência estática ao TextMeshProUGUI.",
+      "tags": [
+        "ui",
+        "notificacao",
+        "component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/NotificationUI.cs:DisplayCenterNotificationAsync",
+      "type": "function",
+      "name": "DisplayCenterNotificationAsync",
+      "filePath": "Assets/Scripts/UI/NotificationUI.cs",
+      "lineRange": [
+        21,
+        36
+      ],
+      "summary": "Mostra uma mensagem colorida pelo tempo informado e depois a apaga.",
+      "tags": [
+        "notificacao",
+        "async",
+        "api-publica"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/UI/OrderUI.cs",
+      "type": "file",
+      "name": "OrderUI.cs",
+      "filePath": "Assets/Scripts/UI/OrderUI.cs",
+      "summary": "Cartão visual de um pedido no HUD: imagens dos ingredientes, barra de tempo, sons e animações de entrada, alerta, expiração e entrega.",
+      "tags": [
+        "ui",
+        "pedidos",
+        "animacao",
+        "component",
+        "audio"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Animações encadeadas com a API fluente do LeanTransition e material duplicado por cartão para colorir sem afetar os demais."
+    },
+    {
+      "id": "class:Assets/Scripts/UI/OrderUI.cs:OrderUI",
+      "type": "class",
+      "name": "OrderUI",
+      "filePath": "Assets/Scripts/UI/OrderUI.cs",
+      "lineRange": [
+        12,
+        249
+      ],
+      "summary": "Representa visualmente um Order e reage aos seus eventos com animações e sons.",
+      "tags": [
+        "ui",
+        "pedidos",
+        "animacao",
+        "event-handler"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/OrderUI.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/UI/OrderUI.cs",
+      "lineRange": [
+        41,
+        58
+      ],
+      "summary": "Obtém referências, guarda a posição do painel inferior, duplica o material e valida no editor.",
+      "tags": [
+        "inicializacao",
+        "ui",
+        "unity-lifecycle"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/OrderUI.cs:DuplicateMaterial",
+      "type": "function",
+      "name": "DuplicateMaterial",
+      "filePath": "Assets/Scripts/UI/OrderUI.cs",
+      "lineRange": [
+        71,
+        81
+      ],
+      "summary": "Clona o material das imagens para permitir coloração independente por cartão.",
+      "tags": [
+        "material",
+        "ui",
+        "renderizacao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/OrderUI.cs:Setup",
+      "type": "function",
+      "name": "Setup",
+      "filePath": "Assets/Scripts/UI/OrderUI.cs",
+      "lineRange": [
+        83,
+        102
+      ],
+      "summary": "Liga o cartão a um pedido, posiciona fora da tela, define sprites e assina os eventos.",
+      "tags": [
+        "inicializacao",
+        "pedidos",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/OrderUI.cs:SlideInSpawn",
+      "type": "function",
+      "name": "SlideInSpawn",
+      "filePath": "Assets/Scripts/UI/OrderUI.cs",
+      "lineRange": [
+        145,
+        169
+      ],
+      "summary": "Anima a entrada do cartão com rotação, escala elástica, sons e painel de ingredientes.",
+      "tags": [
+        "animacao",
+        "ui",
+        "audio"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/OrderUI.cs:SlideLeft",
+      "type": "function",
+      "name": "SlideLeft",
+      "filePath": "Assets/Scripts/UI/OrderUI.cs",
+      "lineRange": [
+        171,
+        178
+      ],
+      "summary": "Desliza o cartão para uma nova posição horizontal ao reagrupar o painel.",
+      "tags": [
+        "animacao",
+        "ui",
+        "layout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/OrderUI.cs:ShakeAsync",
+      "type": "function",
+      "name": "ShakeAsync",
+      "filePath": "Assets/Scripts/UI/OrderUI.cs",
+      "lineRange": [
+        186,
+        203
+      ],
+      "summary": "Treme o painel em intervalos enquanto o alerta de tempo estiver ativo.",
+      "tags": [
+        "animacao",
+        "async",
+        "alerta"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/OrderUI.cs:RotateAlertBasePanelAsync",
+      "type": "function",
+      "name": "RotateAlertBasePanelAsync",
+      "filePath": "Assets/Scripts/UI/OrderUI.cs",
+      "lineRange": [
+        207,
+        238
+      ],
+      "summary": "Balança e pisca o cartão na cor informada, tocando um som opcional.",
+      "tags": [
+        "animacao",
+        "async",
+        "feedback"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/UI/OrdersPanelUI.cs",
+      "type": "file",
+      "name": "OrdersPanelUI.cs",
+      "filePath": "Assets/Scripts/UI/OrdersPanelUI.cs",
+      "summary": "Painel que cria cartões de pedido a partir de um pool, posiciona-os lado a lado e os reagrupa após entregas.",
+      "tags": [
+        "ui",
+        "pedidos",
+        "object-pool",
+        "layout"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:GameLoop",
+      "target": "function:Assets/Scripts/Managers/CameraManager.cs:SwitchDollyCamera",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:GameLoop",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:getCurrentLevel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:GameLoop",
+      "target": "function:Assets/Scripts/DebugUndercooked.cs:DumpToConsole",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:GameLoop",
+      "target": "function:Assets/Scripts/Managers/GameManager.cs:StartLevelAsync",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:StartLevelAsync",
+      "target": "function:Assets/Scripts/Managers/CameraManager.cs:FocusFirstPlayer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:StartLevelAsync",
+      "target": "function:Assets/Scripts/Managers/GameManager.cs:DisplayInitialNotifications",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:StartLevelAsync",
+      "target": "function:Assets/Scripts/Managers/OrderManager.cs:Init",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:StartLevelAsync",
+      "target": "function:Assets/Scripts/Managers/TutorialManager.cs:Init",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:DisplayInitialNotifications",
+      "target": "function:Assets/Scripts/UI/NotificationUI.cs:DisplayCenterNotificationAsync",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:HandlePlateDropped",
+      "target": "function:Assets/Scripts/Managers/OrderManager.cs:CheckIngredientsMatchOrder",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:HandlePlateDropped",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:RemoveAllIngredients",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:ReturnPlateDirty",
+      "target": "function:Assets/Scripts/Appliances/DishTray.cs:AddDirtyPlate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:TimeOver",
+      "target": "function:Assets/Scripts/UI/NotificationUI.cs:DisplayCenterNotificationAsync",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:TimeOver",
+      "target": "function:Assets/Scripts/UI/MenuPanelUI.cs:GoFeedbackDifficultMenu",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/GameManager.cs:TimeOver",
+      "target": "function:Assets/Scripts/Managers/OrderManager.cs:StopAndClear",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/GameManager.cs",
+      "target": "function:Assets/Scripts/UI/MenuPanelUI.cs:PauseUnpause",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/OrderManager.cs:TrySpawnOrder",
+      "target": "function:Assets/Scripts/Model/Order.cs:Setup",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/OrderManager.cs:TrySpawnFirstOrder",
+      "target": "function:Assets/Scripts/Model/Order.cs:Setup",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/OrderManager.cs:CheckIngredientsMatchOrder",
+      "target": "function:Assets/Scripts/Managers/OrderManager.cs:CalculateTip",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/OrderManager.cs:CheckIngredientsMatchOrder",
+      "target": "function:Assets/Scripts/UI/OrdersPanelUI.cs:RegroupPanelsLeft",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/OrderManager.cs",
+      "target": "function:Assets/Scripts/Model/Order.cs:SetOrderDelivered",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/UI/OrdersPanelUI.cs:HandleOrderSpawned",
+      "target": "function:Assets/Scripts/UI/OrdersPanelUI.cs:GetRightmostXFromLastElement",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/UI/OrdersPanelUI.cs:HandleOrderSpawned",
+      "target": "function:Assets/Scripts/UI/OrderUI.cs:Setup",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/UI/OrdersPanelUI.cs:HandleOrderSpawned",
+      "target": "function:Assets/Scripts/UI/OrderUI.cs:SlideInSpawn",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/UI/OrdersPanelUI.cs:RegroupPanelsLeft",
+      "target": "function:Assets/Scripts/UI/OrderUI.cs:SlideLeft",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/UI/ScoreUI.cs:HandleScoreUpdate",
+      "target": "function:Assets/Scripts/UI/ScoreUI.cs:ScrollAndFadeText",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/CameraManager.cs",
+      "target": "class:Assets/Scripts/Managers/CameraManager.cs:CameraManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/CameraManager.cs",
+      "target": "function:Assets/Scripts/Managers/CameraManager.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/CameraManager.cs",
+      "target": "function:Assets/Scripts/Managers/CameraManager.cs:LogCameraStateForDebug",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/CameraManager.cs",
+      "target": "function:Assets/Scripts/Managers/CameraManager.cs:FocusFirstPlayer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/CameraManager.cs",
+      "target": "function:Assets/Scripts/Managers/CameraManager.cs:SwitchFocus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/CameraManager.cs",
+      "target": "function:Assets/Scripts/Managers/CameraManager.cs:SwitchDollyCamera",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/GameManager.cs",
+      "target": "class:Assets/Scripts/Managers/GameManager.cs:GameManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/GameManager.cs",
+      "target": "function:Assets/Scripts/Managers/GameManager.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/GameManager.cs",
+      "target": "function:Assets/Scripts/Managers/GameManager.cs:GameLoop",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/GameManager.cs",
+      "target": "function:Assets/Scripts/Managers/GameManager.cs:StartLevelAsync",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/GameManager.cs",
+      "target": "function:Assets/Scripts/Managers/GameManager.cs:DisplayInitialNotifications",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/GameManager.cs",
+      "target": "function:Assets/Scripts/Managers/GameManager.cs:HandleOrderDelivered",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/GameManager.cs",
+      "target": "function:Assets/Scripts/Managers/GameManager.cs:HandlePlateDropped",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/GameManager.cs",
+      "target": "function:Assets/Scripts/Managers/GameManager.cs:ReturnPlateDirty",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/GameManager.cs",
+      "target": "function:Assets/Scripts/Managers/GameManager.cs:CountdownTimer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/GameManager.cs",
+      "target": "function:Assets/Scripts/Managers/GameManager.cs:TimeOver",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/OrderManager.cs",
+      "target": "class:Assets/Scripts/Managers/OrderManager.cs:OrderManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/OrderManager.cs",
+      "target": "function:Assets/Scripts/Managers/OrderManager.cs:Init",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/OrderManager.cs",
+      "target": "function:Assets/Scripts/Managers/OrderManager.cs:StopAndClear",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/OrderManager.cs",
+      "target": "function:Assets/Scripts/Managers/OrderManager.cs:TrySpawnOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/OrderManager.cs",
+      "target": "function:Assets/Scripts/Managers/OrderManager.cs:TrySpawnFirstOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/OrderManager.cs",
+      "target": "function:Assets/Scripts/Managers/OrderManager.cs:CheckIngredientsMatchOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/OrderManager.cs",
+      "target": "function:Assets/Scripts/Managers/OrderManager.cs:CalculateTip",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/SoftGameManager.cs",
+      "target": "class:Assets/Scripts/Managers/SoftGameManager.cs:SoftGameManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/SoftGameManager.cs",
+      "target": "function:Assets/Scripts/Managers/SoftGameManager.cs:StartMainMenuAsync",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Order.cs",
+      "target": "class:Assets/Scripts/Model/Order.cs:Order",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Order.cs",
+      "target": "function:Assets/Scripts/Model/Order.cs:Setup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Order.cs",
+      "target": "function:Assets/Scripts/Model/Order.cs:CountdownCoroutine",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Order.cs",
+      "target": "function:Assets/Scripts/Model/Order.cs:SetOrderDelivered",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/InputController.cs",
+      "target": "class:Assets/Scripts/Player/InputController.cs:InputController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/InputController.cs",
+      "target": "class:Assets/Scripts/Player/InputController.cs:PlayerControllerIndex",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/InputController.cs",
+      "target": "function:Assets/Scripts/Player/InputController.cs:SubscribeInputEvents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/InputController.cs",
+      "target": "function:Assets/Scripts/Player/InputController.cs:UnsubscribeInputEvents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/InputController.cs",
+      "target": "function:Assets/Scripts/Player/InputController.cs:Action",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/CountdownUI.cs",
+      "target": "class:Assets/Scripts/UI/CountdownUI.cs:CountdownUI",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/CountdownUI.cs",
+      "target": "function:Assets/Scripts/UI/CountdownUI.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/DeliverCountertopUI.cs",
+      "target": "class:Assets/Scripts/UI/DeliverCountertopUI.cs:DeliverCountertopUI",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/DeliverCountertopUI.cs",
+      "target": "function:Assets/Scripts/UI/DeliverCountertopUI.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/DeliverCountertopUI.cs",
+      "target": "function:Assets/Scripts/UI/DeliverCountertopUI.cs:ScrollAndFadeText",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/NotificationUI.cs",
+      "target": "class:Assets/Scripts/UI/NotificationUI.cs:NotificationUI",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/NotificationUI.cs",
+      "target": "function:Assets/Scripts/UI/NotificationUI.cs:DisplayCenterNotificationAsync",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/OrderUI.cs",
+      "target": "class:Assets/Scripts/UI/OrderUI.cs:OrderUI",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/OrderUI.cs",
+      "target": "function:Assets/Scripts/UI/OrderUI.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/OrderUI.cs",
+      "target": "function:Assets/Scripts/UI/OrderUI.cs:DuplicateMaterial",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/OrderUI.cs",
+      "target": "function:Assets/Scripts/UI/OrderUI.cs:Setup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/OrderUI.cs",
+      "target": "function:Assets/Scripts/UI/OrderUI.cs:SlideInSpawn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/OrderUI.cs",
+      "target": "function:Assets/Scripts/UI/OrderUI.cs:SlideLeft",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/OrderUI.cs",
+      "target": "function:Assets/Scripts/UI/OrderUI.cs:ShakeAsync",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/OrderUI.cs",
+      "target": "function:Assets/Scripts/UI/OrderUI.cs:RotateAlertBasePanelAsync",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/OrdersPanelUI.cs",
+      "target": "class:Assets/Scripts/UI/OrdersPanelUI.cs:OrdersPanelUI",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/OrdersPanelUI.cs",
+      "target": "function:Assets/Scripts/UI/OrdersPanelUI.cs:HandleOrderSpawned",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/OrdersPanelUI.cs",
+      "target": "function:Assets/Scripts/UI/OrdersPanelUI.cs:GetRightmostXFromLastElement",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/OrdersPanelUI.cs",
+      "target": "function:Assets/Scripts/UI/OrdersPanelUI.cs:RegroupPanelsLeft",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/ScoreUI.cs",
+      "target": "class:Assets/Scripts/UI/ScoreUI.cs:ScoreUI",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/ScoreUI.cs",
+      "target": "function:Assets/Scripts/UI/ScoreUI.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/ScoreUI.cs",
+      "target": "function:Assets/Scripts/UI/ScoreUI.cs:HandleScoreUpdate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/ScoreUI.cs",
+      "target": "function:Assets/Scripts/UI/ScoreUI.cs:ScrollAndFadeText",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

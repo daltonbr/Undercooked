@@ -1,0 +1,254 @@
+[
+ {
+  "layerId": "layer:assistente",
+  "labels": [
+   {
+    "name": "Perfil e seleção",
+    "nodeIds": [
+     "file:Assets/Scripts/AssistentModel.cs",
+     "file:Assets/Scripts/CharacterSelection.cs",
+     "file:Assets/Scripts/LoadCharacter.cs",
+     "file:Assets/Scripts/Model/PersonalityType.cs",
+     "file:Assets/Scripts/Player/AssistantController.cs"
+    ]
+   },
+   {
+    "name": "Reações e diálogo",
+    "nodeIds": [
+     "file:Assets/Scripts/DialogueSystem.cs",
+     "file:Assets/Scripts/Model/FaceData.cs",
+     "file:Assets/Scripts/Model/ResponseType.cs",
+     "file:Assets/Scripts/Requests/ChangeFace.cs"
+    ]
+   },
+   {
+    "name": "Pedidos de ajuda",
+    "nodeIds": [
+     "file:Assets/Scripts/Model/Request.cs",
+     "file:Assets/Scripts/Model/RequestType.cs",
+     "file:Assets/Scripts/Requests/RequestController.cs",
+     "file:Assets/Scripts/Requests/FollowAssistent.cs",
+     "file:Assets/Scripts/Requests/PathForActions.cs"
+    ]
+   }
+  ]
+ },
+ {
+  "layerId": "layer:cozinha",
+  "labels": [
+   {
+    "name": "Preparo e cozimento",
+    "nodeIds": [
+     "file:Assets/Scripts/Appliances/ChoppingBoard.cs",
+     "file:Assets/Scripts/Appliances/CookingPot.cs",
+     "file:Assets/Scripts/Appliances/Hob.cs",
+     "file:Assets/Scripts/Appliances/IngredientCrate.cs"
+    ]
+   },
+   {
+    "name": "Ingredientes",
+    "nodeIds": [
+     "file:Assets/Scripts/Model/Ingredient.cs",
+     "file:Assets/Scripts/Model/IngredientStatus.cs",
+     "file:Assets/Scripts/Model/IngredientType.cs"
+    ]
+   },
+   {
+    "name": "Pratos e limpeza",
+    "nodeIds": [
+     "file:Assets/Scripts/Appliances/Plate.cs",
+     "file:Assets/Scripts/Appliances/Sink.cs",
+     "file:Assets/Scripts/Appliances/DishTray.cs",
+     "file:Assets/Scripts/Appliances/Trash.cs"
+    ]
+   },
+   {
+    "name": "Base de interação",
+    "nodeIds": [
+     "file:Assets/Scripts/Model/Interactable.cs",
+     "file:Assets/Scripts/Model/IPickable.cs",
+     "file:Assets/Scripts/Appliances/Countertop.cs",
+     "file:Assets/Scripts/Appliances/Extinguisher.cs"
+    ]
+   },
+   {
+    "name": "Pedidos e entrega",
+    "nodeIds": [
+     "file:Assets/Scripts/Managers/OrderManager.cs",
+     "file:Assets/Scripts/Model/Order.cs",
+     "file:Assets/Scripts/Appliances/DeliverCountertop.cs"
+    ]
+   }
+  ]
+ },
+ {
+  "layerId": "layer:fluxo",
+  "labels": [
+   {
+    "name": "Ciclo de fases",
+    "nodeIds": [
+     "file:Assets/Scripts/Managers/GameManager.cs",
+     "file:Assets/Scripts/Managers/LevelManager.cs",
+     "file:Assets/Scripts/Managers/CameraManager.cs",
+     "file:Assets/Scripts/Managers/SoftGameManager.cs"
+    ]
+   },
+   {
+    "name": "Tutoriais",
+    "nodeIds": [
+     "file:Assets/Scripts/Managers/TutorialManager.cs",
+     "file:Assets/Scripts/Player/TutorialHandler.cs"
+    ]
+   },
+   {
+    "name": "Controle do jogador",
+    "nodeIds": [
+     "file:Assets/Scripts/Player/InteractableController.cs",
+     "file:Assets/Scripts/Player/PlayerController.cs",
+     "file:Assets/Scripts/Player/InputController.cs"
+    ]
+   }
+  ]
+ },
+ {
+  "layerId": "layer:coleta",
+  "labels": [
+   {
+    "name": "Autorrelato emocional",
+    "nodeIds": [
+     "file:Assets/EmojiGridHandler.cs",
+     "file:Assets/Scripts/Managers/PanasUI.cs",
+     "file:Assets/Scripts/Player/BemMalHandler.cs",
+     "file:Assets/Scripts/Player/SamHandler.cs"
+    ]
+   },
+   {
+    "name": "Registro e exportação",
+    "nodeIds": [
+     "file:Assets/Scripts/Requests/RequestMade.cs",
+     "file:Assets/Scripts/DataExport.cs",
+     "file:Assets/Scripts/DatabaseToCsv.cs",
+     "file:Assets/Scripts/FileManager.cs",
+     "file:Assets/Scripts/LogToFile.cs"
+    ]
+   }
+  ]
+ },
+ {
+  "layerId": "layer:ui",
+  "labels": [
+   {
+    "name": "Pontuação e menus",
+    "nodeIds": [
+     "file:Assets/LastScoreController.cs",
+     "file:Assets/Scripts/UI/MenuPanelUI.cs",
+     "file:Assets/Scripts/UI/ScoreUI.cs",
+     "file:Assets/Scripts/UI/VersionInfo.cs"
+    ]
+   },
+   {
+    "name": "Pedidos na tela",
+    "nodeIds": [
+     "file:Assets/Scripts/UI/OrderUI.cs",
+     "file:Assets/Scripts/UI/OrdersPanelUI.cs",
+     "file:Assets/Scripts/UI/DeliverCountertopUI.cs"
+    ]
+   },
+   {
+    "name": "Avisos e HUD",
+    "nodeIds": [
+     "file:Assets/Scripts/UI/CountdownUI.cs",
+     "file:Assets/Scripts/UI/NotificationUI.cs",
+     "file:Assets/Scripts/UI/FollowTarget.cs"
+    ]
+   }
+  ]
+ },
+ {
+  "layerId": "layer:apresentacao",
+  "labels": [
+   {
+    "name": "Shaders visuais",
+    "nodeIds": [
+     "file:Assets/Shaders/Flames.shadergraph",
+     "file:Assets/Shaders/Highlight.shadergraph",
+     "file:Assets/Shaders/HighlightFlame.shadergraph",
+     "file:Assets/Shaders/ScrollingTexture.shadergraph",
+     "file:Assets/Shaders/SwingFlames.shadergraph"
+    ]
+   },
+   {
+    "name": "Animação e câmera",
+    "nodeIds": [
+     "file:Assets/Art/Animations/BodyExceptHandsAvatarMask.mask",
+     "file:Assets/Art/Animations/HandsAvatarMask.mask",
+     "file:Assets/Scripts/LookAndRotate.cs",
+     "file:Assets/Scripts/Utils/MoveDollyTarget.cs",
+     "file:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs"
+    ]
+   },
+   {
+    "name": "Iluminação",
+    "nodeIds": [
+     "file:Assets/2D Atlas Speechbubbles Alphabet Numbers/Assets/Scenes/Example_Demo_SceneSettings.lighting",
+     "file:Assets/Settings/New Lighting Settings.lighting"
+    ]
+   }
+  ]
+ },
+ {
+  "layerId": "layer:configuracao",
+  "labels": [
+   {
+    "name": "Compilação Burst",
+    "nodeIds": [
+     "config:ProjectSettings/BurstAotSettings_StandaloneWindows.json",
+     "config:ProjectSettings/BurstAotSettings_WebGL.json",
+     "config:ProjectSettings/CommonBurstAotSettings.json"
+    ]
+   },
+   {
+    "name": "Dependências e editor",
+    "nodeIds": [
+     "config:Packages/manifest.json",
+     "config:Packages/packages-lock.json",
+     "config:ProjectSettings/SceneTemplateSettings.json",
+     "config:ProjectSettings/Packages/com.unity.probuilder/Settings.json",
+     "document:ProjectSettings/ProjectVersion.txt",
+     "file:.vsconfig"
+    ]
+   },
+   {
+    "name": "Código e publicação",
+    "nodeIds": [
+     "file:Assets/Scripts/Undercooked.asmdef",
+     "file:Assets/Settings/Undercooked.inputactions",
+     "file:scripts/publish-web.sh"
+    ]
+   }
+  ]
+ },
+ {
+  "layerId": "layer:documentacao",
+  "labels": [
+   {
+    "name": "Contexto técnico",
+    "nodeIds": [
+     "document:docs/contexto/README.md",
+     "document:docs/contexto/contexto.md",
+     "document:docs/contexto/dead-code.md",
+     "document:docs/contexto/plano-distribuicao.md",
+     "document:docs/contexto/pontos-de-atencao.md"
+    ]
+   },
+   {
+    "name": "Licenças",
+    "nodeIds": [
+     "document:Assets/Art/Fonts/Boogaloo/OFL.txt",
+     "document:Assets/Fonts/Roboto/LICENSE.txt",
+     "document:License.txt"
+    ]
+   }
+  ]
+ }
+]

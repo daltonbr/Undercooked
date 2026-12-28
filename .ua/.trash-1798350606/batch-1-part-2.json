@@ -1,0 +1,720 @@
+{
+  "nodes": [
+    {
+      "id": "function:Assets/Scripts/Player/PlayerController.cs:MoveThePlayer",
+      "type": "function",
+      "name": "MoveThePlayer",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        567,
+        585
+      ],
+      "summary": "Aplica a velocidade ao rigidbody, preservando o módulo durante o dash.",
+      "tags": [
+        "movimento",
+        "fisica",
+        "player"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/PlayerController.cs:CalculateInputDirection",
+      "type": "function",
+      "name": "CalculateInputDirection",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        587,
+        617
+      ],
+      "summary": "Lê o input a cada frame e o discretiza no vetor de direção.",
+      "tags": [
+        "input",
+        "movimento",
+        "normalizacao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/Requests/ChangeFace.cs",
+      "type": "file",
+      "name": "ChangeFace.cs",
+      "filePath": "Assets/Scripts/Requests/ChangeFace.cs",
+      "summary": "Troca a face do assistente conforme o ResponseType e dispara uma animação curta de destaque.",
+      "tags": [
+        "component",
+        "expressao-facial",
+        "animacao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Requests/ChangeFace.cs:ChangeFace",
+      "type": "class",
+      "name": "ChangeFace",
+      "filePath": "Assets/Scripts/Requests/ChangeFace.cs",
+      "lineRange": [
+        10,
+        80
+      ],
+      "summary": "Alterna os GameObjects de face do assistente.",
+      "tags": [
+        "component",
+        "expressao-facial",
+        "animacao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/ChangeFace.cs:changeFace",
+      "type": "function",
+      "name": "changeFace",
+      "filePath": "Assets/Scripts/Requests/ChangeFace.cs",
+      "lineRange": [
+        29,
+        70
+      ],
+      "summary": "Desativa a face atual, ativa a correspondente à resposta e anima a cabeça por 2 s.",
+      "tags": [
+        "expressao-facial",
+        "animacao",
+        "mapeamento"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/Requests/FollowAssistent.cs",
+      "type": "file",
+      "name": "FollowAssistent.cs",
+      "filePath": "Assets/Scripts/Requests/FollowAssistent.cs",
+      "summary": "Orquestra o comportamento do assistente: estado ocioso/ocupado, reações faciais e sonoras, diálogo e execução do caminho da tarefa pedida.",
+      "tags": [
+        "component",
+        "assistente",
+        "orquestracao",
+        "coroutine"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:Assets/Scripts/Requests/FollowAssistent.cs:FollowAssistent",
+      "type": "class",
+      "name": "FollowAssistent",
+      "filePath": "Assets/Scripts/Requests/FollowAssistent.cs",
+      "lineRange": [
+        9,
+        285
+      ],
+      "summary": "Traduz pedidos em reações e em execução de PathForActions para o assistente atual.",
+      "tags": [
+        "component",
+        "assistente",
+        "orquestracao"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:Start",
+      "type": "function",
+      "name": "Start",
+      "filePath": "Assets/Scripts/Requests/FollowAssistent.cs",
+      "lineRange": [
+        53,
+        72
+      ],
+      "summary": "Cria um PathForActions por tipo de pedido e os associa ao assistente atual.",
+      "tags": [
+        "inicializacao",
+        "assistente",
+        "pathfinding"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:IAmBusy",
+      "type": "function",
+      "name": "IAmBusy",
+      "filePath": "Assets/Scripts/Requests/FollowAssistent.cs",
+      "lineRange": [
+        81,
+        89
+      ],
+      "summary": "Toca o som de ocupado e mostra a reação Busy.",
+      "tags": [
+        "feedback",
+        "assistente",
+        "audio"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:BoringOperation",
+      "type": "function",
+      "name": "BoringOperation",
+      "filePath": "Assets/Scripts/Requests/FollowAssistent.cs",
+      "lineRange": [
+        92,
+        101
+      ],
+      "summary": "Simula o assistente dormindo: reação Sleepy, volta a ocioso e restaura a face depois.",
+      "tags": [
+        "assistente",
+        "sabotagem",
+        "reacao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartOperation",
+      "type": "function",
+      "name": "StartOperation",
+      "filePath": "Assets/Scripts/Requests/FollowAssistent.cs",
+      "lineRange": [
+        110,
+        139
+      ],
+      "summary": "Reage com a expressão do perfil e inicia o caminho correspondente ao tipo de pedido.",
+      "tags": [
+        "assistente",
+        "execucao-de-tarefa",
+        "despacho"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartReaction",
+      "type": "function",
+      "name": "StartReaction",
+      "filePath": "Assets/Scripts/Requests/FollowAssistent.cs",
+      "lineRange": [
+        172,
+        185
+      ],
+      "summary": "Mostra o balão de humor, troca a face e abre/fecha o diálogo.",
+      "tags": [
+        "reacao",
+        "expressao-facial",
+        "coroutine"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartDialog",
+      "type": "function",
+      "name": "StartDialog",
+      "filePath": "Assets/Scripts/Requests/FollowAssistent.cs",
+      "lineRange": [
+        201,
+        212
+      ],
+      "summary": "Coroutine que abre o balão de diálogo do assistente após 1 s.",
+      "tags": [
+        "dialogo",
+        "coroutine",
+        "audio"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:UpdateOperation",
+      "type": "function",
+      "name": "UpdateOperation",
+      "filePath": "Assets/Scripts/Requests/FollowAssistent.cs",
+      "lineRange": [
+        255,
+        273
+      ],
+      "summary": "Avança o caminho ativo e, ao terminar, volta o assistente ao estado ocioso.",
+      "tags": [
+        "loop-de-atualizacao",
+        "assistente",
+        "estado"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "type": "file",
+      "name": "PathForActions.cs",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "summary": "Scripta as tarefas do assistente como sequências de passos (ir até o item, pegar, cortar, entregar), com movimento e rotação manuais.",
+      "tags": [
+        "assistente",
+        "maquina-de-estados",
+        "movimento",
+        "execucao-de-tarefa"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Classe C# pura (não é MonoBehaviour): o Update é chamado manualmente e um delegate com timer substitui coroutines."
+    },
+    {
+      "id": "class:Assets/Scripts/Requests/PathForActions.cs:PathForActions",
+      "type": "class",
+      "name": "PathForActions",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        10,
+        578
+      ],
+      "summary": "Máquina de passos que move o assistente e manipula itens para um RequestType.",
+      "tags": [
+        "assistente",
+        "maquina-de-estados",
+        "movimento"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:PathForActions",
+      "type": "function",
+      "name": "PathForActions",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        66,
+        75
+      ],
+      "summary": "Construtor que guarda bancadas-alvo e o tipo de ação do caminho.",
+      "tags": [
+        "construtor",
+        "assistente",
+        "configuracao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:SetCurrentAssistant",
+      "type": "function",
+      "name": "SetCurrentAssistant",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        77,
+        86
+      ],
+      "summary": "Vincula animator, slot, detector de interação e velocidade do assistente escolhido.",
+      "tags": [
+        "inicializacao",
+        "assistente",
+        "configuracao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:findCompletePlate",
+      "type": "function",
+      "name": "findCompletePlate",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        93,
+        107
+      ],
+      "summary": "Procura um prato nas bancadas e o define como alvo.",
+      "tags": [
+        "busca",
+        "prato",
+        "entrega"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:findAndSetVegetable",
+      "type": "function",
+      "name": "findAndSetVegetable",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        114,
+        132
+      ],
+      "summary": "Procura o primeiro ingrediente nas bancadas; o parâmetro isTomato não altera o resultado.",
+      "tags": [
+        "busca",
+        "ingrediente",
+        "assistente"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:isObjectAvailable",
+      "type": "function",
+      "name": "isObjectAvailable",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        134,
+        158
+      ],
+      "summary": "Verifica se existe o objeto necessário para a ação.",
+      "tags": [
+        "validacao",
+        "busca",
+        "assistente"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:StartOperation",
+      "type": "function",
+      "name": "StartOperation",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        160,
+        183
+      ],
+      "summary": "Reinicia os passos usando o objeto do pedido como alvo, ou conclui se nada for encontrado.",
+      "tags": [
+        "execucao-de-tarefa",
+        "inicializacao",
+        "assistente"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:NextStep",
+      "type": "function",
+      "name": "NextStep",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        185,
+        212
+      ],
+      "summary": "Incrementa o passo e despacha para a sequência do tipo de ação.",
+      "tags": [
+        "despacho",
+        "maquina-de-estados",
+        "assistente"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:NextStepForDelivery",
+      "type": "function",
+      "name": "NextStepForDelivery",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        214,
+        230
+      ],
+      "summary": "Sequência de passos para entregar um prato.",
+      "tags": [
+        "entrega",
+        "maquina-de-estados",
+        "sequenciamento"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:NextStepForDebug",
+      "type": "function",
+      "name": "NextStepForDebug",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        232,
+        248
+      ],
+      "summary": "Sequência de depuração que move um elemento para uma mesa vazia.",
+      "tags": [
+        "debug",
+        "maquina-de-estados",
+        "sequenciamento"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:NextStepForVegetable",
+      "type": "function",
+      "name": "NextStepForVegetable",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        250,
+        275
+      ],
+      "summary": "Sequência de passos para buscar, cortar e devolver um vegetal.",
+      "tags": [
+        "corte",
+        "maquina-de-estados",
+        "sequenciamento"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:DoTheSlicing",
+      "type": "function",
+      "name": "DoTheSlicing",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        332,
+        340
+      ],
+      "summary": "Coloca o vegetal na tábua, inicia o corte e espera 5 s.",
+      "tags": [
+        "corte",
+        "interacao",
+        "temporizador"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:GoToEmptyTable",
+      "type": "function",
+      "name": "GoToEmptyTable",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        368,
+        396
+      ],
+      "summary": "Escolhe uma das duas mesas de apoio vazias como destino.",
+      "tags": [
+        "navegacao",
+        "mesa",
+        "selecao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:IsEmptyThisSlot",
+      "type": "function",
+      "name": "IsEmptyThisSlot",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        292,
+        305
+      ],
+      "summary": "Verifica se o slot de uma bancada está livre.",
+      "tags": [
+        "validacao",
+        "slot",
+        "bancada"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:HandlePickUp",
+      "type": "function",
+      "name": "HandlePickUp",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        432,
+        493
+      ],
+      "summary": "Pega, solta ou deposita itens entre o assistente e um interagível.",
+      "tags": [
+        "interacao",
+        "inventario",
+        "item"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:UpdateForWaitMechanism",
+      "type": "function",
+      "name": "UpdateForWaitMechanism",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        510,
+        519
+      ],
+      "summary": "Executa o callback quando o tempo de espera expira.",
+      "tags": [
+        "temporizador",
+        "callback",
+        "assistente"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:Update",
+      "type": "function",
+      "name": "Update",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        522,
+        545
+      ],
+      "summary": "Processa a espera, a rotação e o movimento e avança ao chegar no alvo.",
+      "tags": [
+        "loop-de-atualizacao",
+        "movimento",
+        "maquina-de-estados"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:RotateTowardsTarget",
+      "type": "function",
+      "name": "RotateTowardsTarget",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        548,
+        559
+      ],
+      "summary": "Rotaciona o assistente gradualmente em direção ao alvo.",
+      "tags": [
+        "rotacao",
+        "movimento",
+        "assistente"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/PathForActions.cs:MoveTowardsTarget",
+      "type": "function",
+      "name": "MoveTowardsTarget",
+      "filePath": "Assets/Scripts/Requests/PathForActions.cs",
+      "lineRange": [
+        563,
+        574
+      ],
+      "summary": "Move o assistente até ficar a 1 unidade do alvo.",
+      "tags": [
+        "movimento",
+        "assistente",
+        "navegacao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/Requests/RequestController.cs",
+      "type": "file",
+      "name": "RequestController.cs",
+      "filePath": "Assets/Scripts/Requests/RequestController.cs",
+      "summary": "Recebe pedidos do jogador, decide se o assistente está ocupado, dormindo ou disposto e registra cada operação para a coleta de dados.",
+      "tags": [
+        "controller",
+        "assistente",
+        "pedido",
+        "coleta-de-dados"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Requests/RequestController.cs:RequestController",
+      "type": "class",
+      "name": "RequestController",
+      "filePath": "Assets/Scripts/Requests/RequestController.cs",
+      "lineRange": [
+        9,
+        177
+      ],
+      "summary": "Ponte entre o jogador, o comportamento do assistente e o registro em CSV.",
+      "tags": [
+        "controller",
+        "assistente",
+        "pedido"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/RequestController.cs:HandleAsking",
+      "type": "function",
+      "name": "HandleAsking",
+      "filePath": "Assets/Scripts/Requests/RequestController.cs",
+      "lineRange": [
+        57,
+        77
+      ],
+      "summary": "Aceita o pedido se o assistente estiver ocioso e houver mesa livre; caso contrário sinaliza ocupado ou ignora.",
+      "tags": [
+        "pedido",
+        "validacao",
+        "assistente"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/RequestController.cs:IsEmptyThisSlot",
+      "type": "function",
+      "name": "IsEmptyThisSlot",
+      "filePath": "Assets/Scripts/Requests/RequestController.cs",
+      "lineRange": [
+        88,
+        98
+      ],
+      "summary": "Verifica se a mesa de apoio está livre.",
+      "tags": [
+        "validacao",
+        "slot",
+        "bancada"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/RequestController.cs:setIsIdle",
+      "type": "function",
+      "name": "setIsIdle",
+      "filePath": "Assets/Scripts/Requests/RequestController.cs",
+      "lineRange": [
+        104,
+        120
+      ],
+      "summary": "Atualiza o estado ocioso e salva o pedido ao concluir uma tarefa.",
+      "tags": [
+        "estado",
+        "coleta-de-dados",
+        "assistente"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/RequestController.cs:StartRequest",
+      "type": "function",
+      "name": "StartRequest",
+      "filePath": "Assets/Scripts/Requests/RequestController.cs",
+      "lineRange": [
+        133,
+        163
+      ],
+      "summary": "Aplica o perfil: sorteia se o assistente dorme ou inicia a tarefa com a expressão correspondente.",
+      "tags": [
+        "experimento",
+        "assistente",
+        "personalidade"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Requests/RequestController.cs:SaveRequestInData",
+      "type": "function",
+      "name": "SaveRequestInData",
+      "filePath": "Assets/Scripts/Requests/RequestController.cs",
+      "lineRange": [
+        165,
+        176
+      ],
+      "summary": "Registra início, fim, expressão e ação do pedido via DatabaseToCsv.",
+      "tags": [
+        "coleta-de-dados",
+        "persistencia",
+        "csv"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/Requests/RequestMade.cs",
+      "type": "file",
+      "name": "RequestMade.cs",
+      "filePath": "Assets/Scripts/Requests/RequestMade.cs",
+      "summary": "Registro de um pedido atendido (tempos de início e fim, expressão mostrada e ação) para exportação.",
+      "tags": [
+        "data-model",
+        "coleta-de-dados",
+        "pedido"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Requests/RequestMade.cs:RequestMade",
+      "type": "class",
+      "name": "RequestMade",
+      "filePath": "Assets/Scripts/Requests/RequestMade.cs",
+      "lineRange": [
+        5,
+        18
+      ],
+      "summary": "DTO de uma operação realizada pelo assistente.",
+      "tags": [
+        "data-model",
+        "dto",
+        "coleta-de-dados"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": []
+}

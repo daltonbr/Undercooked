@@ -1,0 +1,1719 @@
+{
+  "nodes": [
+    {
+      "id": "file:Assets/Scripts/AssistentModel.cs",
+      "type": "file",
+      "name": "AssistentModel.cs",
+      "filePath": "Assets/Scripts/AssistentModel.cs",
+      "summary": "ScriptableObject que define cada assistente de IA: apelido, perfil de personalidade (a variável independente do experimento), velocidade, probabilidade de \"dormir\" e jogos disponíveis.",
+      "tags": [
+        "data-model",
+        "scriptableobject",
+        "personalidade",
+        "experimento"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "ScriptableObject com CreateAssetMenu permite criar um asset por assistente sem alterar código."
+    },
+    {
+      "id": "class:Assets/Scripts/AssistentModel.cs:AssistentModel",
+      "type": "class",
+      "name": "AssistentModel",
+      "filePath": "Assets/Scripts/AssistentModel.cs",
+      "lineRange": [
+        8,
+        87
+      ],
+      "summary": "Dados e regras de um assistente: decide se vai ajudar, qual reação facial corresponde ao perfil e quantos jogos restam.",
+      "tags": [
+        "data-model",
+        "personalidade",
+        "scriptableobject"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/AssistentModel.cs:nextShouldHelp",
+      "type": "function",
+      "name": "nextShouldHelp",
+      "filePath": "Assets/Scripts/AssistentModel.cs",
+      "lineRange": [
+        45,
+        62
+      ],
+      "summary": "Sorteia, com base na probabilidade de dormir, se o assistente atenderá o próximo pedido.",
+      "tags": [
+        "probabilidade",
+        "comportamento-assistente",
+        "experimento"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/AssistentModel.cs:getFaceBasedPersona",
+      "type": "function",
+      "name": "getFaceBasedPersona",
+      "filePath": "Assets/Scripts/AssistentModel.cs",
+      "lineRange": [
+        64,
+        84
+      ],
+      "summary": "Mapeia a personalidade (Good, Neutral, Bad) para a expressão exibida (Happy, Confused, Angry).",
+      "tags": [
+        "personalidade",
+        "mapeamento",
+        "expressao-facial"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/CharacterSelection.cs",
+      "type": "file",
+      "name": "CharacterSelection.cs",
+      "filePath": "Assets/Scripts/CharacterSelection.cs",
+      "summary": "Tela de seleção do assistente: navega entre os personagens, mostra nome e jogos disponíveis e inicia a fase registrando a escolha.",
+      "tags": [
+        "component",
+        "ui",
+        "selecao-de-personagem",
+        "input"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/CharacterSelection.cs:CharacterSelection",
+      "type": "class",
+      "name": "CharacterSelection",
+      "filePath": "Assets/Scripts/CharacterSelection.cs",
+      "lineRange": [
+        9,
+        155
+      ],
+      "summary": "Controla o carrossel de assistentes via Input System e dispara o início do jogo.",
+      "tags": [
+        "component",
+        "ui",
+        "input",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/CharacterSelection.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/CharacterSelection.cs",
+      "lineRange": [
+        25,
+        35
+      ],
+      "summary": "Associa as ações de input de movimento e início e exibe o assistente atual.",
+      "tags": [
+        "inicializacao",
+        "input",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/CharacterSelection.cs:showAssistantData",
+      "type": "function",
+      "name": "showAssistantData",
+      "filePath": "Assets/Scripts/CharacterSelection.cs",
+      "lineRange": [
+        37,
+        57
+      ],
+      "summary": "Ativa o personagem selecionado e atualiza nome e contagem de jogos disponíveis na UI.",
+      "tags": [
+        "ui",
+        "exibicao",
+        "selecao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/CharacterSelection.cs:HandleEnterChar",
+      "type": "function",
+      "name": "HandleEnterChar",
+      "filePath": "Assets/Scripts/CharacterSelection.cs",
+      "lineRange": [
+        59,
+        73
+      ],
+      "summary": "Inicia o jogo quando Space ou Enter são pressionados.",
+      "tags": [
+        "input",
+        "event-handler",
+        "selecao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/CharacterSelection.cs:HandleMoveChar",
+      "type": "function",
+      "name": "HandleMoveChar",
+      "filePath": "Assets/Scripts/CharacterSelection.cs",
+      "lineRange": [
+        75,
+        86
+      ],
+      "summary": "Troca o personagem conforme as teclas A/D ou setas.",
+      "tags": [
+        "input",
+        "event-handler",
+        "navegacao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/CharacterSelection.cs:PreviousCharacter",
+      "type": "function",
+      "name": "PreviousCharacter",
+      "filePath": "Assets/Scripts/CharacterSelection.cs",
+      "lineRange": [
+        101,
+        114
+      ],
+      "summary": "Volta ao personagem anterior de forma circular e toca o som de clique.",
+      "tags": [
+        "navegacao",
+        "ui",
+        "selecao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/CharacterSelection.cs:StartGame",
+      "type": "function",
+      "name": "StartGame",
+      "filePath": "Assets/Scripts/CharacterSelection.cs",
+      "lineRange": [
+        116,
+        148
+      ],
+      "summary": "Salva a escolha em PlayerPrefs, consome um jogo do assistente, informa o banco de coleta e carrega a cena de jogo.",
+      "tags": [
+        "fluxo-de-jogo",
+        "persistencia",
+        "coleta-de-dados"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/DialogueSystem.cs",
+      "type": "file",
+      "name": "DialogueSystem.cs",
+      "filePath": "Assets/Scripts/DialogueSystem.cs",
+      "summary": "Sistema de caixa de diálogo que exibe as falas com efeito de digitação e som, usado para os pedidos de ajuda ao assistente.",
+      "tags": [
+        "component",
+        "ui",
+        "dialogo",
+        "coroutine"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/DialogueSystem.cs:DialogueSystem",
+      "type": "class",
+      "name": "DialogueSystem",
+      "filePath": "Assets/Scripts/DialogueSystem.cs",
+      "lineRange": [
+        8,
+        158
+      ],
+      "summary": "MonoBehaviour que abre, anima letra a letra e fecha a caixa de diálogo.",
+      "tags": [
+        "component",
+        "ui",
+        "dialogo",
+        "coroutine"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/DialogueSystem.cs:StartTalking",
+      "type": "function",
+      "name": "StartTalking",
+      "filePath": "Assets/Scripts/DialogueSystem.cs",
+      "lineRange": [
+        50,
+        61
+      ],
+      "summary": "Abre a caixa de diálogo e inicia a coroutine de fala se nenhuma estiver ativa.",
+      "tags": [
+        "dialogo",
+        "coroutine",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/DialogueSystem.cs:StartDialogue",
+      "type": "function",
+      "name": "StartDialogue",
+      "filePath": "Assets/Scripts/DialogueSystem.cs",
+      "lineRange": [
+        63,
+        97
+      ],
+      "summary": "Coroutine que percorre as linhas de diálogo e aguarda o fim da exibição.",
+      "tags": [
+        "coroutine",
+        "dialogo",
+        "sequenciamento"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/DialogueSystem.cs:DisplayString",
+      "type": "function",
+      "name": "DisplayString",
+      "filePath": "Assets/Scripts/DialogueSystem.cs",
+      "lineRange": [
+        99,
+        138
+      ],
+      "summary": "Coroutine que escreve o texto caractere por caractere com atraso e efeito sonoro.",
+      "tags": [
+        "coroutine",
+        "animacao-de-texto",
+        "audio"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/DialogueSystem.cs:OutOfRange",
+      "type": "function",
+      "name": "OutOfRange",
+      "filePath": "Assets/Scripts/DialogueSystem.cs",
+      "lineRange": [
+        146,
+        157
+      ],
+      "summary": "Interrompe as coroutines, reseta o estado e esconde o diálogo.",
+      "tags": [
+        "dialogo",
+        "reset",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/LoadCharacter.cs",
+      "type": "file",
+      "name": "LoadCharacter.cs",
+      "filePath": "Assets/Scripts/LoadCharacter.cs",
+      "summary": "Ativa na cena de jogo o assistente escolhido na seleção (lido de PlayerPrefs) e mostra seu nome.",
+      "tags": [
+        "component",
+        "inicializacao",
+        "selecao-de-personagem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/LoadCharacter.cs:LoadCharacter",
+      "type": "class",
+      "name": "LoadCharacter",
+      "filePath": "Assets/Scripts/LoadCharacter.cs",
+      "lineRange": [
+        5,
+        21
+      ],
+      "summary": "Expõe o assistente atual (myCurrentAssistant) para os demais componentes.",
+      "tags": [
+        "component",
+        "inicializacao",
+        "assistente"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/LoadCharacter.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/LoadCharacter.cs",
+      "lineRange": [
+        12,
+        20
+      ],
+      "summary": "Lê o índice salvo, ativa o personagem correspondente e atualiza o rótulo.",
+      "tags": [
+        "inicializacao",
+        "persistencia",
+        "selecao-de-personagem"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Managers/TutorialManager.cs",
+      "type": "file",
+      "name": "TutorialManager.cs",
+      "filePath": "Assets/Scripts/Managers/TutorialManager.cs",
+      "summary": "Conduz o tutorial da fase 0 como uma sequência de popups que avançam conforme flags estáticas marcadas por outras partes do jogo.",
+      "tags": [
+        "tutorial",
+        "manager",
+        "maquina-de-estados",
+        "onboarding"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Flags static servem de canal global de eventos entre o tutorial, o jogador e o assistente, e precisam ser zeradas no Start."
+    },
+    {
+      "id": "class:Assets/Scripts/Managers/TutorialManager.cs:TutorialManager",
+      "type": "class",
+      "name": "TutorialManager",
+      "filePath": "Assets/Scripts/Managers/TutorialManager.cs",
+      "lineRange": [
+        9,
+        285
+      ],
+      "summary": "Máquina de estados por índice de popup, ativa apenas no nível de tutorial.",
+      "tags": [
+        "tutorial",
+        "manager",
+        "maquina-de-estados"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/TutorialManager.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/Managers/TutorialManager.cs",
+      "lineRange": [
+        35,
+        44
+      ],
+      "summary": "Valida as referências no editor e obtém a ação de movimento.",
+      "tags": [
+        "inicializacao",
+        "validacao",
+        "input"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/TutorialManager.cs:Start",
+      "type": "function",
+      "name": "Start",
+      "filePath": "Assets/Scripts/Managers/TutorialManager.cs",
+      "lineRange": [
+        46,
+        75
+      ],
+      "summary": "Zera as flags do tutorial e, no nível 0, mostra o primeiro popup.",
+      "tags": [
+        "tutorial",
+        "inicializacao",
+        "reset"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/TutorialManager.cs:Init",
+      "type": "function",
+      "name": "Init",
+      "filePath": "Assets/Scripts/Managers/TutorialManager.cs",
+      "lineRange": [
+        78,
+        88
+      ],
+      "summary": "No nível de tutorial, força o primeiro pedido e marca que ele foi exibido.",
+      "tags": [
+        "tutorial",
+        "pedidos",
+        "inicializacao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/TutorialManager.cs:Update",
+      "type": "function",
+      "name": "Update",
+      "filePath": "Assets/Scripts/Managers/TutorialManager.cs",
+      "lineRange": [
+        91,
+        143
+      ],
+      "summary": "Despacha a verificação de avanço correspondente ao popup atual.",
+      "tags": [
+        "tutorial",
+        "maquina-de-estados",
+        "loop-de-atualizacao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/TutorialManager.cs:checkArrows",
+      "type": "function",
+      "name": "checkArrows",
+      "filePath": "Assets/Scripts/Managers/TutorialManager.cs",
+      "lineRange": [
+        252,
+        271
+      ],
+      "summary": "Avança o tutorial quando o jogador usa as teclas de movimento no passo 1.",
+      "tags": [
+        "tutorial",
+        "input",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/TutorialManager.cs:NextPopup",
+      "type": "function",
+      "name": "NextPopup",
+      "filePath": "Assets/Scripts/Managers/TutorialManager.cs",
+      "lineRange": [
+        273,
+        282
+      ],
+      "summary": "Esconde o popup atual e mostra o próximo.",
+      "tags": [
+        "tutorial",
+        "ui",
+        "navegacao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Model/FaceData.cs",
+      "type": "file",
+      "name": "FaceData.cs",
+      "filePath": "Assets/Scripts/Model/FaceData.cs",
+      "summary": "Componente que guarda os balões/faces de humor e devolve o GameObject correspondente a cada ResponseType.",
+      "tags": [
+        "data-model",
+        "expressao-facial",
+        "component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Model/FaceData.cs:FaceData",
+      "type": "class",
+      "name": "FaceData",
+      "filePath": "Assets/Scripts/Model/FaceData.cs",
+      "lineRange": [
+        7,
+        45
+      ],
+      "summary": "Lookup de GameObjects de humor por índice da lista.",
+      "tags": [
+        "data-model",
+        "expressao-facial",
+        "lookup"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Model/FaceData.cs:GetFace",
+      "type": "function",
+      "name": "GetFace",
+      "filePath": "Assets/Scripts/Model/FaceData.cs",
+      "lineRange": [
+        24,
+        44
+      ],
+      "summary": "Retorna o GameObject de humor para o tipo de resposta, com Happy como padrão.",
+      "tags": [
+        "lookup",
+        "expressao-facial",
+        "mapeamento"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Model/PersonalityType.cs",
+      "type": "file",
+      "name": "PersonalityType.cs",
+      "filePath": "Assets/Scripts/Model/PersonalityType.cs",
+      "summary": "Enum dos perfis do assistente (Good, Neutral, Bad), a variável independente do experimento de indução emocional.",
+      "tags": [
+        "type-definition",
+        "enum",
+        "personalidade",
+        "experimento"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Model/PersonalityType.cs:PersonalityType",
+      "type": "class",
+      "name": "PersonalityType",
+      "filePath": "Assets/Scripts/Model/PersonalityType.cs",
+      "lineRange": [
+        3,
+        8
+      ],
+      "summary": "Enum: facilitador (Good), neutro (Neutral) ou sabotador (Bad).",
+      "tags": [
+        "type-definition",
+        "enum",
+        "personalidade"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Model/Request.cs",
+      "type": "file",
+      "name": "Request.cs",
+      "filePath": "Assets/Scripts/Model/Request.cs",
+      "summary": "Modelo de um pedido de ajuda ao assistente: tipo, objeto-alvo e a frase em português a exibir.",
+      "tags": [
+        "data-model",
+        "pedido",
+        "dialogo"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Model/Request.cs:Request",
+      "type": "class",
+      "name": "Request",
+      "filePath": "Assets/Scripts/Model/Request.cs",
+      "lineRange": [
+        8,
+        67
+      ],
+      "summary": "Agrupa RequestData, tipo e objeto do pedido, montando a mensagem conforme o RequestType.",
+      "tags": [
+        "data-model",
+        "pedido",
+        "assistente"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Model/Request.cs:setRequestType",
+      "type": "function",
+      "name": "setRequestType",
+      "filePath": "Assets/Scripts/Model/Request.cs",
+      "lineRange": [
+        19,
+        47
+      ],
+      "summary": "Cria o RequestData e escolhe a mensagem de diálogo do tipo de pedido.",
+      "tags": [
+        "pedido",
+        "mensagem",
+        "mapeamento"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/Model/RequestType.cs",
+      "type": "file",
+      "name": "RequestType.cs",
+      "filePath": "Assets/Scripts/Model/RequestType.cs",
+      "summary": "Enum das ações que o assistente pode executar: cortar cebola, cortar tomate, entregar pedido, nenhuma ou elemento aleatório.",
+      "tags": [
+        "type-definition",
+        "enum",
+        "pedido"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Model/RequestType.cs:RequestType",
+      "type": "class",
+      "name": "RequestType",
+      "filePath": "Assets/Scripts/Model/RequestType.cs",
+      "lineRange": [
+        3,
+        10
+      ],
+      "summary": "Enum dos tipos de pedido ao assistente.",
+      "tags": [
+        "type-definition",
+        "enum",
+        "pedido"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Model/ResponseType.cs",
+      "type": "file",
+      "name": "ResponseType.cs",
+      "filePath": "Assets/Scripts/Model/ResponseType.cs",
+      "summary": "Enum das reações visuais do assistente (Normal, Happy, Confused, Angry, Saluting, Sleepy, Busy).",
+      "tags": [
+        "type-definition",
+        "enum",
+        "expressao-facial"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Model/ResponseType.cs:ResponseType",
+      "type": "class",
+      "name": "ResponseType",
+      "filePath": "Assets/Scripts/Model/ResponseType.cs",
+      "lineRange": [
+        3,
+        12
+      ],
+      "summary": "Enum das expressões que o assistente pode mostrar.",
+      "tags": [
+        "type-definition",
+        "enum",
+        "expressao-facial"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Player/AssistantController.cs",
+      "type": "file",
+      "name": "AssistantController.cs",
+      "filePath": "Assets/Scripts/Player/AssistantController.cs",
+      "summary": "Componente do personagem assistente: referencia seu AssistentModel, o slot de carga e reage aos eventos de cortar e lavar com animações.",
+      "tags": [
+        "component",
+        "assistente",
+        "animacao",
+        "event-handler"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Assinaturas em eventos static (ChoppingBoard, Sink) exigem desinscrição explícita para evitar referências pendentes."
+    },
+    {
+      "id": "class:Assets/Scripts/Player/AssistantController.cs:AssistantController",
+      "type": "class",
+      "name": "AssistantController",
+      "filePath": "Assets/Scripts/Player/AssistantController.cs",
+      "lineRange": [
+        10,
+        91
+      ],
+      "summary": "Expõe modelo, rigidbody e slot do assistente e controla suas animações.",
+      "tags": [
+        "component",
+        "assistente",
+        "animacao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/Player/InteractableController.cs",
+      "type": "file",
+      "name": "InteractableController.cs",
+      "filePath": "Assets/Scripts/Player/InteractableController.cs",
+      "summary": "Detecta por trigger os objetos interagíveis próximos e mantém destacado o mais perto.",
+      "tags": [
+        "component",
+        "interacao",
+        "deteccao",
+        "highlight"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Player/InteractableController.cs:InteractableController",
+      "type": "class",
+      "name": "InteractableController",
+      "filePath": "Assets/Scripts/Player/InteractableController.cs",
+      "lineRange": [
+        8,
+        86
+      ],
+      "summary": "Mantém o conjunto de interagíveis no alcance e expõe CurrentInteractable.",
+      "tags": [
+        "component",
+        "interacao",
+        "deteccao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/InteractableController.cs:OnTriggerEnter",
+      "type": "function",
+      "name": "OnTriggerEnter",
+      "filePath": "Assets/Scripts/Player/InteractableController.cs",
+      "lineRange": [
+        27,
+        38
+      ],
+      "summary": "Adiciona ao conjunto um interagível que entrou no alcance.",
+      "tags": [
+        "trigger",
+        "deteccao",
+        "event-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/InteractableController.cs:FixedUpdate",
+      "type": "function",
+      "name": "FixedUpdate",
+      "filePath": "Assets/Scripts/Player/InteractableController.cs",
+      "lineRange": [
+        54,
+        67
+      ],
+      "summary": "Recalcula o interagível mais próximo e move o destaque para ele.",
+      "tags": [
+        "loop-de-fisica",
+        "highlight",
+        "interacao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/InteractableController.cs:TryGetClosestInteractable",
+      "type": "function",
+      "name": "TryGetClosestInteractable",
+      "filePath": "Assets/Scripts/Player/InteractableController.cs",
+      "lineRange": [
+        72,
+        85
+      ],
+      "summary": "Retorna o interagível de menor distância ao pivô do jogador.",
+      "tags": [
+        "busca",
+        "distancia",
+        "interacao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Player/PlayerController.cs",
+      "type": "file",
+      "name": "PlayerController.cs",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "summary": "Controla o participante: movimento e dash, pegar e soltar itens, interação com bancadas, pausa e o pedido de ajuda ao assistente na bancada central.",
+      "tags": [
+        "component",
+        "player",
+        "input",
+        "controller",
+        "interacao"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Usa o Input System com inscrição em InputAction.performed e coroutines para dash e tempo do diálogo."
+    },
+    {
+      "id": "class:Assets/Scripts/Player/PlayerController.cs:PlayerController",
+      "type": "class",
+      "name": "PlayerController",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        13,
+        631
+      ],
+      "summary": "Personagem jogável que converte input em ações no mundo e encaminha pedidos ao RequestController.",
+      "tags": [
+        "component",
+        "player",
+        "input",
+        "controller"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/PlayerController.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        76,
+        91
+      ],
+      "summary": "Obtém ações de input e componentes e aplica a cor do jogador.",
+      "tags": [
+        "inicializacao",
+        "input",
+        "player"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/PlayerController.cs:SubscribeControllerEvents",
+      "type": "function",
+      "name": "SubscribeControllerEvents",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        136,
+        147
+      ],
+      "summary": "Assina os eventos de input uma única vez.",
+      "tags": [
+        "input",
+        "event-handler",
+        "inscricao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/PlayerController.cs:UnsubscribeControllerEvents",
+      "type": "function",
+      "name": "UnsubscribeControllerEvents",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        149,
+        161
+      ],
+      "summary": "Remove as assinaturas dos eventos de input.",
+      "tags": [
+        "input",
+        "event-handler",
+        "limpeza"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/PlayerController.cs:typeElementHandled",
+      "type": "function",
+      "name": "typeElementHandled",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        215,
+        232
+      ],
+      "summary": "Informa se o nome do objeto é um item tratável (tomate, cebola ou prato).",
+      "tags": [
+        "validacao",
+        "item",
+        "utilitario"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/PlayerController.cs:HandleChoices",
+      "type": "function",
+      "name": "HandleChoices",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        235,
+        297
+      ],
+      "summary": "Decide entre pegar/soltar o item ou pedir ajuda, conforme a bancada seja a central, e marca flags do tutorial.",
+      "tags": [
+        "input",
+        "interacao",
+        "tutorial",
+        "pedido"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/PlayerController.cs:HandleCountertop",
+      "type": "function",
+      "name": "HandleCountertop",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        306,
+        353
+      ],
+      "summary": "Monta um Request a partir do item na bancada central e solicita a ajuda.",
+      "tags": [
+        "pedido",
+        "assistente",
+        "interacao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/PlayerController.cs:requestHelpFor",
+      "type": "function",
+      "name": "requestHelpFor",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        358,
+        373
+      ],
+      "summary": "Exibe a fala do pedido, toca o som e entrega o Request ao RequestController.",
+      "tags": [
+        "pedido",
+        "dialogo",
+        "assistente"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/PlayerController.cs:Dash",
+      "type": "function",
+      "name": "Dash",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        399,
+        412
+      ],
+      "summary": "Coroutine que aplica o impulso de dash com duração e cooldown.",
+      "tags": [
+        "movimento",
+        "coroutine",
+        "dash"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/PlayerController.cs:HandlePickUp",
+      "type": "function",
+      "name": "HandlePickUp",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        415,
+        486
+      ],
+      "summary": "Pega, solta ou deposita itens entre o slot do jogador e o interagível atual.",
+      "tags": [
+        "interacao",
+        "inventario",
+        "item"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/PlayerController.cs:HandleMove",
+      "type": "function",
+      "name": "HandleMove",
+      "filePath": "Assets/Scripts/Player/PlayerController.cs",
+      "lineRange": [
+        488,
+        520
+      ],
+      "summary": "Discretiza o input analógico em direções de movimento.",
+      "tags": [
+        "input",
+        "movimento",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "function:Assets/Scripts/CharacterSelection.cs:StartGame",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:setAssistant",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/CharacterSelection.cs:StartGame",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:LoadGameScene",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Requests/RequestController.cs:SaveRequestInData",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:setRequestMade",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/TutorialManager.cs:Init",
+      "target": "function:Assets/Scripts/Managers/OrderManager.cs:TrySpawnFirstOrder",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/TutorialManager.cs:Start",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:getCurrentLevel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/TutorialManager.cs:Update",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:getCurrentLevel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Player/PlayerController.cs:requestHelpFor",
+      "target": "function:Assets/Scripts/Requests/RequestController.cs:HandleAsking",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Player/PlayerController.cs:requestHelpFor",
+      "target": "function:Assets/Scripts/DialogueSystem.cs:StartTalking",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Player/PlayerController.cs:HandleCountertop",
+      "target": "function:Assets/Scripts/Model/Request.cs:setRequestType",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Requests/RequestController.cs:StartRequest",
+      "target": "function:Assets/Scripts/AssistentModel.cs:nextShouldHelp",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Requests/RequestController.cs:StartRequest",
+      "target": "function:Assets/Scripts/AssistentModel.cs:getFaceBasedPersona",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Requests/RequestController.cs:StartRequest",
+      "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:BoringOperation",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Requests/RequestController.cs:StartRequest",
+      "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartOperation",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Requests/FollowAssistent.cs:IAmBusy",
+      "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartReaction",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartOperation",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:StartOperation",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Requests/FollowAssistent.cs:UpdateOperation",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:Update",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Requests/FollowAssistent.cs:Start",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:SetCurrentAssistant",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartReaction",
+      "target": "function:Assets/Scripts/Model/FaceData.cs:GetFace",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartReaction",
+      "target": "function:Assets/Scripts/Requests/ChangeFace.cs:changeFace",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/AssistentModel.cs",
+      "target": "class:Assets/Scripts/AssistentModel.cs:AssistentModel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/AssistentModel.cs",
+      "target": "function:Assets/Scripts/AssistentModel.cs:nextShouldHelp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/AssistentModel.cs",
+      "target": "function:Assets/Scripts/AssistentModel.cs:getFaceBasedPersona",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/CharacterSelection.cs",
+      "target": "class:Assets/Scripts/CharacterSelection.cs:CharacterSelection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/CharacterSelection.cs",
+      "target": "function:Assets/Scripts/CharacterSelection.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/CharacterSelection.cs",
+      "target": "function:Assets/Scripts/CharacterSelection.cs:showAssistantData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/CharacterSelection.cs",
+      "target": "function:Assets/Scripts/CharacterSelection.cs:HandleEnterChar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/CharacterSelection.cs",
+      "target": "function:Assets/Scripts/CharacterSelection.cs:HandleMoveChar",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/CharacterSelection.cs",
+      "target": "function:Assets/Scripts/CharacterSelection.cs:PreviousCharacter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/CharacterSelection.cs",
+      "target": "function:Assets/Scripts/CharacterSelection.cs:StartGame",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DialogueSystem.cs",
+      "target": "class:Assets/Scripts/DialogueSystem.cs:DialogueSystem",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DialogueSystem.cs",
+      "target": "function:Assets/Scripts/DialogueSystem.cs:StartTalking",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DialogueSystem.cs",
+      "target": "function:Assets/Scripts/DialogueSystem.cs:StartDialogue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DialogueSystem.cs",
+      "target": "function:Assets/Scripts/DialogueSystem.cs:DisplayString",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DialogueSystem.cs",
+      "target": "function:Assets/Scripts/DialogueSystem.cs:OutOfRange",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/LoadCharacter.cs",
+      "target": "class:Assets/Scripts/LoadCharacter.cs:LoadCharacter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/LoadCharacter.cs",
+      "target": "function:Assets/Scripts/LoadCharacter.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/TutorialManager.cs",
+      "target": "class:Assets/Scripts/Managers/TutorialManager.cs:TutorialManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/TutorialManager.cs",
+      "target": "function:Assets/Scripts/Managers/TutorialManager.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/TutorialManager.cs",
+      "target": "function:Assets/Scripts/Managers/TutorialManager.cs:Start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/TutorialManager.cs",
+      "target": "function:Assets/Scripts/Managers/TutorialManager.cs:Init",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/TutorialManager.cs",
+      "target": "function:Assets/Scripts/Managers/TutorialManager.cs:Update",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/TutorialManager.cs",
+      "target": "function:Assets/Scripts/Managers/TutorialManager.cs:checkArrows",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/TutorialManager.cs",
+      "target": "function:Assets/Scripts/Managers/TutorialManager.cs:NextPopup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/FaceData.cs",
+      "target": "class:Assets/Scripts/Model/FaceData.cs:FaceData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/FaceData.cs",
+      "target": "function:Assets/Scripts/Model/FaceData.cs:GetFace",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/PersonalityType.cs",
+      "target": "class:Assets/Scripts/Model/PersonalityType.cs:PersonalityType",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Request.cs",
+      "target": "class:Assets/Scripts/Model/Request.cs:Request",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Request.cs",
+      "target": "function:Assets/Scripts/Model/Request.cs:setRequestType",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/RequestType.cs",
+      "target": "class:Assets/Scripts/Model/RequestType.cs:RequestType",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/ResponseType.cs",
+      "target": "class:Assets/Scripts/Model/ResponseType.cs:ResponseType",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/AssistantController.cs",
+      "target": "class:Assets/Scripts/Player/AssistantController.cs:AssistantController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/InteractableController.cs",
+      "target": "class:Assets/Scripts/Player/InteractableController.cs:InteractableController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/InteractableController.cs",
+      "target": "function:Assets/Scripts/Player/InteractableController.cs:OnTriggerEnter",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/InteractableController.cs",
+      "target": "function:Assets/Scripts/Player/InteractableController.cs:FixedUpdate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/InteractableController.cs",
+      "target": "function:Assets/Scripts/Player/InteractableController.cs:TryGetClosestInteractable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "class:Assets/Scripts/Player/PlayerController.cs:PlayerController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "function:Assets/Scripts/Player/PlayerController.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "function:Assets/Scripts/Player/PlayerController.cs:SubscribeControllerEvents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "function:Assets/Scripts/Player/PlayerController.cs:UnsubscribeControllerEvents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "function:Assets/Scripts/Player/PlayerController.cs:typeElementHandled",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "function:Assets/Scripts/Player/PlayerController.cs:HandleChoices",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "function:Assets/Scripts/Player/PlayerController.cs:HandleCountertop",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "function:Assets/Scripts/Player/PlayerController.cs:requestHelpFor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "function:Assets/Scripts/Player/PlayerController.cs:Dash",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "function:Assets/Scripts/Player/PlayerController.cs:HandlePickUp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "function:Assets/Scripts/Player/PlayerController.cs:HandleMove",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "function:Assets/Scripts/Player/PlayerController.cs:MoveThePlayer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/PlayerController.cs",
+      "target": "function:Assets/Scripts/Player/PlayerController.cs:CalculateInputDirection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/ChangeFace.cs",
+      "target": "class:Assets/Scripts/Requests/ChangeFace.cs:ChangeFace",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/ChangeFace.cs",
+      "target": "function:Assets/Scripts/Requests/ChangeFace.cs:changeFace",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/FollowAssistent.cs",
+      "target": "class:Assets/Scripts/Requests/FollowAssistent.cs:FollowAssistent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/FollowAssistent.cs",
+      "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:Start",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/FollowAssistent.cs",
+      "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:IAmBusy",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/FollowAssistent.cs",
+      "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:BoringOperation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/FollowAssistent.cs",
+      "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartOperation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/FollowAssistent.cs",
+      "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartReaction",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/FollowAssistent.cs",
+      "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartDialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/FollowAssistent.cs",
+      "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:UpdateOperation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "class:Assets/Scripts/Requests/PathForActions.cs:PathForActions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:PathForActions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:SetCurrentAssistant",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:findCompletePlate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:findAndSetVegetable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:isObjectAvailable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:StartOperation",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:NextStep",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:NextStepForDelivery",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:NextStepForDebug",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:NextStepForVegetable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:DoTheSlicing",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:GoToEmptyTable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:IsEmptyThisSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:HandlePickUp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:UpdateForWaitMechanism",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:Update",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:RotateTowardsTarget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/PathForActions.cs",
+      "target": "function:Assets/Scripts/Requests/PathForActions.cs:MoveTowardsTarget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/RequestController.cs",
+      "target": "class:Assets/Scripts/Requests/RequestController.cs:RequestController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/RequestController.cs",
+      "target": "function:Assets/Scripts/Requests/RequestController.cs:HandleAsking",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/RequestController.cs",
+      "target": "function:Assets/Scripts/Requests/RequestController.cs:IsEmptyThisSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/RequestController.cs",
+      "target": "function:Assets/Scripts/Requests/RequestController.cs:setIsIdle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/RequestController.cs",
+      "target": "function:Assets/Scripts/Requests/RequestController.cs:StartRequest",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/RequestController.cs",
+      "target": "function:Assets/Scripts/Requests/RequestController.cs:SaveRequestInData",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Requests/RequestMade.cs",
+      "target": "class:Assets/Scripts/Requests/RequestMade.cs:RequestMade",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

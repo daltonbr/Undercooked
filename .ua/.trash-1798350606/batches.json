@@ -1,0 +1,3351 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 94,
+  "totalBatches": 7,
+  "exportsByPath": {
+    ".vsconfig": [],
+    "Assets/2D Atlas Speechbubbles Alphabet Numbers/Assets/Scenes/Example_Demo_SceneSettings.lighting": [],
+    "Assets/Art/Animations/BodyExceptHandsAvatarMask.mask": [],
+    "Assets/Art/Animations/HandsAvatarMask.mask": [],
+    "Assets/EmojiGridHandler.cs": [
+      "EmojiGridHandler"
+    ],
+    "Assets/LastScoreController.cs": [
+      "scores",
+      "endingPanel",
+      "lastScoreN1text",
+      "lastScoreN2text",
+      "allScore1Text",
+      "allScore2Text",
+      "LastScoreController"
+    ],
+    "Assets/Scripts/Appliances/ChoppingBoard.cs": [
+      "ChoppingStatus",
+      "Interact",
+      "Interact",
+      "ToggleHighlightOff",
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "ChoppingBoard"
+    ],
+    "Assets/Scripts/Appliances/CookingPot.cs": [
+      "IsCookFinished",
+      "IsBurned",
+      "IsEmpty",
+      "Ingredients",
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "EmptyPan",
+      "DroppedIntoHob",
+      "RemovedFromHob",
+      "Pick",
+      "Drop",
+      "CookingPot"
+    ],
+    "Assets/Scripts/Appliances/Countertop.cs": [
+      "isMiddle",
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "Countertop"
+    ],
+    "Assets/Scripts/Appliances/DeliverCountertop.cs": [
+      "PlateDropped",
+      "PlateMissing",
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "DeliverCountertop"
+    ],
+    "Assets/Scripts/Appliances/DishTray.cs": [
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "AddDirtyPlate",
+      "DishTray"
+    ],
+    "Assets/Scripts/Appliances/Extinguisher.cs": [
+      "Interact",
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "Pick",
+      "Drop",
+      "Extinguisher"
+    ],
+    "Assets/Scripts/Appliances/Hob.cs": [
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "Hob"
+    ],
+    "Assets/Scripts/Appliances/IngredientCrate.cs": [
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "IngredientCrate"
+    ],
+    "Assets/Scripts/Appliances/Plate.cs": [
+      "IsClean",
+      "Ingredients",
+      "IsEmpty",
+      "AddIngredients",
+      "RemoveAllIngredients",
+      "CheckSoupIngredients",
+      "SetClean",
+      "SetDirty",
+      "Pick",
+      "Drop",
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "Plate"
+    ],
+    "Assets/Scripts/Appliances/Sink.cs": [
+      "CleanStatus",
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "Interact",
+      "ToggleHighlightOff",
+      "Sink"
+    ],
+    "Assets/Scripts/Appliances/Trash.cs": [
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "Trash"
+    ],
+    "Assets/Scripts/AssistentModel.cs": [
+      "Nickname",
+      "personality",
+      "movementSpeed",
+      "probalityToSleep",
+      "AssistentIndex",
+      "getGameAvailable",
+      "reduceOneGame",
+      "getMyData",
+      "nextShouldHelp",
+      "getFaceBasedPersona",
+      "AssistentModel"
+    ],
+    "Assets/Scripts/CharacterSelection.cs": [
+      "characters",
+      "selectedCharacter",
+      "textAssistentName",
+      "textGameAvailables",
+      "songWhenClick",
+      "NextCharacter",
+      "PreviousCharacter",
+      "StartGame",
+      "HandleGoToMenu",
+      "CharacterSelection"
+    ],
+    "Assets/Scripts/DataExport.cs": [
+      "ResultsFolder",
+      "DownloadFile",
+      "DataExport"
+    ],
+    "Assets/Scripts/DatabaseToCsv.cs": [
+      "_level",
+      "_assistant",
+      "totalScore",
+      "numberOfDelivery",
+      "lastArousal",
+      "lastValence",
+      "_posx",
+      "_posy",
+      "_timestamp",
+      "_basepath",
+      "lastPosition",
+      "fileRecord",
+      "filePanas",
+      "_instance",
+      "GetInstance",
+      "Start",
+      "CleanLevel",
+      "GetTimestamp",
+      "getLevel",
+      "getHeaderLevel",
+      "getHeaderDelivery",
+      "getHeaderAssistantModel",
+      "getHeaderRequests",
+      "getHeaderPanas",
+      "getHeaderSam",
+      "getHeaderEmotion",
+      "getEmotion",
+      "getSam",
+      "getDelivery",
+      "getAssistantModel",
+      "writeHeaderPanas",
+      "writePanas",
+      "writeFooterPanas",
+      "DownloadResults",
+      "writeLines",
+      "writeHeader",
+      "writeCSV",
+      "HandleOrderDelivered",
+      "setEmotionFeedback",
+      "setCurrentLevel",
+      "setAssistant",
+      "setRequestMade",
+      "calculateX_EmojiGrid",
+      "calculateY_EmojiGrid",
+      "setLastEmojiGrid",
+      "setSam",
+      "DatabaseToCsv"
+    ],
+    "Assets/Scripts/DebugUndercooked.cs": [
+      "DumpToConsole",
+      "DebugUndercooked"
+    ],
+    "Assets/Scripts/DialogueSystem.cs": [
+      "nameText",
+      "dialogueText",
+      "dialogueGUI",
+      "dialogueBoxGUI",
+      "letterDelay",
+      "letterMultiplier",
+      "dialogueLines",
+      "letterIsMultiplied",
+      "dialogueActive",
+      "dialogueEnded",
+      "outOfRange",
+      "audioClip",
+      "audioSource",
+      "EnterRangeOfNPC",
+      "StartTalking",
+      "DropDialogue",
+      "OutOfRange",
+      "DialogueSystem"
+    ],
+    "Assets/Scripts/FileManager.cs": [
+      "FilePath",
+      "FileManager",
+      "cleanFile",
+      "startFile",
+      "writeLineInWeb",
+      "writeLine",
+      "SyncFS",
+      "FlushToStorage",
+      "getWriter",
+      "FileManager"
+    ],
+    "Assets/Scripts/LoadCharacter.cs": [
+      "characterPrefabs",
+      "spawnPoint",
+      "label",
+      "myCurrentAssistant",
+      "LoadCharacter"
+    ],
+    "Assets/Scripts/LogToFile.cs": [
+      "_timestamp",
+      "fileHandler",
+      "_basename",
+      "GetTimestamp",
+      "Log",
+      "LogToFile"
+    ],
+    "Assets/Scripts/LookAndRotate.cs": [
+      "target",
+      "LookAndRotate"
+    ],
+    "Assets/Scripts/Managers/CameraManager.cs": [
+      "FocusFirstPlayer",
+      "CameraManager"
+    ],
+    "Assets/Scripts/Managers/GameManager.cs": [
+      "BaseScorePerPlate",
+      "PenaltyExpiredScore",
+      "TimeToReturnPlateSeconds",
+      "TimeRemaining",
+      "Score",
+      "LevelData",
+      "CountdownTick",
+      "ScoreUpdate",
+      "DisplayNotification",
+      "TimeIsOver",
+      "LevelStart",
+      "Pause",
+      "Unpause",
+      "GameManager"
+    ],
+    "Assets/Scripts/Managers/LevelManager.cs": [
+      "levels",
+      "AssistantSceneName",
+      "TutorialSceneName",
+      "MenuSceneName",
+      "TrainingSceneName",
+      "GameSceneName",
+      "currentLevelIndex",
+      "currentLevel",
+      "_instance",
+      "GetInstance",
+      "UpToNextLevel",
+      "LoadAssistantScene",
+      "LoadMenuScene",
+      "LoadTutorialScene",
+      "LoadGameScene",
+      "ReloadGameScene",
+      "setCurrentLevel",
+      "getCurrentLevel",
+      "getLevelN",
+      "goToLevelN",
+      "goToNextLevel",
+      "goToEndGame",
+      "LevelManager"
+    ],
+    "Assets/Scripts/Managers/OrderManager.cs": [
+      "OrderSpawned",
+      "OrderExpired",
+      "OrderDelivered",
+      "Init",
+      "StopAndClear",
+      "TrySpawnFirstOrder",
+      "CheckIngredientsMatchOrder",
+      "OrderManager"
+    ],
+    "Assets/Scripts/Managers/PanasUI.cs": [
+      "question",
+      "answerIndex",
+      "CurrentAnswer",
+      "questionGroupArr",
+      "previousPanel",
+      "nextPanel",
+      "currentPanel",
+      "currentAnswers",
+      "GetCurrentAnswers",
+      "GetQuestion",
+      "NextPage",
+      "PreviousPage",
+      "PanasUI"
+    ],
+    "Assets/Scripts/Managers/SoftGameManager.cs": [
+      "SoftGameManager"
+    ],
+    "Assets/Scripts/Managers/TutorialManager.cs": [
+      "popUps",
+      "backgroundScene",
+      "waitTime",
+      "isOrderShown",
+      "isTomateSettedOnTable",
+      "isTomateCutting",
+      "wasCutted",
+      "isCutting",
+      "isCooking",
+      "isReady",
+      "isPlateOnTable",
+      "isDelivering",
+      "wasDeliver",
+      "Init",
+      "wasOrderShown",
+      "isTomateOverTable",
+      "isTomateBeingCutted",
+      "cutTomatoCutted",
+      "doItAgain",
+      "addSlicesToCook",
+      "waitingBeMealReady",
+      "takeOffMealFromOven",
+      "requestAssistantToDeliverMeal",
+      "waitingDelivery",
+      "congratz",
+      "letsPlay",
+      "waitingAssistentAction",
+      "checkArrows",
+      "NextPopup",
+      "TutorialManager"
+    ],
+    "Assets/Scripts/Model/FaceData.cs": [
+      "moodFaceList",
+      "GetFace",
+      "FaceData"
+    ],
+    "Assets/Scripts/Model/IPickable.cs": [
+      "Pick",
+      "Drop",
+      "IPickable"
+    ],
+    "Assets/Scripts/Model/Ingredient.cs": [
+      "Status",
+      "Type",
+      "BaseColor",
+      "ProcessTime",
+      "CookTime",
+      "SpriteUI",
+      "Pick",
+      "Drop",
+      "ChangeToProcessed",
+      "ChangeToCooked",
+      "SetMeshRendererEnabled",
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "Ingredient"
+    ],
+    "Assets/Scripts/Model/IngredientStatus.cs": [
+      "IngredientStatus"
+    ],
+    "Assets/Scripts/Model/IngredientType.cs": [
+      "IngredientType"
+    ],
+    "Assets/Scripts/Model/Interactable.cs": [
+      "CurrentPickable",
+      "Slot",
+      "CheckSlotOccupied",
+      "Interact",
+      "Interact",
+      "ToggleHighlightOn",
+      "ToggleHighlightOff",
+      "TryToDropIntoSlot",
+      "TryToPickUpFromSlot",
+      "Interactable"
+    ],
+    "Assets/Scripts/Model/Order.cs": [
+      "IsDelivered",
+      "RemainingTime",
+      "ArrivalTime",
+      "InitialRemainingTime",
+      "OrderData",
+      "Ingredients",
+      "TimeRemainingWhenDelivered",
+      "Expired",
+      "Delivered",
+      "AlertTime",
+      "UpdatedCountdown",
+      "Setup",
+      "SetOrderDelivered",
+      "Order"
+    ],
+    "Assets/Scripts/Model/PersonalityType.cs": [
+      "PersonalityType"
+    ],
+    "Assets/Scripts/Model/Request.cs": [
+      "_requestData",
+      "requestType",
+      "_currentPickable",
+      "setCurrentPickable",
+      "setRequestType",
+      "Request"
+    ],
+    "Assets/Scripts/Model/RequestType.cs": [
+      "RequestType"
+    ],
+    "Assets/Scripts/Model/ResponseType.cs": [
+      "ResponseType"
+    ],
+    "Assets/Scripts/Player/AssistantController.cs": [
+      "model",
+      "playerRigidbody",
+      "slot",
+      "AssistantController"
+    ],
+    "Assets/Scripts/Player/BemMalHandler.cs": [
+      "SendBemMalToDatabase",
+      "BemMalHandler"
+    ],
+    "Assets/Scripts/Player/InputController.cs": [
+      "PlayerControllerIndex",
+      "SwitchPlayerController",
+      "StartPressed",
+      "OnStartPressedAtMenu",
+      "OnStartPressedAtPlayer",
+      "Action",
+      "InputController"
+    ],
+    "Assets/Scripts/Player/InteractableController.cs": [
+      "CurrentInteractable",
+      "Remove",
+      "InteractableController"
+    ],
+    "Assets/Scripts/Player/PlayerController.cs": [
+      "_requestController",
+      "ActivatePlayer",
+      "DeactivatePlayer",
+      "requestHelpFor",
+      "PlayerController"
+    ],
+    "Assets/Scripts/Player/SamHandler.cs": [
+      "SendDataToDatabase",
+      "calculateX_Sam",
+      "SamHandler"
+    ],
+    "Assets/Scripts/Player/TutorialHandler.cs": [
+      "pages",
+      "selectedPage",
+      "songWhenClick",
+      "NextPage",
+      "PreviousPage",
+      "GoToCharacterSelection",
+      "TutorialHandler"
+    ],
+    "Assets/Scripts/Requests/ChangeFace.cs": [
+      "headAnimation",
+      "changeFace",
+      "ChangeFace"
+    ],
+    "Assets/Scripts/Requests/FollowAssistent.cs": [
+      "_currentRequest",
+      "requestController",
+      "_currentAssistant",
+      "slot",
+      "_isIdle",
+      "songWhenBusy",
+      "audioSourceWhenBusy",
+      "dialogueGUI",
+      "dialogOpenAudio",
+      "audioSource",
+      "dialogueActive",
+      "placeToSlice1",
+      "placeToSlice2",
+      "placeToDelivery",
+      "placeToPutElement1",
+      "placeToPutElement2",
+      "faceData",
+      "SlotForVegetable",
+      "currentUsedPath",
+      "newIdleState",
+      "IAmBusy",
+      "BoringOperation",
+      "EndBoringOperation",
+      "StartOperation",
+      "BackToNormalFaceOperation",
+      "BackReactionAndGoIdle",
+      "StartReaction",
+      "ChangeAssistantFace",
+      "StartDialog",
+      "DropDialogue",
+      "FollowAssistent"
+    ],
+    "Assets/Scripts/Requests/PathForActions.cs": [
+      "placeToGetElement",
+      "_isCompleted",
+      "_currentStep",
+      "_actionToMake",
+      "WhateverType",
+      "SlotForVegetable",
+      "PathForActions",
+      "SetCurrentAssistant",
+      "isFinished",
+      "isObjectAvailable",
+      "StartOperation",
+      "CheckIfBoardIsFull",
+      "WaitingFor",
+      "UpdateForWaitMechanism",
+      "Update",
+      "PathForActions"
+    ],
+    "Assets/Scripts/Requests/RequestController.cs": [
+      "placeToPutElement1",
+      "placeToPutElement2",
+      "currentRequest",
+      "_currentAssistantResponse",
+      "timestampStart",
+      "timestampEnd",
+      "assistentActions",
+      "_currentAssistant",
+      "songWheBusy",
+      "audioSource",
+      "_isIdle",
+      "Init",
+      "HandleAsking",
+      "CheckIfBoardIsFull",
+      "triggerBusyBeep",
+      "setIsIdle",
+      "StartRequest",
+      "SaveRequestInData",
+      "RequestController"
+    ],
+    "Assets/Scripts/Requests/RequestMade.cs": [
+      "_timestampStart",
+      "_timestampEnd",
+      "_faceShown",
+      "_actionRealized",
+      "RequestMade",
+      "RequestMade"
+    ],
+    "Assets/Scripts/UI/CountdownUI.cs": [
+      "CountdownUI"
+    ],
+    "Assets/Scripts/UI/DeliverCountertopUI.cs": [
+      "DeliverCountertopUI"
+    ],
+    "Assets/Scripts/UI/FollowTarget.cs": [
+      "FollowTarget"
+    ],
+    "Assets/Scripts/UI/MenuPanelUI.cs": [
+      "ButtonPressed",
+      "OnResumeButton",
+      "OnRestartButton",
+      "OnQuitButton",
+      "tcleURL",
+      "AnimationUp",
+      "HandleResumeButton",
+      "HandleRestartButton",
+      "HandleQuitButton",
+      "OpenColectMoodBox",
+      "HandleStartTrainButton",
+      "SendBemMalToDatabase",
+      "SendEmojigridToDatabase",
+      "NextLevel",
+      "StartTrainButton",
+      "HandleOpenTCLE",
+      "HandleStartGameButton",
+      "HandleGoToMenu",
+      "HandleGoToMenuScene",
+      "GoFeedbackDifficultMenu",
+      "HandleGoToFeedbackMenu",
+      "HandleGoToEmojiGrid",
+      "HandleGoToSam",
+      "HandleGoToBemMal",
+      "Unpause",
+      "OpenPause",
+      "PauseUnpause",
+      "GameOverMenu",
+      "MenuPanelUI"
+    ],
+    "Assets/Scripts/UI/NotificationUI.cs": [
+      "DisplayCenterNotificationAsync",
+      "NotificationUI"
+    ],
+    "Assets/Scripts/UI/OrderUI.cs": [
+      "CurrentAnchorX",
+      "SizeDeltaX",
+      "Order",
+      "Setup",
+      "SlideInSpawn",
+      "SlideLeft",
+      "OrderUI"
+    ],
+    "Assets/Scripts/UI/OrdersPanelUI.cs": [
+      "RegroupPanelsLeft",
+      "OrdersPanelUI"
+    ],
+    "Assets/Scripts/UI/ScoreUI.cs": [
+      "ScoreUI"
+    ],
+    "Assets/Scripts/UI/VersionInfo.cs": [
+      "VersionInfo"
+    ],
+    "Assets/Scripts/Undercooked.asmdef": [],
+    "Assets/Scripts/Utils/MoveDollyTarget.cs": [
+      "MoveDollyTarget"
+    ],
+    "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs": [
+      "PlayAudioHit",
+      "PlayAudioFromAnimationEvent"
+    ],
+    "Assets/Settings/New Lighting Settings.lighting": [],
+    "Assets/Settings/Undercooked.inputactions": [],
+    "Assets/Shaders/Flames.shadergraph": [],
+    "Assets/Shaders/Highlight.shadergraph": [],
+    "Assets/Shaders/HighlightFlame.shadergraph": [],
+    "Assets/Shaders/ScrollingTexture.shadergraph": [],
+    "Assets/Shaders/SwingFlames.shadergraph": []
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "Assets/Scripts/AssistentModel.cs",
+          "language": "csharp",
+          "sizeLines": 87,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/CharacterSelection.cs",
+          "language": "csharp",
+          "sizeLines": 155,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/DialogueSystem.cs",
+          "language": "csharp",
+          "sizeLines": 158,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/LoadCharacter.cs",
+          "language": "csharp",
+          "sizeLines": 21,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Managers/TutorialManager.cs",
+          "language": "csharp",
+          "sizeLines": 284,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Model/FaceData.cs",
+          "language": "csharp",
+          "sizeLines": 45,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Model/PersonalityType.cs",
+          "language": "csharp",
+          "sizeLines": 8,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Model/Request.cs",
+          "language": "csharp",
+          "sizeLines": 67,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Model/RequestType.cs",
+          "language": "csharp",
+          "sizeLines": 10,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Model/ResponseType.cs",
+          "language": "csharp",
+          "sizeLines": 12,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Player/AssistantController.cs",
+          "language": "csharp",
+          "sizeLines": 91,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Player/InteractableController.cs",
+          "language": "csharp",
+          "sizeLines": 87,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Player/PlayerController.cs",
+          "language": "csharp",
+          "sizeLines": 632,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Requests/ChangeFace.cs",
+          "language": "csharp",
+          "sizeLines": 81,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Requests/FollowAssistent.cs",
+          "language": "csharp",
+          "sizeLines": 287,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Requests/PathForActions.cs",
+          "language": "csharp",
+          "sizeLines": 579,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Requests/RequestController.cs",
+          "language": "csharp",
+          "sizeLines": 178,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Requests/RequestMade.cs",
+          "language": "csharp",
+          "sizeLines": 18,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "Assets/Scripts/AssistentModel.cs": [
+          "Assets/Scripts/Model/PersonalityType.cs",
+          "Assets/Scripts/Model/ResponseType.cs"
+        ],
+        "Assets/Scripts/CharacterSelection.cs": [
+          "Assets/Scripts/DatabaseToCsv.cs",
+          "Assets/Scripts/Managers/LevelManager.cs",
+          "Assets/Scripts/Player/AssistantController.cs"
+        ],
+        "Assets/Scripts/DialogueSystem.cs": [],
+        "Assets/Scripts/LoadCharacter.cs": [
+          "Assets/Scripts/Player/AssistantController.cs"
+        ],
+        "Assets/Scripts/Managers/TutorialManager.cs": [
+          "Assets/Scripts/Managers/LevelManager.cs",
+          "Assets/Scripts/Managers/OrderManager.cs"
+        ],
+        "Assets/Scripts/Model/FaceData.cs": [
+          "Assets/Scripts/Model/ResponseType.cs"
+        ],
+        "Assets/Scripts/Model/PersonalityType.cs": [],
+        "Assets/Scripts/Model/Request.cs": [
+          "Assets/Scripts/Model/RequestType.cs"
+        ],
+        "Assets/Scripts/Model/RequestType.cs": [],
+        "Assets/Scripts/Model/ResponseType.cs": [],
+        "Assets/Scripts/Player/AssistantController.cs": [
+          "Assets/Scripts/Appliances/ChoppingBoard.cs",
+          "Assets/Scripts/Appliances/Sink.cs",
+          "Assets/Scripts/AssistentModel.cs",
+          "Assets/Scripts/DialogueSystem.cs",
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Player/PlayerController.cs"
+        ],
+        "Assets/Scripts/Player/InteractableController.cs": [
+          "Assets/Scripts/Model/Interactable.cs"
+        ],
+        "Assets/Scripts/Player/PlayerController.cs": [
+          "Assets/Scripts/Appliances/ChoppingBoard.cs",
+          "Assets/Scripts/Appliances/Countertop.cs",
+          "Assets/Scripts/Appliances/Sink.cs",
+          "Assets/Scripts/DialogueSystem.cs",
+          "Assets/Scripts/Managers/TutorialManager.cs",
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Request.cs",
+          "Assets/Scripts/Model/RequestType.cs",
+          "Assets/Scripts/Player/InteractableController.cs",
+          "Assets/Scripts/Requests/RequestController.cs",
+          "Assets/Scripts/UI/MenuPanelUI.cs"
+        ],
+        "Assets/Scripts/Requests/ChangeFace.cs": [
+          "Assets/Scripts/Model/ResponseType.cs"
+        ],
+        "Assets/Scripts/Requests/FollowAssistent.cs": [
+          "Assets/Scripts/LoadCharacter.cs",
+          "Assets/Scripts/Model/FaceData.cs",
+          "Assets/Scripts/Model/Request.cs",
+          "Assets/Scripts/Model/RequestType.cs",
+          "Assets/Scripts/Model/ResponseType.cs",
+          "Assets/Scripts/Requests/ChangeFace.cs",
+          "Assets/Scripts/Requests/PathForActions.cs",
+          "Assets/Scripts/Requests/RequestController.cs"
+        ],
+        "Assets/Scripts/Requests/PathForActions.cs": [
+          "Assets/Scripts/Appliances/Plate.cs",
+          "Assets/Scripts/Managers/TutorialManager.cs",
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Ingredient.cs",
+          "Assets/Scripts/Model/Interactable.cs",
+          "Assets/Scripts/Model/RequestType.cs",
+          "Assets/Scripts/Player/AssistantController.cs",
+          "Assets/Scripts/Player/InteractableController.cs"
+        ],
+        "Assets/Scripts/Requests/RequestController.cs": [
+          "Assets/Scripts/DatabaseToCsv.cs",
+          "Assets/Scripts/DebugUndercooked.cs",
+          "Assets/Scripts/LoadCharacter.cs",
+          "Assets/Scripts/Managers/GameManager.cs",
+          "Assets/Scripts/Model/Interactable.cs",
+          "Assets/Scripts/Model/Request.cs",
+          "Assets/Scripts/Model/RequestType.cs",
+          "Assets/Scripts/Model/ResponseType.cs",
+          "Assets/Scripts/Player/AssistantController.cs",
+          "Assets/Scripts/Requests/FollowAssistent.cs",
+          "Assets/Scripts/Requests/RequestMade.cs"
+        ],
+        "Assets/Scripts/Requests/RequestMade.cs": [
+          "Assets/Scripts/Model/RequestType.cs",
+          "Assets/Scripts/Model/ResponseType.cs"
+        ]
+      },
+      "neighborMap": {
+        "Assets/Scripts/AssistentModel.cs": [
+          {
+            "path": "Assets/Scripts/DatabaseToCsv.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "_level",
+              "_assistant",
+              "totalScore",
+              "numberOfDelivery",
+              "lastArousal",
+              "lastValence",
+              "_posx",
+              "_posy",
+              "_timestamp",
+              "_basepath",
+              "lastPosition",
+              "fileRecord",
+              "filePanas",
+              "_instance",
+              "GetInstance",
+              "Start",
+              "CleanLevel",
+              "GetTimestamp",
+              "getLevel",
+              "getHeaderLevel",
+              "getHeaderDelivery",
+              "getHeaderAssistantModel",
+              "getHeaderRequests",
+              "getHeaderPanas",
+              "getHeaderSam",
+              "getHeaderEmotion",
+              "getEmotion",
+              "getSam",
+              "getDelivery",
+              "getAssistantModel",
+              "writeHeaderPanas",
+              "writePanas",
+              "writeFooterPanas",
+              "DownloadResults",
+              "writeLines",
+              "writeHeader",
+              "writeCSV",
+              "HandleOrderDelivered",
+              "setEmotionFeedback",
+              "setCurrentLevel",
+              "setAssistant",
+              "setRequestMade",
+              "calculateX_EmojiGrid",
+              "calculateY_EmojiGrid",
+              "setLastEmojiGrid",
+              "setSam",
+              "DatabaseToCsv"
+            ]
+          }
+        ],
+        "Assets/Scripts/CharacterSelection.cs": [
+          {
+            "path": "Assets/Scripts/DatabaseToCsv.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "_level",
+              "_assistant",
+              "totalScore",
+              "numberOfDelivery",
+              "lastArousal",
+              "lastValence",
+              "_posx",
+              "_posy",
+              "_timestamp",
+              "_basepath",
+              "lastPosition",
+              "fileRecord",
+              "filePanas",
+              "_instance",
+              "GetInstance",
+              "Start",
+              "CleanLevel",
+              "GetTimestamp",
+              "getLevel",
+              "getHeaderLevel",
+              "getHeaderDelivery",
+              "getHeaderAssistantModel",
+              "getHeaderRequests",
+              "getHeaderPanas",
+              "getHeaderSam",
+              "getHeaderEmotion",
+              "getEmotion",
+              "getSam",
+              "getDelivery",
+              "getAssistantModel",
+              "writeHeaderPanas",
+              "writePanas",
+              "writeFooterPanas",
+              "DownloadResults",
+              "writeLines",
+              "writeHeader",
+              "writeCSV",
+              "HandleOrderDelivered",
+              "setEmotionFeedback",
+              "setCurrentLevel",
+              "setAssistant",
+              "setRequestMade",
+              "calculateX_EmojiGrid",
+              "calculateY_EmojiGrid",
+              "setLastEmojiGrid",
+              "setSam",
+              "DatabaseToCsv"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Managers/LevelManager.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "levels",
+              "AssistantSceneName",
+              "TutorialSceneName",
+              "MenuSceneName",
+              "TrainingSceneName",
+              "GameSceneName",
+              "currentLevelIndex",
+              "currentLevel",
+              "_instance",
+              "GetInstance",
+              "UpToNextLevel",
+              "LoadAssistantScene",
+              "LoadMenuScene",
+              "LoadTutorialScene",
+              "LoadGameScene",
+              "ReloadGameScene",
+              "setCurrentLevel",
+              "getCurrentLevel",
+              "getLevelN",
+              "goToLevelN",
+              "goToNextLevel",
+              "goToEndGame",
+              "LevelManager"
+            ]
+          }
+        ],
+        "Assets/Scripts/Managers/TutorialManager.cs": [
+          {
+            "path": "Assets/Scripts/Managers/LevelManager.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "levels",
+              "AssistantSceneName",
+              "TutorialSceneName",
+              "MenuSceneName",
+              "TrainingSceneName",
+              "GameSceneName",
+              "currentLevelIndex",
+              "currentLevel",
+              "_instance",
+              "GetInstance",
+              "UpToNextLevel",
+              "LoadAssistantScene",
+              "LoadMenuScene",
+              "LoadTutorialScene",
+              "LoadGameScene",
+              "ReloadGameScene",
+              "setCurrentLevel",
+              "getCurrentLevel",
+              "getLevelN",
+              "goToLevelN",
+              "goToNextLevel",
+              "goToEndGame",
+              "LevelManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Managers/OrderManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "OrderSpawned",
+              "OrderExpired",
+              "OrderDelivered",
+              "Init",
+              "StopAndClear",
+              "TrySpawnFirstOrder",
+              "CheckIngredientsMatchOrder",
+              "OrderManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Appliances/CookingPot.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "IsCookFinished",
+              "IsBurned",
+              "IsEmpty",
+              "Ingredients",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "EmptyPan",
+              "DroppedIntoHob",
+              "RemovedFromHob",
+              "Pick",
+              "Drop",
+              "CookingPot"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Appliances/DeliverCountertop.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "PlateDropped",
+              "PlateMissing",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "DeliverCountertop"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Managers/GameManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "BaseScorePerPlate",
+              "PenaltyExpiredScore",
+              "TimeToReturnPlateSeconds",
+              "TimeRemaining",
+              "Score",
+              "LevelData",
+              "CountdownTick",
+              "ScoreUpdate",
+              "DisplayNotification",
+              "TimeIsOver",
+              "LevelStart",
+              "Pause",
+              "Unpause",
+              "GameManager"
+            ]
+          }
+        ],
+        "Assets/Scripts/Player/AssistantController.cs": [
+          {
+            "path": "Assets/Scripts/Appliances/ChoppingBoard.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "ChoppingStatus",
+              "Interact",
+              "Interact",
+              "ToggleHighlightOff",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "ChoppingBoard"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Appliances/Sink.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "CleanStatus",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "Interact",
+              "ToggleHighlightOff",
+              "Sink"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Model/IPickable.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "Pick",
+              "Drop",
+              "IPickable"
+            ]
+          }
+        ],
+        "Assets/Scripts/Player/InteractableController.cs": [
+          {
+            "path": "Assets/Scripts/Model/Interactable.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "CurrentPickable",
+              "Slot",
+              "CheckSlotOccupied",
+              "Interact",
+              "Interact",
+              "ToggleHighlightOn",
+              "ToggleHighlightOff",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "Interactable"
+            ]
+          }
+        ],
+        "Assets/Scripts/Player/PlayerController.cs": [
+          {
+            "path": "Assets/Scripts/Appliances/ChoppingBoard.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "ChoppingStatus",
+              "Interact",
+              "Interact",
+              "ToggleHighlightOff",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "ChoppingBoard"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Appliances/Countertop.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "isMiddle",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "Countertop"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Appliances/Sink.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "CleanStatus",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "Interact",
+              "ToggleHighlightOff",
+              "Sink"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Model/IPickable.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "Pick",
+              "Drop",
+              "IPickable"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/UI/MenuPanelUI.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "ButtonPressed",
+              "OnResumeButton",
+              "OnRestartButton",
+              "OnQuitButton",
+              "tcleURL",
+              "AnimationUp",
+              "HandleResumeButton",
+              "HandleRestartButton",
+              "HandleQuitButton",
+              "OpenColectMoodBox",
+              "HandleStartTrainButton",
+              "SendBemMalToDatabase",
+              "SendEmojigridToDatabase",
+              "NextLevel",
+              "StartTrainButton",
+              "HandleOpenTCLE",
+              "HandleStartGameButton",
+              "HandleGoToMenu",
+              "HandleGoToMenuScene",
+              "GoFeedbackDifficultMenu",
+              "HandleGoToFeedbackMenu",
+              "HandleGoToEmojiGrid",
+              "HandleGoToSam",
+              "HandleGoToBemMal",
+              "Unpause",
+              "OpenPause",
+              "PauseUnpause",
+              "GameOverMenu",
+              "MenuPanelUI"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Appliances/Extinguisher.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "Interact",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "Pick",
+              "Drop",
+              "Extinguisher"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Model/Interactable.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "CurrentPickable",
+              "Slot",
+              "CheckSlotOccupied",
+              "Interact",
+              "Interact",
+              "ToggleHighlightOn",
+              "ToggleHighlightOff",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "Interactable"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Player/InputController.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "PlayerControllerIndex",
+              "SwitchPlayerController",
+              "StartPressed",
+              "OnStartPressedAtMenu",
+              "OnStartPressedAtPlayer",
+              "Action",
+              "InputController"
+            ]
+          }
+        ],
+        "Assets/Scripts/Requests/PathForActions.cs": [
+          {
+            "path": "Assets/Scripts/Appliances/Plate.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "IsClean",
+              "Ingredients",
+              "IsEmpty",
+              "AddIngredients",
+              "RemoveAllIngredients",
+              "CheckSoupIngredients",
+              "SetClean",
+              "SetDirty",
+              "Pick",
+              "Drop",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "Plate"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Model/IPickable.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "Pick",
+              "Drop",
+              "IPickable"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Model/Ingredient.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "Status",
+              "Type",
+              "BaseColor",
+              "ProcessTime",
+              "CookTime",
+              "SpriteUI",
+              "Pick",
+              "Drop",
+              "ChangeToProcessed",
+              "ChangeToCooked",
+              "SetMeshRendererEnabled",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "Ingredient"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Model/Interactable.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "CurrentPickable",
+              "Slot",
+              "CheckSlotOccupied",
+              "Interact",
+              "Interact",
+              "ToggleHighlightOn",
+              "ToggleHighlightOff",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "Interactable"
+            ]
+          }
+        ],
+        "Assets/Scripts/Requests/RequestController.cs": [
+          {
+            "path": "Assets/Scripts/DatabaseToCsv.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "_level",
+              "_assistant",
+              "totalScore",
+              "numberOfDelivery",
+              "lastArousal",
+              "lastValence",
+              "_posx",
+              "_posy",
+              "_timestamp",
+              "_basepath",
+              "lastPosition",
+              "fileRecord",
+              "filePanas",
+              "_instance",
+              "GetInstance",
+              "Start",
+              "CleanLevel",
+              "GetTimestamp",
+              "getLevel",
+              "getHeaderLevel",
+              "getHeaderDelivery",
+              "getHeaderAssistantModel",
+              "getHeaderRequests",
+              "getHeaderPanas",
+              "getHeaderSam",
+              "getHeaderEmotion",
+              "getEmotion",
+              "getSam",
+              "getDelivery",
+              "getAssistantModel",
+              "writeHeaderPanas",
+              "writePanas",
+              "writeFooterPanas",
+              "DownloadResults",
+              "writeLines",
+              "writeHeader",
+              "writeCSV",
+              "HandleOrderDelivered",
+              "setEmotionFeedback",
+              "setCurrentLevel",
+              "setAssistant",
+              "setRequestMade",
+              "calculateX_EmojiGrid",
+              "calculateY_EmojiGrid",
+              "setLastEmojiGrid",
+              "setSam",
+              "DatabaseToCsv"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/DebugUndercooked.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "DumpToConsole",
+              "DebugUndercooked"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Managers/GameManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "BaseScorePerPlate",
+              "PenaltyExpiredScore",
+              "TimeToReturnPlateSeconds",
+              "TimeRemaining",
+              "Score",
+              "LevelData",
+              "CountdownTick",
+              "ScoreUpdate",
+              "DisplayNotification",
+              "TimeIsOver",
+              "LevelStart",
+              "Pause",
+              "Unpause",
+              "GameManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Model/Interactable.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "CurrentPickable",
+              "Slot",
+              "CheckSlotOccupied",
+              "Interact",
+              "Interact",
+              "ToggleHighlightOn",
+              "ToggleHighlightOff",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "Interactable"
+            ]
+          }
+        ],
+        "Assets/Scripts/Requests/RequestMade.cs": [
+          {
+            "path": "Assets/Scripts/DatabaseToCsv.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "_level",
+              "_assistant",
+              "totalScore",
+              "numberOfDelivery",
+              "lastArousal",
+              "lastValence",
+              "_posx",
+              "_posy",
+              "_timestamp",
+              "_basepath",
+              "lastPosition",
+              "fileRecord",
+              "filePanas",
+              "_instance",
+              "GetInstance",
+              "Start",
+              "CleanLevel",
+              "GetTimestamp",
+              "getLevel",
+              "getHeaderLevel",
+              "getHeaderDelivery",
+              "getHeaderAssistantModel",
+              "getHeaderRequests",
+              "getHeaderPanas",
+              "getHeaderSam",
+              "getHeaderEmotion",
+              "getEmotion",
+              "getSam",
+              "getDelivery",
+              "getAssistantModel",
+              "writeHeaderPanas",
+              "writePanas",
+              "writeFooterPanas",
+              "DownloadResults",
+              "writeLines",
+              "writeHeader",
+              "writeCSV",
+              "HandleOrderDelivered",
+              "setEmotionFeedback",
+              "setCurrentLevel",
+              "setAssistant",
+              "setRequestMade",
+              "calculateX_EmojiGrid",
+              "calculateY_EmojiGrid",
+              "setLastEmojiGrid",
+              "setSam",
+              "DatabaseToCsv"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": "Assets/Scripts/Appliances/ChoppingBoard.cs",
+          "language": "csharp",
+          "sizeLines": 163,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Appliances/CookingPot.cs",
+          "language": "csharp",
+          "sizeLines": 532,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Appliances/Countertop.cs",
+          "language": "csharp",
+          "sizeLines": 46,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Appliances/DeliverCountertop.cs",
+          "language": "csharp",
+          "sizeLines": 59,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Appliances/DishTray.cs",
+          "language": "csharp",
+          "sizeLines": 35,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Appliances/Extinguisher.cs",
+          "language": "csharp",
+          "sizeLines": 68,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Appliances/Hob.cs",
+          "language": "csharp",
+          "sizeLines": 56,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Appliances/IngredientCrate.cs",
+          "language": "csharp",
+          "sizeLines": 50,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Appliances/Plate.cs",
+          "language": "csharp",
+          "sizeLines": 246,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Appliances/Sink.cs",
+          "language": "csharp",
+          "sizeLines": 154,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Appliances/Trash.cs",
+          "language": "csharp",
+          "sizeLines": 56,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Model/IPickable.cs",
+          "language": "csharp",
+          "sizeLines": 13,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Model/Ingredient.cs",
+          "language": "csharp",
+          "sizeLines": 102,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Model/IngredientStatus.cs",
+          "language": "csharp",
+          "sizeLines": 8,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Model/IngredientType.cs",
+          "language": "csharp",
+          "sizeLines": 11,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Model/Interactable.cs",
+          "language": "csharp",
+          "sizeLines": 104,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "Assets/Scripts/Appliances/ChoppingBoard.cs": [
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Ingredient.cs",
+          "Assets/Scripts/Model/IngredientStatus.cs",
+          "Assets/Scripts/Model/Interactable.cs",
+          "Assets/Scripts/Player/PlayerController.cs"
+        ],
+        "Assets/Scripts/Appliances/CookingPot.cs": [
+          "Assets/Scripts/Appliances/Plate.cs",
+          "Assets/Scripts/Managers/GameManager.cs",
+          "Assets/Scripts/Managers/TutorialManager.cs",
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Ingredient.cs",
+          "Assets/Scripts/Model/IngredientStatus.cs",
+          "Assets/Scripts/Model/IngredientType.cs",
+          "Assets/Scripts/Model/Interactable.cs"
+        ],
+        "Assets/Scripts/Appliances/Countertop.cs": [
+          "Assets/Scripts/Appliances/CookingPot.cs",
+          "Assets/Scripts/Appliances/Plate.cs",
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Ingredient.cs",
+          "Assets/Scripts/Model/Interactable.cs"
+        ],
+        "Assets/Scripts/Appliances/DeliverCountertop.cs": [
+          "Assets/Scripts/Appliances/Plate.cs",
+          "Assets/Scripts/Managers/TutorialManager.cs",
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Ingredient.cs",
+          "Assets/Scripts/Model/Interactable.cs"
+        ],
+        "Assets/Scripts/Appliances/DishTray.cs": [
+          "Assets/Scripts/Appliances/Plate.cs",
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Interactable.cs"
+        ],
+        "Assets/Scripts/Appliances/Extinguisher.cs": [
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Interactable.cs",
+          "Assets/Scripts/Player/PlayerController.cs"
+        ],
+        "Assets/Scripts/Appliances/Hob.cs": [
+          "Assets/Scripts/Appliances/CookingPot.cs",
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Interactable.cs"
+        ],
+        "Assets/Scripts/Appliances/IngredientCrate.cs": [
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Ingredient.cs",
+          "Assets/Scripts/Model/Interactable.cs"
+        ],
+        "Assets/Scripts/Appliances/Plate.cs": [
+          "Assets/Scripts/Appliances/CookingPot.cs",
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Ingredient.cs",
+          "Assets/Scripts/Model/IngredientType.cs",
+          "Assets/Scripts/Model/Interactable.cs"
+        ],
+        "Assets/Scripts/Appliances/Sink.cs": [
+          "Assets/Scripts/Appliances/Plate.cs",
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Interactable.cs",
+          "Assets/Scripts/Player/PlayerController.cs"
+        ],
+        "Assets/Scripts/Appliances/Trash.cs": [
+          "Assets/Scripts/Appliances/CookingPot.cs",
+          "Assets/Scripts/Appliances/Plate.cs",
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/Ingredient.cs",
+          "Assets/Scripts/Model/Interactable.cs"
+        ],
+        "Assets/Scripts/Model/IPickable.cs": [],
+        "Assets/Scripts/Model/Ingredient.cs": [
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Model/IngredientStatus.cs",
+          "Assets/Scripts/Model/IngredientType.cs",
+          "Assets/Scripts/Model/Interactable.cs"
+        ],
+        "Assets/Scripts/Model/IngredientStatus.cs": [],
+        "Assets/Scripts/Model/IngredientType.cs": [],
+        "Assets/Scripts/Model/Interactable.cs": [
+          "Assets/Scripts/Model/IPickable.cs",
+          "Assets/Scripts/Player/PlayerController.cs"
+        ]
+      },
+      "neighborMap": {
+        "Assets/Scripts/Appliances/ChoppingBoard.cs": [
+          {
+            "path": "Assets/Scripts/Player/PlayerController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "_requestController",
+              "ActivatePlayer",
+              "DeactivatePlayer",
+              "requestHelpFor",
+              "PlayerController"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Player/AssistantController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "model",
+              "playerRigidbody",
+              "slot",
+              "AssistantController"
+            ]
+          }
+        ],
+        "Assets/Scripts/Appliances/CookingPot.cs": [
+          {
+            "path": "Assets/Scripts/Managers/GameManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "BaseScorePerPlate",
+              "PenaltyExpiredScore",
+              "TimeToReturnPlateSeconds",
+              "TimeRemaining",
+              "Score",
+              "LevelData",
+              "CountdownTick",
+              "ScoreUpdate",
+              "DisplayNotification",
+              "TimeIsOver",
+              "LevelStart",
+              "Pause",
+              "Unpause",
+              "GameManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Managers/TutorialManager.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "popUps",
+              "backgroundScene",
+              "waitTime",
+              "isOrderShown",
+              "isTomateSettedOnTable",
+              "isTomateCutting",
+              "wasCutted",
+              "isCutting",
+              "isCooking",
+              "isReady",
+              "isPlateOnTable",
+              "isDelivering",
+              "wasDeliver",
+              "Init",
+              "wasOrderShown",
+              "isTomateOverTable",
+              "isTomateBeingCutted",
+              "cutTomatoCutted",
+              "doItAgain",
+              "addSlicesToCook",
+              "waitingBeMealReady",
+              "takeOffMealFromOven",
+              "requestAssistantToDeliverMeal",
+              "waitingDelivery",
+              "congratz",
+              "letsPlay",
+              "waitingAssistentAction",
+              "checkArrows",
+              "NextPopup",
+              "TutorialManager"
+            ]
+          }
+        ],
+        "Assets/Scripts/Appliances/Countertop.cs": [
+          {
+            "path": "Assets/Scripts/Player/PlayerController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "_requestController",
+              "ActivatePlayer",
+              "DeactivatePlayer",
+              "requestHelpFor",
+              "PlayerController"
+            ]
+          }
+        ],
+        "Assets/Scripts/Appliances/DeliverCountertop.cs": [
+          {
+            "path": "Assets/Scripts/Managers/TutorialManager.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "popUps",
+              "backgroundScene",
+              "waitTime",
+              "isOrderShown",
+              "isTomateSettedOnTable",
+              "isTomateCutting",
+              "wasCutted",
+              "isCutting",
+              "isCooking",
+              "isReady",
+              "isPlateOnTable",
+              "isDelivering",
+              "wasDeliver",
+              "Init",
+              "wasOrderShown",
+              "isTomateOverTable",
+              "isTomateBeingCutted",
+              "cutTomatoCutted",
+              "doItAgain",
+              "addSlicesToCook",
+              "waitingBeMealReady",
+              "takeOffMealFromOven",
+              "requestAssistantToDeliverMeal",
+              "waitingDelivery",
+              "congratz",
+              "letsPlay",
+              "waitingAssistentAction",
+              "checkArrows",
+              "NextPopup",
+              "TutorialManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Managers/GameManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "BaseScorePerPlate",
+              "PenaltyExpiredScore",
+              "TimeToReturnPlateSeconds",
+              "TimeRemaining",
+              "Score",
+              "LevelData",
+              "CountdownTick",
+              "ScoreUpdate",
+              "DisplayNotification",
+              "TimeIsOver",
+              "LevelStart",
+              "Pause",
+              "Unpause",
+              "GameManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/UI/DeliverCountertopUI.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "DeliverCountertopUI"
+            ]
+          }
+        ],
+        "Assets/Scripts/Appliances/DishTray.cs": [
+          {
+            "path": "Assets/Scripts/Managers/GameManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "BaseScorePerPlate",
+              "PenaltyExpiredScore",
+              "TimeToReturnPlateSeconds",
+              "TimeRemaining",
+              "Score",
+              "LevelData",
+              "CountdownTick",
+              "ScoreUpdate",
+              "DisplayNotification",
+              "TimeIsOver",
+              "LevelStart",
+              "Pause",
+              "Unpause",
+              "GameManager"
+            ]
+          }
+        ],
+        "Assets/Scripts/Appliances/Extinguisher.cs": [
+          {
+            "path": "Assets/Scripts/Player/PlayerController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "_requestController",
+              "ActivatePlayer",
+              "DeactivatePlayer",
+              "requestHelpFor",
+              "PlayerController"
+            ]
+          }
+        ],
+        "Assets/Scripts/Appliances/Plate.cs": [
+          {
+            "path": "Assets/Scripts/Managers/GameManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "BaseScorePerPlate",
+              "PenaltyExpiredScore",
+              "TimeToReturnPlateSeconds",
+              "TimeRemaining",
+              "Score",
+              "LevelData",
+              "CountdownTick",
+              "ScoreUpdate",
+              "DisplayNotification",
+              "TimeIsOver",
+              "LevelStart",
+              "Pause",
+              "Unpause",
+              "GameManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Requests/PathForActions.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "placeToGetElement",
+              "_isCompleted",
+              "_currentStep",
+              "_actionToMake",
+              "WhateverType",
+              "SlotForVegetable",
+              "PathForActions",
+              "SetCurrentAssistant",
+              "isFinished",
+              "isObjectAvailable",
+              "StartOperation",
+              "CheckIfBoardIsFull",
+              "WaitingFor",
+              "UpdateForWaitMechanism",
+              "Update",
+              "PathForActions"
+            ]
+          }
+        ],
+        "Assets/Scripts/Appliances/Sink.cs": [
+          {
+            "path": "Assets/Scripts/Player/PlayerController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "_requestController",
+              "ActivatePlayer",
+              "DeactivatePlayer",
+              "requestHelpFor",
+              "PlayerController"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Player/AssistantController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "model",
+              "playerRigidbody",
+              "slot",
+              "AssistantController"
+            ]
+          }
+        ],
+        "Assets/Scripts/Model/IPickable.cs": [
+          {
+            "path": "Assets/Scripts/Player/AssistantController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "model",
+              "playerRigidbody",
+              "slot",
+              "AssistantController"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Player/PlayerController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "_requestController",
+              "ActivatePlayer",
+              "DeactivatePlayer",
+              "requestHelpFor",
+              "PlayerController"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Requests/PathForActions.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "placeToGetElement",
+              "_isCompleted",
+              "_currentStep",
+              "_actionToMake",
+              "WhateverType",
+              "SlotForVegetable",
+              "PathForActions",
+              "SetCurrentAssistant",
+              "isFinished",
+              "isObjectAvailable",
+              "StartOperation",
+              "CheckIfBoardIsFull",
+              "WaitingFor",
+              "UpdateForWaitMechanism",
+              "Update",
+              "PathForActions"
+            ]
+          }
+        ],
+        "Assets/Scripts/Model/Ingredient.cs": [
+          {
+            "path": "Assets/Scripts/Managers/OrderManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "OrderSpawned",
+              "OrderExpired",
+              "OrderDelivered",
+              "Init",
+              "StopAndClear",
+              "TrySpawnFirstOrder",
+              "CheckIngredientsMatchOrder",
+              "OrderManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Requests/PathForActions.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "placeToGetElement",
+              "_isCompleted",
+              "_currentStep",
+              "_actionToMake",
+              "WhateverType",
+              "SlotForVegetable",
+              "PathForActions",
+              "SetCurrentAssistant",
+              "isFinished",
+              "isObjectAvailable",
+              "StartOperation",
+              "CheckIfBoardIsFull",
+              "WaitingFor",
+              "UpdateForWaitMechanism",
+              "Update",
+              "PathForActions"
+            ]
+          }
+        ],
+        "Assets/Scripts/Model/IngredientType.cs": [
+          {
+            "path": "Assets/Scripts/Managers/OrderManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "OrderSpawned",
+              "OrderExpired",
+              "OrderDelivered",
+              "Init",
+              "StopAndClear",
+              "TrySpawnFirstOrder",
+              "CheckIngredientsMatchOrder",
+              "OrderManager"
+            ]
+          }
+        ],
+        "Assets/Scripts/Model/Interactable.cs": [
+          {
+            "path": "Assets/Scripts/Player/PlayerController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "_requestController",
+              "ActivatePlayer",
+              "DeactivatePlayer",
+              "requestHelpFor",
+              "PlayerController"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Player/InteractableController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "CurrentInteractable",
+              "Remove",
+              "InteractableController"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Requests/PathForActions.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "placeToGetElement",
+              "_isCompleted",
+              "_currentStep",
+              "_actionToMake",
+              "WhateverType",
+              "SlotForVegetable",
+              "PathForActions",
+              "SetCurrentAssistant",
+              "isFinished",
+              "isObjectAvailable",
+              "StartOperation",
+              "CheckIfBoardIsFull",
+              "WaitingFor",
+              "UpdateForWaitMechanism",
+              "Update",
+              "PathForActions"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Requests/RequestController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "placeToPutElement1",
+              "placeToPutElement2",
+              "currentRequest",
+              "_currentAssistantResponse",
+              "timestampStart",
+              "timestampEnd",
+              "assistentActions",
+              "_currentAssistant",
+              "songWheBusy",
+              "audioSource",
+              "_isIdle",
+              "Init",
+              "HandleAsking",
+              "CheckIfBoardIsFull",
+              "triggerBusyBeep",
+              "setIsIdle",
+              "StartRequest",
+              "SaveRequestInData",
+              "RequestController"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 3,
+      "files": [
+        {
+          "path": "Assets/EmojiGridHandler.cs",
+          "language": "csharp",
+          "sizeLines": 40,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/LastScoreController.cs",
+          "language": "csharp",
+          "sizeLines": 83,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/DataExport.cs",
+          "language": "csharp",
+          "sizeLines": 43,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/DatabaseToCsv.cs",
+          "language": "csharp",
+          "sizeLines": 340,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/DebugUndercooked.cs",
+          "language": "csharp",
+          "sizeLines": 28,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/FileManager.cs",
+          "language": "csharp",
+          "sizeLines": 100,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/LogToFile.cs",
+          "language": "csharp",
+          "sizeLines": 49,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Managers/LevelManager.cs",
+          "language": "csharp",
+          "sizeLines": 178,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Managers/PanasUI.cs",
+          "language": "csharp",
+          "sizeLines": 79,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Player/BemMalHandler.cs",
+          "language": "csharp",
+          "sizeLines": 52,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Player/SamHandler.cs",
+          "language": "csharp",
+          "sizeLines": 81,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Player/TutorialHandler.cs",
+          "language": "csharp",
+          "sizeLines": 101,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/UI/MenuPanelUI.cs",
+          "language": "csharp",
+          "sizeLines": 411,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "Assets/EmojiGridHandler.cs": [
+          "Assets/Scripts/DatabaseToCsv.cs"
+        ],
+        "Assets/LastScoreController.cs": [
+          "Assets/Scripts/Managers/LevelManager.cs"
+        ],
+        "Assets/Scripts/DataExport.cs": [],
+        "Assets/Scripts/DatabaseToCsv.cs": [
+          "Assets/Scripts/AssistentModel.cs",
+          "Assets/Scripts/DataExport.cs",
+          "Assets/Scripts/FileManager.cs",
+          "Assets/Scripts/Managers/GameManager.cs",
+          "Assets/Scripts/Managers/OrderManager.cs",
+          "Assets/Scripts/Managers/PanasUI.cs",
+          "Assets/Scripts/Model/Order.cs",
+          "Assets/Scripts/Requests/RequestMade.cs"
+        ],
+        "Assets/Scripts/DebugUndercooked.cs": [],
+        "Assets/Scripts/FileManager.cs": [],
+        "Assets/Scripts/LogToFile.cs": [
+          "Assets/Scripts/DataExport.cs",
+          "Assets/Scripts/FileManager.cs"
+        ],
+        "Assets/Scripts/Managers/LevelManager.cs": [
+          "Assets/Scripts/DatabaseToCsv.cs",
+          "Assets/Scripts/DebugUndercooked.cs",
+          "Assets/Scripts/Managers/GameManager.cs"
+        ],
+        "Assets/Scripts/Managers/PanasUI.cs": [
+          "Assets/Scripts/DatabaseToCsv.cs",
+          "Assets/Scripts/Managers/LevelManager.cs"
+        ],
+        "Assets/Scripts/Player/BemMalHandler.cs": [
+          "Assets/Scripts/UI/MenuPanelUI.cs"
+        ],
+        "Assets/Scripts/Player/SamHandler.cs": [
+          "Assets/Scripts/DatabaseToCsv.cs",
+          "Assets/Scripts/UI/MenuPanelUI.cs"
+        ],
+        "Assets/Scripts/Player/TutorialHandler.cs": [
+          "Assets/Scripts/Managers/LevelManager.cs"
+        ],
+        "Assets/Scripts/UI/MenuPanelUI.cs": [
+          "Assets/Scripts/DatabaseToCsv.cs",
+          "Assets/Scripts/Managers/GameManager.cs",
+          "Assets/Scripts/Managers/LevelManager.cs"
+        ]
+      },
+      "neighborMap": {
+        "Assets/Scripts/DatabaseToCsv.cs": [
+          {
+            "path": "Assets/Scripts/AssistentModel.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "Nickname",
+              "personality",
+              "movementSpeed",
+              "probalityToSleep",
+              "AssistentIndex",
+              "getGameAvailable",
+              "reduceOneGame",
+              "getMyData",
+              "nextShouldHelp",
+              "getFaceBasedPersona",
+              "AssistentModel"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Managers/GameManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "BaseScorePerPlate",
+              "PenaltyExpiredScore",
+              "TimeToReturnPlateSeconds",
+              "TimeRemaining",
+              "Score",
+              "LevelData",
+              "CountdownTick",
+              "ScoreUpdate",
+              "DisplayNotification",
+              "TimeIsOver",
+              "LevelStart",
+              "Pause",
+              "Unpause",
+              "GameManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Managers/OrderManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "OrderSpawned",
+              "OrderExpired",
+              "OrderDelivered",
+              "Init",
+              "StopAndClear",
+              "TrySpawnFirstOrder",
+              "CheckIngredientsMatchOrder",
+              "OrderManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Model/Order.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "IsDelivered",
+              "RemainingTime",
+              "ArrivalTime",
+              "InitialRemainingTime",
+              "OrderData",
+              "Ingredients",
+              "TimeRemainingWhenDelivered",
+              "Expired",
+              "Delivered",
+              "AlertTime",
+              "UpdatedCountdown",
+              "Setup",
+              "SetOrderDelivered",
+              "Order"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Requests/RequestMade.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "_timestampStart",
+              "_timestampEnd",
+              "_faceShown",
+              "_actionRealized",
+              "RequestMade",
+              "RequestMade"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/CharacterSelection.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "characters",
+              "selectedCharacter",
+              "textAssistentName",
+              "textGameAvailables",
+              "songWhenClick",
+              "NextCharacter",
+              "PreviousCharacter",
+              "StartGame",
+              "HandleGoToMenu",
+              "CharacterSelection"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Requests/RequestController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "placeToPutElement1",
+              "placeToPutElement2",
+              "currentRequest",
+              "_currentAssistantResponse",
+              "timestampStart",
+              "timestampEnd",
+              "assistentActions",
+              "_currentAssistant",
+              "songWheBusy",
+              "audioSource",
+              "_isIdle",
+              "Init",
+              "HandleAsking",
+              "CheckIfBoardIsFull",
+              "triggerBusyBeep",
+              "setIsIdle",
+              "StartRequest",
+              "SaveRequestInData",
+              "RequestController"
+            ]
+          }
+        ],
+        "Assets/Scripts/DebugUndercooked.cs": [
+          {
+            "path": "Assets/Scripts/Managers/GameManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "BaseScorePerPlate",
+              "PenaltyExpiredScore",
+              "TimeToReturnPlateSeconds",
+              "TimeRemaining",
+              "Score",
+              "LevelData",
+              "CountdownTick",
+              "ScoreUpdate",
+              "DisplayNotification",
+              "TimeIsOver",
+              "LevelStart",
+              "Pause",
+              "Unpause",
+              "GameManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Requests/RequestController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "placeToPutElement1",
+              "placeToPutElement2",
+              "currentRequest",
+              "_currentAssistantResponse",
+              "timestampStart",
+              "timestampEnd",
+              "assistentActions",
+              "_currentAssistant",
+              "songWheBusy",
+              "audioSource",
+              "_isIdle",
+              "Init",
+              "HandleAsking",
+              "CheckIfBoardIsFull",
+              "triggerBusyBeep",
+              "setIsIdle",
+              "StartRequest",
+              "SaveRequestInData",
+              "RequestController"
+            ]
+          }
+        ],
+        "Assets/Scripts/Managers/LevelManager.cs": [
+          {
+            "path": "Assets/Scripts/Managers/GameManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "BaseScorePerPlate",
+              "PenaltyExpiredScore",
+              "TimeToReturnPlateSeconds",
+              "TimeRemaining",
+              "Score",
+              "LevelData",
+              "CountdownTick",
+              "ScoreUpdate",
+              "DisplayNotification",
+              "TimeIsOver",
+              "LevelStart",
+              "Pause",
+              "Unpause",
+              "GameManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/CharacterSelection.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "characters",
+              "selectedCharacter",
+              "textAssistentName",
+              "textGameAvailables",
+              "songWhenClick",
+              "NextCharacter",
+              "PreviousCharacter",
+              "StartGame",
+              "HandleGoToMenu",
+              "CharacterSelection"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Managers/TutorialManager.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "popUps",
+              "backgroundScene",
+              "waitTime",
+              "isOrderShown",
+              "isTomateSettedOnTable",
+              "isTomateCutting",
+              "wasCutted",
+              "isCutting",
+              "isCooking",
+              "isReady",
+              "isPlateOnTable",
+              "isDelivering",
+              "wasDeliver",
+              "Init",
+              "wasOrderShown",
+              "isTomateOverTable",
+              "isTomateBeingCutted",
+              "cutTomatoCutted",
+              "doItAgain",
+              "addSlicesToCook",
+              "waitingBeMealReady",
+              "takeOffMealFromOven",
+              "requestAssistantToDeliverMeal",
+              "waitingDelivery",
+              "congratz",
+              "letsPlay",
+              "waitingAssistentAction",
+              "checkArrows",
+              "NextPopup",
+              "TutorialManager"
+            ]
+          }
+        ],
+        "Assets/Scripts/UI/MenuPanelUI.cs": [
+          {
+            "path": "Assets/Scripts/Managers/GameManager.cs",
+            "batchIndex": 4,
+            "symbols": [
+              "BaseScorePerPlate",
+              "PenaltyExpiredScore",
+              "TimeToReturnPlateSeconds",
+              "TimeRemaining",
+              "Score",
+              "LevelData",
+              "CountdownTick",
+              "ScoreUpdate",
+              "DisplayNotification",
+              "TimeIsOver",
+              "LevelStart",
+              "Pause",
+              "Unpause",
+              "GameManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Player/PlayerController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "_requestController",
+              "ActivatePlayer",
+              "DeactivatePlayer",
+              "requestHelpFor",
+              "PlayerController"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 4,
+      "files": [
+        {
+          "path": "Assets/Scripts/Managers/CameraManager.cs",
+          "language": "csharp",
+          "sizeLines": 114,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Managers/GameManager.cs",
+          "language": "csharp",
+          "sizeLines": 252,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Managers/OrderManager.cs",
+          "language": "csharp",
+          "sizeLines": 194,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Managers/SoftGameManager.cs",
+          "language": "csharp",
+          "sizeLines": 48,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Model/Order.cs",
+          "language": "csharp",
+          "sizeLines": 114,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Player/InputController.cs",
+          "language": "csharp",
+          "sizeLines": 188,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/UI/CountdownUI.cs",
+          "language": "csharp",
+          "sizeLines": 56,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/UI/DeliverCountertopUI.cs",
+          "language": "csharp",
+          "sizeLines": 70,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/UI/NotificationUI.cs",
+          "language": "csharp",
+          "sizeLines": 39,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/UI/OrderUI.cs",
+          "language": "csharp",
+          "sizeLines": 250,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/UI/OrdersPanelUI.cs",
+          "language": "csharp",
+          "sizeLines": 88,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/UI/ScoreUI.cs",
+          "language": "csharp",
+          "sizeLines": 97,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "Assets/Scripts/Managers/CameraManager.cs": [
+          "Assets/Scripts/Player/InputController.cs"
+        ],
+        "Assets/Scripts/Managers/GameManager.cs": [
+          "Assets/Scripts/Appliances/DeliverCountertop.cs",
+          "Assets/Scripts/Appliances/DishTray.cs",
+          "Assets/Scripts/Appliances/Plate.cs",
+          "Assets/Scripts/DebugUndercooked.cs",
+          "Assets/Scripts/Managers/CameraManager.cs",
+          "Assets/Scripts/Managers/LevelManager.cs",
+          "Assets/Scripts/Managers/OrderManager.cs",
+          "Assets/Scripts/Managers/TutorialManager.cs",
+          "Assets/Scripts/Model/Order.cs",
+          "Assets/Scripts/Player/InputController.cs",
+          "Assets/Scripts/UI/MenuPanelUI.cs",
+          "Assets/Scripts/UI/NotificationUI.cs"
+        ],
+        "Assets/Scripts/Managers/OrderManager.cs": [
+          "Assets/Scripts/Model/Ingredient.cs",
+          "Assets/Scripts/Model/IngredientType.cs",
+          "Assets/Scripts/Model/Order.cs",
+          "Assets/Scripts/UI/OrdersPanelUI.cs"
+        ],
+        "Assets/Scripts/Managers/SoftGameManager.cs": [
+          "Assets/Scripts/Player/InputController.cs"
+        ],
+        "Assets/Scripts/Model/Order.cs": [],
+        "Assets/Scripts/Player/InputController.cs": [
+          "Assets/Scripts/Player/PlayerController.cs"
+        ],
+        "Assets/Scripts/UI/CountdownUI.cs": [
+          "Assets/Scripts/Managers/GameManager.cs"
+        ],
+        "Assets/Scripts/UI/DeliverCountertopUI.cs": [
+          "Assets/Scripts/Appliances/DeliverCountertop.cs",
+          "Assets/Scripts/Managers/OrderManager.cs",
+          "Assets/Scripts/Model/Order.cs"
+        ],
+        "Assets/Scripts/UI/NotificationUI.cs": [],
+        "Assets/Scripts/UI/OrderUI.cs": [
+          "Assets/Scripts/Model/Order.cs"
+        ],
+        "Assets/Scripts/UI/OrdersPanelUI.cs": [
+          "Assets/Scripts/Managers/OrderManager.cs",
+          "Assets/Scripts/Model/Order.cs",
+          "Assets/Scripts/UI/OrderUI.cs"
+        ],
+        "Assets/Scripts/UI/ScoreUI.cs": [
+          "Assets/Scripts/Managers/GameManager.cs"
+        ]
+      },
+      "neighborMap": {
+        "Assets/Scripts/Managers/GameManager.cs": [
+          {
+            "path": "Assets/Scripts/Appliances/DeliverCountertop.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "PlateDropped",
+              "PlateMissing",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "DeliverCountertop"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Appliances/DishTray.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "AddDirtyPlate",
+              "DishTray"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Appliances/Plate.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "IsClean",
+              "Ingredients",
+              "IsEmpty",
+              "AddIngredients",
+              "RemoveAllIngredients",
+              "CheckSoupIngredients",
+              "SetClean",
+              "SetDirty",
+              "Pick",
+              "Drop",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "Plate"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/DebugUndercooked.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "DumpToConsole",
+              "DebugUndercooked"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Managers/LevelManager.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "levels",
+              "AssistantSceneName",
+              "TutorialSceneName",
+              "MenuSceneName",
+              "TrainingSceneName",
+              "GameSceneName",
+              "currentLevelIndex",
+              "currentLevel",
+              "_instance",
+              "GetInstance",
+              "UpToNextLevel",
+              "LoadAssistantScene",
+              "LoadMenuScene",
+              "LoadTutorialScene",
+              "LoadGameScene",
+              "ReloadGameScene",
+              "setCurrentLevel",
+              "getCurrentLevel",
+              "getLevelN",
+              "goToLevelN",
+              "goToNextLevel",
+              "goToEndGame",
+              "LevelManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Managers/TutorialManager.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "popUps",
+              "backgroundScene",
+              "waitTime",
+              "isOrderShown",
+              "isTomateSettedOnTable",
+              "isTomateCutting",
+              "wasCutted",
+              "isCutting",
+              "isCooking",
+              "isReady",
+              "isPlateOnTable",
+              "isDelivering",
+              "wasDeliver",
+              "Init",
+              "wasOrderShown",
+              "isTomateOverTable",
+              "isTomateBeingCutted",
+              "cutTomatoCutted",
+              "doItAgain",
+              "addSlicesToCook",
+              "waitingBeMealReady",
+              "takeOffMealFromOven",
+              "requestAssistantToDeliverMeal",
+              "waitingDelivery",
+              "congratz",
+              "letsPlay",
+              "waitingAssistentAction",
+              "checkArrows",
+              "NextPopup",
+              "TutorialManager"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/UI/MenuPanelUI.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "ButtonPressed",
+              "OnResumeButton",
+              "OnRestartButton",
+              "OnQuitButton",
+              "tcleURL",
+              "AnimationUp",
+              "HandleResumeButton",
+              "HandleRestartButton",
+              "HandleQuitButton",
+              "OpenColectMoodBox",
+              "HandleStartTrainButton",
+              "SendBemMalToDatabase",
+              "SendEmojigridToDatabase",
+              "NextLevel",
+              "StartTrainButton",
+              "HandleOpenTCLE",
+              "HandleStartGameButton",
+              "HandleGoToMenu",
+              "HandleGoToMenuScene",
+              "GoFeedbackDifficultMenu",
+              "HandleGoToFeedbackMenu",
+              "HandleGoToEmojiGrid",
+              "HandleGoToSam",
+              "HandleGoToBemMal",
+              "Unpause",
+              "OpenPause",
+              "PauseUnpause",
+              "GameOverMenu",
+              "MenuPanelUI"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Appliances/CookingPot.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "IsCookFinished",
+              "IsBurned",
+              "IsEmpty",
+              "Ingredients",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "EmptyPan",
+              "DroppedIntoHob",
+              "RemovedFromHob",
+              "Pick",
+              "Drop",
+              "CookingPot"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/DatabaseToCsv.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "_level",
+              "_assistant",
+              "totalScore",
+              "numberOfDelivery",
+              "lastArousal",
+              "lastValence",
+              "_posx",
+              "_posy",
+              "_timestamp",
+              "_basepath",
+              "lastPosition",
+              "fileRecord",
+              "filePanas",
+              "_instance",
+              "GetInstance",
+              "Start",
+              "CleanLevel",
+              "GetTimestamp",
+              "getLevel",
+              "getHeaderLevel",
+              "getHeaderDelivery",
+              "getHeaderAssistantModel",
+              "getHeaderRequests",
+              "getHeaderPanas",
+              "getHeaderSam",
+              "getHeaderEmotion",
+              "getEmotion",
+              "getSam",
+              "getDelivery",
+              "getAssistantModel",
+              "writeHeaderPanas",
+              "writePanas",
+              "writeFooterPanas",
+              "DownloadResults",
+              "writeLines",
+              "writeHeader",
+              "writeCSV",
+              "HandleOrderDelivered",
+              "setEmotionFeedback",
+              "setCurrentLevel",
+              "setAssistant",
+              "setRequestMade",
+              "calculateX_EmojiGrid",
+              "calculateY_EmojiGrid",
+              "setLastEmojiGrid",
+              "setSam",
+              "DatabaseToCsv"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Requests/RequestController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "placeToPutElement1",
+              "placeToPutElement2",
+              "currentRequest",
+              "_currentAssistantResponse",
+              "timestampStart",
+              "timestampEnd",
+              "assistentActions",
+              "_currentAssistant",
+              "songWheBusy",
+              "audioSource",
+              "_isIdle",
+              "Init",
+              "HandleAsking",
+              "CheckIfBoardIsFull",
+              "triggerBusyBeep",
+              "setIsIdle",
+              "StartRequest",
+              "SaveRequestInData",
+              "RequestController"
+            ]
+          }
+        ],
+        "Assets/Scripts/Managers/OrderManager.cs": [
+          {
+            "path": "Assets/Scripts/Model/Ingredient.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "Status",
+              "Type",
+              "BaseColor",
+              "ProcessTime",
+              "CookTime",
+              "SpriteUI",
+              "Pick",
+              "Drop",
+              "ChangeToProcessed",
+              "ChangeToCooked",
+              "SetMeshRendererEnabled",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "Ingredient"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Model/IngredientType.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "IngredientType"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/DatabaseToCsv.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "_level",
+              "_assistant",
+              "totalScore",
+              "numberOfDelivery",
+              "lastArousal",
+              "lastValence",
+              "_posx",
+              "_posy",
+              "_timestamp",
+              "_basepath",
+              "lastPosition",
+              "fileRecord",
+              "filePanas",
+              "_instance",
+              "GetInstance",
+              "Start",
+              "CleanLevel",
+              "GetTimestamp",
+              "getLevel",
+              "getHeaderLevel",
+              "getHeaderDelivery",
+              "getHeaderAssistantModel",
+              "getHeaderRequests",
+              "getHeaderPanas",
+              "getHeaderSam",
+              "getHeaderEmotion",
+              "getEmotion",
+              "getSam",
+              "getDelivery",
+              "getAssistantModel",
+              "writeHeaderPanas",
+              "writePanas",
+              "writeFooterPanas",
+              "DownloadResults",
+              "writeLines",
+              "writeHeader",
+              "writeCSV",
+              "HandleOrderDelivered",
+              "setEmotionFeedback",
+              "setCurrentLevel",
+              "setAssistant",
+              "setRequestMade",
+              "calculateX_EmojiGrid",
+              "calculateY_EmojiGrid",
+              "setLastEmojiGrid",
+              "setSam",
+              "DatabaseToCsv"
+            ]
+          },
+          {
+            "path": "Assets/Scripts/Managers/TutorialManager.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "popUps",
+              "backgroundScene",
+              "waitTime",
+              "isOrderShown",
+              "isTomateSettedOnTable",
+              "isTomateCutting",
+              "wasCutted",
+              "isCutting",
+              "isCooking",
+              "isReady",
+              "isPlateOnTable",
+              "isDelivering",
+              "wasDeliver",
+              "Init",
+              "wasOrderShown",
+              "isTomateOverTable",
+              "isTomateBeingCutted",
+              "cutTomatoCutted",
+              "doItAgain",
+              "addSlicesToCook",
+              "waitingBeMealReady",
+              "takeOffMealFromOven",
+              "requestAssistantToDeliverMeal",
+              "waitingDelivery",
+              "congratz",
+              "letsPlay",
+              "waitingAssistentAction",
+              "checkArrows",
+              "NextPopup",
+              "TutorialManager"
+            ]
+          }
+        ],
+        "Assets/Scripts/Model/Order.cs": [
+          {
+            "path": "Assets/Scripts/DatabaseToCsv.cs",
+            "batchIndex": 3,
+            "symbols": [
+              "_level",
+              "_assistant",
+              "totalScore",
+              "numberOfDelivery",
+              "lastArousal",
+              "lastValence",
+              "_posx",
+              "_posy",
+              "_timestamp",
+              "_basepath",
+              "lastPosition",
+              "fileRecord",
+              "filePanas",
+              "_instance",
+              "GetInstance",
+              "Start",
+              "CleanLevel",
+              "GetTimestamp",
+              "getLevel",
+              "getHeaderLevel",
+              "getHeaderDelivery",
+              "getHeaderAssistantModel",
+              "getHeaderRequests",
+              "getHeaderPanas",
+              "getHeaderSam",
+              "getHeaderEmotion",
+              "getEmotion",
+              "getSam",
+              "getDelivery",
+              "getAssistantModel",
+              "writeHeaderPanas",
+              "writePanas",
+              "writeFooterPanas",
+              "DownloadResults",
+              "writeLines",
+              "writeHeader",
+              "writeCSV",
+              "HandleOrderDelivered",
+              "setEmotionFeedback",
+              "setCurrentLevel",
+              "setAssistant",
+              "setRequestMade",
+              "calculateX_EmojiGrid",
+              "calculateY_EmojiGrid",
+              "setLastEmojiGrid",
+              "setSam",
+              "DatabaseToCsv"
+            ]
+          }
+        ],
+        "Assets/Scripts/Player/InputController.cs": [
+          {
+            "path": "Assets/Scripts/Player/PlayerController.cs",
+            "batchIndex": 1,
+            "symbols": [
+              "_requestController",
+              "ActivatePlayer",
+              "DeactivatePlayer",
+              "requestHelpFor",
+              "PlayerController"
+            ]
+          }
+        ],
+        "Assets/Scripts/UI/DeliverCountertopUI.cs": [
+          {
+            "path": "Assets/Scripts/Appliances/DeliverCountertop.cs",
+            "batchIndex": 2,
+            "symbols": [
+              "PlateDropped",
+              "PlateMissing",
+              "TryToDropIntoSlot",
+              "TryToPickUpFromSlot",
+              "DeliverCountertop"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 5,
+      "files": [
+        {
+          "path": "ProjectSettings/BurstAotSettings_StandaloneWindows.json",
+          "language": "json",
+          "sizeLines": 17,
+          "fileCategory": "config"
+        },
+        {
+          "path": "ProjectSettings/BurstAotSettings_WebGL.json",
+          "language": "json",
+          "sizeLines": 14,
+          "fileCategory": "config"
+        },
+        {
+          "path": "ProjectSettings/CommonBurstAotSettings.json",
+          "language": "json",
+          "sizeLines": 6,
+          "fileCategory": "config"
+        },
+        {
+          "path": "ProjectSettings/ProjectVersion.txt",
+          "language": "txt",
+          "sizeLines": 2,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "ProjectSettings/SceneTemplateSettings.json",
+          "language": "json",
+          "sizeLines": 125,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "ProjectSettings/BurstAotSettings_StandaloneWindows.json": [],
+        "ProjectSettings/BurstAotSettings_WebGL.json": [],
+        "ProjectSettings/CommonBurstAotSettings.json": [],
+        "ProjectSettings/ProjectVersion.txt": [],
+        "ProjectSettings/SceneTemplateSettings.json": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 6,
+      "files": [
+        {
+          "path": "docs/contexto/README.md",
+          "language": "markdown",
+          "sizeLines": 17,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/contexto/contexto.md",
+          "language": "markdown",
+          "sizeLines": 101,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/contexto/dead-code.md",
+          "language": "markdown",
+          "sizeLines": 70,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/contexto/plano-distribuicao.md",
+          "language": "markdown",
+          "sizeLines": 147,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "docs/contexto/pontos-de-atencao.md",
+          "language": "markdown",
+          "sizeLines": 74,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        "docs/contexto/README.md": [],
+        "docs/contexto/contexto.md": [],
+        "docs/contexto/dead-code.md": [],
+        "docs/contexto/plano-distribuicao.md": [],
+        "docs/contexto/pontos-de-atencao.md": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 7,
+      "files": [
+        {
+          "path": ".vsconfig",
+          "language": "unknown",
+          "sizeLines": 6,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/2D Atlas Speechbubbles Alphabet Numbers/Assets/Scenes/Example_Demo_SceneSettings.lighting",
+          "language": "lighting",
+          "sizeLines": 64,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Art/Animations/BodyExceptHandsAvatarMask.mask",
+          "language": "mask",
+          "sizeLines": 23,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Art/Animations/HandsAvatarMask.mask",
+          "language": "mask",
+          "sizeLines": 23,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Art/Fonts/Boogaloo/OFL.txt",
+          "language": "txt",
+          "sizeLines": 94,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "Assets/Fonts/Roboto/LICENSE.txt",
+          "language": "txt",
+          "sizeLines": 202,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "Assets/Scripts/LookAndRotate.cs",
+          "language": "csharp",
+          "sizeLines": 23,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/UI/FollowTarget.cs",
+          "language": "csharp",
+          "sizeLines": 37,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/UI/VersionInfo.cs",
+          "language": "csharp",
+          "sizeLines": 19,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Undercooked.asmdef",
+          "language": "asmdef",
+          "sizeLines": 20,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Utils/MoveDollyTarget.cs",
+          "language": "csharp",
+          "sizeLines": 44,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs",
+          "language": "csharp",
+          "sizeLines": 27,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Settings/New Lighting Settings.lighting",
+          "language": "lighting",
+          "sizeLines": 63,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Settings/Undercooked.inputactions",
+          "language": "inputactions",
+          "sizeLines": 838,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Shaders/Flames.shadergraph",
+          "language": "shadergraph",
+          "sizeLines": 4601,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Shaders/Highlight.shadergraph",
+          "language": "shadergraph",
+          "sizeLines": 1787,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Shaders/HighlightFlame.shadergraph",
+          "language": "shadergraph",
+          "sizeLines": 3151,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Shaders/ScrollingTexture.shadergraph",
+          "language": "shadergraph",
+          "sizeLines": 1513,
+          "fileCategory": "code"
+        },
+        {
+          "path": "Assets/Shaders/SwingFlames.shadergraph",
+          "language": "shadergraph",
+          "sizeLines": 7101,
+          "fileCategory": "code"
+        },
+        {
+          "path": "License.txt",
+          "language": "txt",
+          "sizeLines": 19,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "Packages/manifest.json",
+          "language": "json",
+          "sizeLines": 55,
+          "fileCategory": "config"
+        },
+        {
+          "path": "Packages/packages-lock.json",
+          "language": "json",
+          "sizeLines": 564,
+          "fileCategory": "config"
+        },
+        {
+          "path": "ProjectSettings/Packages/com.unity.probuilder/Settings.json",
+          "language": "json",
+          "sizeLines": 150,
+          "fileCategory": "config"
+        },
+        {
+          "path": "README.md",
+          "language": "markdown",
+          "sizeLines": 198,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "scripts/publish-web.sh",
+          "language": "shell",
+          "sizeLines": 40,
+          "fileCategory": "script"
+        }
+      ],
+      "batchImportData": {
+        ".vsconfig": [],
+        "Assets/2D Atlas Speechbubbles Alphabet Numbers/Assets/Scenes/Example_Demo_SceneSettings.lighting": [],
+        "Assets/Art/Animations/BodyExceptHandsAvatarMask.mask": [],
+        "Assets/Art/Animations/HandsAvatarMask.mask": [],
+        "Assets/Art/Fonts/Boogaloo/OFL.txt": [],
+        "Assets/Fonts/Roboto/LICENSE.txt": [],
+        "Assets/Scripts/LookAndRotate.cs": [],
+        "Assets/Scripts/UI/FollowTarget.cs": [],
+        "Assets/Scripts/UI/VersionInfo.cs": [],
+        "Assets/Scripts/Undercooked.asmdef": [],
+        "Assets/Scripts/Utils/MoveDollyTarget.cs": [],
+        "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs": [],
+        "Assets/Settings/New Lighting Settings.lighting": [],
+        "Assets/Settings/Undercooked.inputactions": [],
+        "Assets/Shaders/Flames.shadergraph": [],
+        "Assets/Shaders/Highlight.shadergraph": [],
+        "Assets/Shaders/HighlightFlame.shadergraph": [],
+        "Assets/Shaders/ScrollingTexture.shadergraph": [],
+        "Assets/Shaders/SwingFlames.shadergraph": [],
+        "License.txt": [],
+        "Packages/manifest.json": [],
+        "Packages/packages-lock.json": [],
+        "ProjectSettings/Packages/com.unity.probuilder/Settings.json": [],
+        "README.md": [],
+        "scripts/publish-web.sh": []
+      },
+      "neighborMap": {}
+    }
+  ]
+}

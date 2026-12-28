@@ -1,0 +1,1190 @@
+{
+ "nodes": [
+  {
+   "id": "file:Assets/Scripts/AssistentModel.cs",
+   "summary": "ScriptableObject que define cada assistente de IA: apelido, perfil de personalidade (a variável independente do experimento), velocidade, probabilidade de \"dormir\" e jogos disponíveis.",
+   "tags": [
+    "data-model",
+    "scriptableobject",
+    "personalidade",
+    "experimento"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "ScriptableObject com CreateAssetMenu permite criar um asset por assistente sem alterar código."
+  },
+  {
+   "id": "class:Assets/Scripts/AssistentModel.cs:AssistentModel",
+   "summary": "Dados e regras de um assistente: decide se vai ajudar, qual reação facial corresponde ao perfil e quantos jogos restam.",
+   "tags": [
+    "data-model",
+    "personalidade",
+    "scriptableobject"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/AssistentModel.cs:nextShouldHelp",
+   "summary": "Sorteia, com base na probabilidade de dormir, se o assistente atenderá o próximo pedido.",
+   "tags": [
+    "probabilidade",
+    "comportamento-assistente",
+    "experimento"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/AssistentModel.cs:getFaceBasedPersona",
+   "summary": "Mapeia a personalidade (Good, Neutral, Bad) para a expressão exibida (Happy, Confused, Angry).",
+   "tags": [
+    "personalidade",
+    "mapeamento",
+    "expressao-facial"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:Assets/Scripts/CharacterSelection.cs",
+   "summary": "Tela de seleção do assistente: navega entre os personagens, mostra nome e jogos disponíveis e inicia a fase registrando a escolha.",
+   "tags": [
+    "component",
+    "ui",
+    "selecao-de-personagem",
+    "input"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:Assets/Scripts/CharacterSelection.cs:CharacterSelection",
+   "summary": "Controla o carrossel de assistentes via Input System e dispara o início do jogo.",
+   "tags": [
+    "component",
+    "ui",
+    "input",
+    "event-handler"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/CharacterSelection.cs:Awake",
+   "summary": "Associa as ações de input de movimento e início e exibe o assistente atual.",
+   "tags": [
+    "inicializacao",
+    "input",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/CharacterSelection.cs:showAssistantData",
+   "summary": "Ativa o personagem selecionado e atualiza nome e contagem de jogos disponíveis na UI.",
+   "tags": [
+    "ui",
+    "exibicao",
+    "selecao"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/CharacterSelection.cs:HandleEnterChar",
+   "summary": "Inicia o jogo quando Space ou Enter são pressionados.",
+   "tags": [
+    "input",
+    "event-handler",
+    "selecao"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/CharacterSelection.cs:HandleMoveChar",
+   "summary": "Troca o personagem conforme as teclas A/D ou setas.",
+   "tags": [
+    "input",
+    "event-handler",
+    "navegacao"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/CharacterSelection.cs:PreviousCharacter",
+   "summary": "Volta ao personagem anterior de forma circular e toca o som de clique.",
+   "tags": [
+    "navegacao",
+    "ui",
+    "selecao"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/CharacterSelection.cs:StartGame",
+   "summary": "Salva a escolha em PlayerPrefs, consome um jogo do assistente, informa o banco de coleta e carrega a cena de jogo.",
+   "tags": [
+    "fluxo-de-jogo",
+    "persistencia",
+    "coleta-de-dados"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:Assets/Scripts/DialogueSystem.cs",
+   "summary": "Sistema de caixa de diálogo que exibe as falas com efeito de digitação e som, usado para os pedidos de ajuda ao assistente.",
+   "tags": [
+    "component",
+    "ui",
+    "dialogo",
+    "coroutine"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:Assets/Scripts/DialogueSystem.cs:DialogueSystem",
+   "summary": "MonoBehaviour que abre, anima letra a letra e fecha a caixa de diálogo.",
+   "tags": [
+    "component",
+    "ui",
+    "dialogo",
+    "coroutine"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/DialogueSystem.cs:StartTalking",
+   "summary": "Abre a caixa de diálogo e inicia a coroutine de fala se nenhuma estiver ativa.",
+   "tags": [
+    "dialogo",
+    "coroutine",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/DialogueSystem.cs:StartDialogue",
+   "summary": "Coroutine que percorre as linhas de diálogo e aguarda o fim da exibição.",
+   "tags": [
+    "coroutine",
+    "dialogo",
+    "sequenciamento"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/DialogueSystem.cs:DisplayString",
+   "summary": "Coroutine que escreve o texto caractere por caractere com atraso e efeito sonoro.",
+   "tags": [
+    "coroutine",
+    "animacao-de-texto",
+    "audio"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/DialogueSystem.cs:OutOfRange",
+   "summary": "Interrompe as coroutines, reseta o estado e esconde o diálogo.",
+   "tags": [
+    "dialogo",
+    "reset",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:Assets/Scripts/LoadCharacter.cs",
+   "summary": "Ativa na cena de jogo o assistente escolhido na seleção (lido de PlayerPrefs) e mostra seu nome.",
+   "tags": [
+    "component",
+    "inicializacao",
+    "selecao-de-personagem"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:Assets/Scripts/LoadCharacter.cs:LoadCharacter",
+   "summary": "Expõe o assistente atual (myCurrentAssistant) para os demais componentes.",
+   "tags": [
+    "component",
+    "inicializacao",
+    "assistente"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/LoadCharacter.cs:Awake",
+   "summary": "Lê o índice salvo, ativa o personagem correspondente e atualiza o rótulo.",
+   "tags": [
+    "inicializacao",
+    "persistencia",
+    "selecao-de-personagem"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:Assets/Scripts/Managers/TutorialManager.cs",
+   "summary": "Conduz o tutorial da fase 0 como uma sequência de popups que avançam conforme flags estáticas marcadas por outras partes do jogo.",
+   "tags": [
+    "tutorial",
+    "manager",
+    "maquina-de-estados",
+    "onboarding"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Flags static servem de canal global de eventos entre o tutorial, o jogador e o assistente, e precisam ser zeradas no Start."
+  },
+  {
+   "id": "class:Assets/Scripts/Managers/TutorialManager.cs:TutorialManager",
+   "summary": "Máquina de estados por índice de popup, ativa apenas no nível de tutorial.",
+   "tags": [
+    "tutorial",
+    "manager",
+    "maquina-de-estados"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:Assets/Scripts/Managers/TutorialManager.cs:Awake",
+   "summary": "Valida as referências no editor e obtém a ação de movimento.",
+   "tags": [
+    "inicializacao",
+    "validacao",
+    "input"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/Managers/TutorialManager.cs:Start",
+   "summary": "Zera as flags do tutorial e, no nível 0, mostra o primeiro popup.",
+   "tags": [
+    "tutorial",
+    "inicializacao",
+    "reset"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Managers/TutorialManager.cs:Init",
+   "summary": "No nível de tutorial, força o primeiro pedido e marca que ele foi exibido.",
+   "tags": [
+    "tutorial",
+    "pedidos",
+    "inicializacao"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/Managers/TutorialManager.cs:Update",
+   "summary": "Despacha a verificação de avanço correspondente ao popup atual.",
+   "tags": [
+    "tutorial",
+    "maquina-de-estados",
+    "loop-de-atualizacao"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Managers/TutorialManager.cs:checkArrows",
+   "summary": "Avança o tutorial quando o jogador usa as teclas de movimento no passo 1.",
+   "tags": [
+    "tutorial",
+    "input",
+    "event-handler"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Managers/TutorialManager.cs:NextPopup",
+   "summary": "Esconde o popup atual e mostra o próximo.",
+   "tags": [
+    "tutorial",
+    "ui",
+    "navegacao"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:Assets/Scripts/Model/FaceData.cs",
+   "summary": "Componente que guarda os balões/faces de humor e devolve o GameObject correspondente a cada ResponseType.",
+   "tags": [
+    "data-model",
+    "expressao-facial",
+    "component"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:Assets/Scripts/Model/FaceData.cs:FaceData",
+   "summary": "Lookup de GameObjects de humor por índice da lista.",
+   "tags": [
+    "data-model",
+    "expressao-facial",
+    "lookup"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/Model/FaceData.cs:GetFace",
+   "summary": "Retorna o GameObject de humor para o tipo de resposta, com Happy como padrão.",
+   "tags": [
+    "lookup",
+    "expressao-facial",
+    "mapeamento"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:Assets/Scripts/Model/PersonalityType.cs",
+   "summary": "Enum dos perfis do assistente (Good, Neutral, Bad), a variável independente do experimento de indução emocional.",
+   "tags": [
+    "type-definition",
+    "enum",
+    "personalidade",
+    "experimento"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:Assets/Scripts/Model/PersonalityType.cs:PersonalityType",
+   "summary": "Enum: facilitador (Good), neutro (Neutral) ou sabotador (Bad).",
+   "tags": [
+    "type-definition",
+    "enum",
+    "personalidade"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:Assets/Scripts/Model/Request.cs",
+   "summary": "Modelo de um pedido de ajuda ao assistente: tipo, objeto-alvo e a frase em português a exibir.",
+   "tags": [
+    "data-model",
+    "pedido",
+    "dialogo"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:Assets/Scripts/Model/Request.cs:Request",
+   "summary": "Agrupa RequestData, tipo e objeto do pedido, montando a mensagem conforme o RequestType.",
+   "tags": [
+    "data-model",
+    "pedido",
+    "assistente"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Model/Request.cs:setRequestType",
+   "summary": "Cria o RequestData e escolhe a mensagem de diálogo do tipo de pedido.",
+   "tags": [
+    "pedido",
+    "mensagem",
+    "mapeamento"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:Assets/Scripts/Model/RequestType.cs",
+   "summary": "Enum das ações que o assistente pode executar: cortar cebola, cortar tomate, entregar pedido, nenhuma ou elemento aleatório.",
+   "tags": [
+    "type-definition",
+    "enum",
+    "pedido"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:Assets/Scripts/Model/RequestType.cs:RequestType",
+   "summary": "Enum dos tipos de pedido ao assistente.",
+   "tags": [
+    "type-definition",
+    "enum",
+    "pedido"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:Assets/Scripts/Model/ResponseType.cs",
+   "summary": "Enum das reações visuais do assistente (Normal, Happy, Confused, Angry, Saluting, Sleepy, Busy).",
+   "tags": [
+    "type-definition",
+    "enum",
+    "expressao-facial"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:Assets/Scripts/Model/ResponseType.cs:ResponseType",
+   "summary": "Enum das expressões que o assistente pode mostrar.",
+   "tags": [
+    "type-definition",
+    "enum",
+    "expressao-facial"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:Assets/Scripts/Player/AssistantController.cs",
+   "summary": "Componente do personagem assistente: referencia seu AssistentModel, o slot de carga e reage aos eventos de cortar e lavar com animações.",
+   "tags": [
+    "component",
+    "assistente",
+    "animacao",
+    "event-handler"
+   ],
+   "complexity": "moderate",
+   "languageNotes": "Assinaturas em eventos static (ChoppingBoard, Sink) exigem desinscrição explícita para evitar referências pendentes."
+  },
+  {
+   "id": "class:Assets/Scripts/Player/AssistantController.cs:AssistantController",
+   "summary": "Expõe modelo, rigidbody e slot do assistente e controla suas animações.",
+   "tags": [
+    "component",
+    "assistente",
+    "animacao"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:Assets/Scripts/Player/InteractableController.cs",
+   "summary": "Detecta por trigger os objetos interagíveis próximos e mantém destacado o mais perto.",
+   "tags": [
+    "component",
+    "interacao",
+    "deteccao",
+    "highlight"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:Assets/Scripts/Player/InteractableController.cs:InteractableController",
+   "summary": "Mantém o conjunto de interagíveis no alcance e expõe CurrentInteractable.",
+   "tags": [
+    "component",
+    "interacao",
+    "deteccao"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/InteractableController.cs:OnTriggerEnter",
+   "summary": "Adiciona ao conjunto um interagível que entrou no alcance.",
+   "tags": [
+    "trigger",
+    "deteccao",
+    "event-handler"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/InteractableController.cs:FixedUpdate",
+   "summary": "Recalcula o interagível mais próximo e move o destaque para ele.",
+   "tags": [
+    "loop-de-fisica",
+    "highlight",
+    "interacao"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/InteractableController.cs:TryGetClosestInteractable",
+   "summary": "Retorna o interagível de menor distância ao pivô do jogador.",
+   "tags": [
+    "busca",
+    "distancia",
+    "interacao"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:Assets/Scripts/Player/PlayerController.cs",
+   "summary": "Controla o participante: movimento e dash, pegar e soltar itens, interação com bancadas, pausa e o pedido de ajuda ao assistente na bancada central.",
+   "tags": [
+    "component",
+    "player",
+    "input",
+    "controller",
+    "interacao"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Usa o Input System com inscrição em InputAction.performed e coroutines para dash e tempo do diálogo."
+  },
+  {
+   "id": "class:Assets/Scripts/Player/PlayerController.cs:PlayerController",
+   "summary": "Personagem jogável que converte input em ações no mundo e encaminha pedidos ao RequestController.",
+   "tags": [
+    "component",
+    "player",
+    "input",
+    "controller"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/PlayerController.cs:Awake",
+   "summary": "Obtém ações de input e componentes e aplica a cor do jogador.",
+   "tags": [
+    "inicializacao",
+    "input",
+    "player"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/PlayerController.cs:SubscribeControllerEvents",
+   "summary": "Assina os eventos de input uma única vez.",
+   "tags": [
+    "input",
+    "event-handler",
+    "inscricao"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/PlayerController.cs:UnsubscribeControllerEvents",
+   "summary": "Remove as assinaturas dos eventos de input.",
+   "tags": [
+    "input",
+    "event-handler",
+    "limpeza"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/PlayerController.cs:typeElementHandled",
+   "summary": "Informa se o nome do objeto é um item tratável (tomate, cebola ou prato).",
+   "tags": [
+    "validacao",
+    "item",
+    "utilitario"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/PlayerController.cs:HandleChoices",
+   "summary": "Decide entre pegar/soltar o item ou pedir ajuda, conforme a bancada seja a central, e marca flags do tutorial.",
+   "tags": [
+    "input",
+    "interacao",
+    "tutorial",
+    "pedido"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/PlayerController.cs:HandleCountertop",
+   "summary": "Monta um Request a partir do item na bancada central e solicita a ajuda.",
+   "tags": [
+    "pedido",
+    "assistente",
+    "interacao"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/PlayerController.cs:requestHelpFor",
+   "summary": "Exibe a fala do pedido, toca o som e entrega o Request ao RequestController.",
+   "tags": [
+    "pedido",
+    "dialogo",
+    "assistente"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/PlayerController.cs:Dash",
+   "summary": "Coroutine que aplica o impulso de dash com duração e cooldown.",
+   "tags": [
+    "movimento",
+    "coroutine",
+    "dash"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/PlayerController.cs:HandlePickUp",
+   "summary": "Pega, solta ou deposita itens entre o slot do jogador e o interagível atual.",
+   "tags": [
+    "interacao",
+    "inventario",
+    "item"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/PlayerController.cs:HandleMove",
+   "summary": "Discretiza o input analógico em direções de movimento.",
+   "tags": [
+    "input",
+    "movimento",
+    "event-handler"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/PlayerController.cs:MoveThePlayer",
+   "summary": "Aplica a velocidade ao rigidbody, preservando o módulo durante o dash.",
+   "tags": [
+    "movimento",
+    "fisica",
+    "player"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Player/PlayerController.cs:CalculateInputDirection",
+   "summary": "Lê o input a cada frame e o discretiza no vetor de direção.",
+   "tags": [
+    "input",
+    "movimento",
+    "normalizacao"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:Assets/Scripts/Requests/ChangeFace.cs",
+   "summary": "Troca a face do assistente conforme o ResponseType e dispara uma animação curta de destaque.",
+   "tags": [
+    "component",
+    "expressao-facial",
+    "animacao"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:Assets/Scripts/Requests/ChangeFace.cs:ChangeFace",
+   "summary": "Alterna os GameObjects de face do assistente.",
+   "tags": [
+    "component",
+    "expressao-facial",
+    "animacao"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/ChangeFace.cs:changeFace",
+   "summary": "Desativa a face atual, ativa a correspondente à resposta e anima a cabeça por 2 s.",
+   "tags": [
+    "expressao-facial",
+    "animacao",
+    "mapeamento"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:Assets/Scripts/Requests/FollowAssistent.cs",
+   "summary": "Orquestra o comportamento do assistente: estado ocioso/ocupado, reações faciais e sonoras, diálogo e execução do caminho da tarefa pedida.",
+   "tags": [
+    "component",
+    "assistente",
+    "orquestracao",
+    "coroutine"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "class:Assets/Scripts/Requests/FollowAssistent.cs:FollowAssistent",
+   "summary": "Traduz pedidos em reações e em execução de PathForActions para o assistente atual.",
+   "tags": [
+    "component",
+    "assistente",
+    "orquestracao"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:Start",
+   "summary": "Cria um PathForActions por tipo de pedido e os associa ao assistente atual.",
+   "tags": [
+    "inicializacao",
+    "assistente",
+    "pathfinding"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:IAmBusy",
+   "summary": "Toca o som de ocupado e mostra a reação Busy.",
+   "tags": [
+    "feedback",
+    "assistente",
+    "audio"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:BoringOperation",
+   "summary": "Simula o assistente dormindo: reação Sleepy, volta a ocioso e restaura a face depois.",
+   "tags": [
+    "assistente",
+    "sabotagem",
+    "reacao"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartOperation",
+   "summary": "Reage com a expressão do perfil e inicia o caminho correspondente ao tipo de pedido.",
+   "tags": [
+    "assistente",
+    "execucao-de-tarefa",
+    "despacho"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartReaction",
+   "summary": "Mostra o balão de humor, troca a face e abre/fecha o diálogo.",
+   "tags": [
+    "reacao",
+    "expressao-facial",
+    "coroutine"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartDialog",
+   "summary": "Coroutine que abre o balão de diálogo do assistente após 1 s.",
+   "tags": [
+    "dialogo",
+    "coroutine",
+    "audio"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/FollowAssistent.cs:UpdateOperation",
+   "summary": "Avança o caminho ativo e, ao terminar, volta o assistente ao estado ocioso.",
+   "tags": [
+    "loop-de-atualizacao",
+    "assistente",
+    "estado"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:Assets/Scripts/Requests/PathForActions.cs",
+   "summary": "Scripta as tarefas do assistente como sequências de passos (ir até o item, pegar, cortar, entregar), com movimento e rotação manuais.",
+   "tags": [
+    "assistente",
+    "maquina-de-estados",
+    "movimento",
+    "execucao-de-tarefa"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Classe C# pura (não é MonoBehaviour): o Update é chamado manualmente e um delegate com timer substitui coroutines."
+  },
+  {
+   "id": "class:Assets/Scripts/Requests/PathForActions.cs:PathForActions",
+   "summary": "Máquina de passos que move o assistente e manipula itens para um RequestType.",
+   "tags": [
+    "assistente",
+    "maquina-de-estados",
+    "movimento"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:PathForActions",
+   "summary": "Construtor que guarda bancadas-alvo e o tipo de ação do caminho.",
+   "tags": [
+    "construtor",
+    "assistente",
+    "configuracao"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:SetCurrentAssistant",
+   "summary": "Vincula animator, slot, detector de interação e velocidade do assistente escolhido.",
+   "tags": [
+    "inicializacao",
+    "assistente",
+    "configuracao"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:findCompletePlate",
+   "summary": "Procura um prato nas bancadas e o define como alvo.",
+   "tags": [
+    "busca",
+    "prato",
+    "entrega"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:findAndSetVegetable",
+   "summary": "Procura o primeiro ingrediente nas bancadas; o parâmetro isTomato não altera o resultado.",
+   "tags": [
+    "busca",
+    "ingrediente",
+    "assistente"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:isObjectAvailable",
+   "summary": "Verifica se existe o objeto necessário para a ação.",
+   "tags": [
+    "validacao",
+    "busca",
+    "assistente"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:StartOperation",
+   "summary": "Reinicia os passos usando o objeto do pedido como alvo, ou conclui se nada for encontrado.",
+   "tags": [
+    "execucao-de-tarefa",
+    "inicializacao",
+    "assistente"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:NextStep",
+   "summary": "Incrementa o passo e despacha para a sequência do tipo de ação.",
+   "tags": [
+    "despacho",
+    "maquina-de-estados",
+    "assistente"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:NextStepForDelivery",
+   "summary": "Sequência de passos para entregar um prato.",
+   "tags": [
+    "entrega",
+    "maquina-de-estados",
+    "sequenciamento"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:NextStepForDebug",
+   "summary": "Sequência de depuração que move um elemento para uma mesa vazia.",
+   "tags": [
+    "debug",
+    "maquina-de-estados",
+    "sequenciamento"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:NextStepForVegetable",
+   "summary": "Sequência de passos para buscar, cortar e devolver um vegetal.",
+   "tags": [
+    "corte",
+    "maquina-de-estados",
+    "sequenciamento"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:DoTheSlicing",
+   "summary": "Coloca o vegetal na tábua, inicia o corte e espera 5 s.",
+   "tags": [
+    "corte",
+    "interacao",
+    "temporizador"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:GoToEmptyTable",
+   "summary": "Escolhe uma das duas mesas de apoio vazias como destino.",
+   "tags": [
+    "navegacao",
+    "mesa",
+    "selecao"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:IsEmptyThisSlot",
+   "summary": "Verifica se o slot de uma bancada está livre.",
+   "tags": [
+    "validacao",
+    "slot",
+    "bancada"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:HandlePickUp",
+   "summary": "Pega, solta ou deposita itens entre o assistente e um interagível.",
+   "tags": [
+    "interacao",
+    "inventario",
+    "item"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:UpdateForWaitMechanism",
+   "summary": "Executa o callback quando o tempo de espera expira.",
+   "tags": [
+    "temporizador",
+    "callback",
+    "assistente"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:Update",
+   "summary": "Processa a espera, a rotação e o movimento e avança ao chegar no alvo.",
+   "tags": [
+    "loop-de-atualizacao",
+    "movimento",
+    "maquina-de-estados"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:RotateTowardsTarget",
+   "summary": "Rotaciona o assistente gradualmente em direção ao alvo.",
+   "tags": [
+    "rotacao",
+    "movimento",
+    "assistente"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/PathForActions.cs:MoveTowardsTarget",
+   "summary": "Move o assistente até ficar a 1 unidade do alvo.",
+   "tags": [
+    "movimento",
+    "assistente",
+    "navegacao"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:Assets/Scripts/Requests/RequestController.cs",
+   "summary": "Recebe pedidos do jogador, decide se o assistente está ocupado, dormindo ou disposto e registra cada operação para a coleta de dados.",
+   "tags": [
+    "controller",
+    "assistente",
+    "pedido",
+    "coleta-de-dados"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "class:Assets/Scripts/Requests/RequestController.cs:RequestController",
+   "summary": "Ponte entre o jogador, o comportamento do assistente e o registro em CSV.",
+   "tags": [
+    "controller",
+    "assistente",
+    "pedido"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/RequestController.cs:HandleAsking",
+   "summary": "Aceita o pedido se o assistente estiver ocioso e houver mesa livre; caso contrário sinaliza ocupado ou ignora.",
+   "tags": [
+    "pedido",
+    "validacao",
+    "assistente"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/RequestController.cs:IsEmptyThisSlot",
+   "summary": "Verifica se a mesa de apoio está livre.",
+   "tags": [
+    "validacao",
+    "slot",
+    "bancada"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/RequestController.cs:setIsIdle",
+   "summary": "Atualiza o estado ocioso e salva o pedido ao concluir uma tarefa.",
+   "tags": [
+    "estado",
+    "coleta-de-dados",
+    "assistente"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/RequestController.cs:StartRequest",
+   "summary": "Aplica o perfil: sorteia se o assistente dorme ou inicia a tarefa com a expressão correspondente.",
+   "tags": [
+    "experimento",
+    "assistente",
+    "personalidade"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:Assets/Scripts/Requests/RequestController.cs:SaveRequestInData",
+   "summary": "Registra início, fim, expressão e ação do pedido via DatabaseToCsv.",
+   "tags": [
+    "coleta-de-dados",
+    "persistencia",
+    "csv"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:Assets/Scripts/Requests/RequestMade.cs",
+   "summary": "Registro de um pedido atendido (tempos de início e fim, expressão mostrada e ação) para exportação.",
+   "tags": [
+    "data-model",
+    "coleta-de-dados",
+    "pedido"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "class:Assets/Scripts/Requests/RequestMade.cs:RequestMade",
+   "summary": "DTO de uma operação realizada pelo assistente.",
+   "tags": [
+    "data-model",
+    "dto",
+    "coleta-de-dados"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "function:Assets/Scripts/CharacterSelection.cs:StartGame",
+   "target": "function:Assets/Scripts/DatabaseToCsv.cs:setAssistant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/CharacterSelection.cs:StartGame",
+   "target": "function:Assets/Scripts/Managers/LevelManager.cs:LoadGameScene",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Requests/RequestController.cs:SaveRequestInData",
+   "target": "function:Assets/Scripts/DatabaseToCsv.cs:setRequestMade",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Managers/TutorialManager.cs:Init",
+   "target": "function:Assets/Scripts/Managers/OrderManager.cs:TrySpawnFirstOrder",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Managers/TutorialManager.cs:Start",
+   "target": "function:Assets/Scripts/Managers/LevelManager.cs:getCurrentLevel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Managers/TutorialManager.cs:Update",
+   "target": "function:Assets/Scripts/Managers/LevelManager.cs:getCurrentLevel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Player/PlayerController.cs:requestHelpFor",
+   "target": "function:Assets/Scripts/Requests/RequestController.cs:HandleAsking",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Player/PlayerController.cs:requestHelpFor",
+   "target": "function:Assets/Scripts/DialogueSystem.cs:StartTalking",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Player/PlayerController.cs:HandleCountertop",
+   "target": "function:Assets/Scripts/Model/Request.cs:setRequestType",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Requests/RequestController.cs:StartRequest",
+   "target": "function:Assets/Scripts/AssistentModel.cs:nextShouldHelp",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Requests/RequestController.cs:StartRequest",
+   "target": "function:Assets/Scripts/AssistentModel.cs:getFaceBasedPersona",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Requests/RequestController.cs:StartRequest",
+   "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:BoringOperation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Requests/RequestController.cs:StartRequest",
+   "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartOperation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Requests/FollowAssistent.cs:IAmBusy",
+   "target": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartReaction",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartOperation",
+   "target": "function:Assets/Scripts/Requests/PathForActions.cs:StartOperation",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Requests/FollowAssistent.cs:UpdateOperation",
+   "target": "function:Assets/Scripts/Requests/PathForActions.cs:Update",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Requests/FollowAssistent.cs:Start",
+   "target": "function:Assets/Scripts/Requests/PathForActions.cs:SetCurrentAssistant",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartReaction",
+   "target": "function:Assets/Scripts/Model/FaceData.cs:GetFace",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:Assets/Scripts/Requests/FollowAssistent.cs:StartReaction",
+   "target": "function:Assets/Scripts/Requests/ChangeFace.cs:changeFace",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

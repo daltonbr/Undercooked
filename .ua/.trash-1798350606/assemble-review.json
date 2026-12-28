@@ -1,0 +1,15 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 0,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "runId confere com analysis-run.json; nenhum arquivo falhou; cobertura 94/94.",
+    "502 nós e 1148 arestas; sem arestas pendentes, autoarestas, tipos ou complexidades inválidos.",
+    "Os 165 pares do importMap têm aresta imports. As outras 69 arestas imports ligam arquivos a módulos de namespace C#.",
+    "Os 9 nós module (namespaces/projeto) são sintéticos e não têm filePath; nome e resumos foram traduzidos para pt-BR.",
+    "17 nós de assets, shaders, licenças, configurações e scripts estão sem arestas; nenhuma foi inventada."
+  ]
+}

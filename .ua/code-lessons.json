@@ -1,0 +1,2386 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-27T05:49:44.896Z",
+  "files": {
+    "README.md": {
+      "overview": "Porta de entrada do repositório: apresenta o **Let's Cook** como *serious game* de indução emocional controlada e o **Undercooked** como o predecessor técnico. É a primeira parada do tour, porque explica por que as mecânicas do jogo existem.",
+      "sections": [
+        {
+          "title": "Protocolo e racional experimental",
+          "lineRange": [
+            1,
+            23
+          ],
+          "explanation": "Define o projeto (com o registro CAAE) e o objetivo: manipular estados emocionais por meio de agentes de IA em uma simulação de cozinha com pressão de tempo. A manipulação é operacionalizada pela variação do comportamento do assistente.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Game design e ambiente",
+          "lineRange": [
+            26,
+            72
+          ],
+          "explanation": "Rodadas de **60 segundos**, um participante cooperando com um assistente, pontuação de 0 a 3 estrelas, quatro estações e duas receitas (tomate com tomate, cebola com cebola). O escopo pequeno favorece o controle experimental. Observe que o README cita Unity 2021 LTS, enquanto `contexto.md` registra uma versão mais nova.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Perfis do assistente",
+          "lineRange": [
+            76,
+            115
+          ],
+          "explanation": "A variável independente: **Facilitator**, **Neutral** (controle) e **Detractor**. Cada um difere em velocidade, cooperação e emojis. No código, eles correspondem a `PersonalityType` Good, Neutral e Bad.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Undercooked, o predecessor",
+          "lineRange": [
+            119,
+            160
+          ],
+          "explanation": "Recriação sem fins comerciais de Overcooked, feita como exercício de arquitetura. A lista de sistemas (`Interactable`, `IPickable`, pick/drop contextual, corte, cozimento) é um bom mapa das classes que você vai encontrar.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Técnicas e ferramentas",
+          "lineRange": [
+            164,
+            199
+          ],
+          "explanation": "Cita Coroutines, `async/await`, *pattern matching*, Input System orientado a eventos, Cinemachine e LeanTransition. Fecha explicando que o Let's Cook estende essa base para pesquisa experimental.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "docs/contexto/contexto.md": {
+      "overview": "Nota de contexto que liga o protocolo do README ao código: perfis com seus parâmetros, mapa de pastas, fluxo de cenas, dados coletados e versões. Use como índice antes de abrir os scripts; os fatos sobre build e git são um retrato de quando a nota foi escrita.",
+      "sections": [
+        {
+          "title": "Objetivo e origem",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Resume o jogo, a variável independente (perfil do assistente) e a origem técnica no Undercooked, de onde vem a arquitetura de interação e estados.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Perfis e parâmetros",
+          "lineRange": [
+            13,
+            32
+          ],
+          "explanation": "Mapeia os perfis do README para o enum `PersonalityType` e para os cinco assistentes, com velocidade e probabilidade de dormir. \"Dormir\" é deixar de ajudar naquela ação (`AssistentModel.nextShouldHelp`), o mecanismo de sabotagem sutil do perfil Bad.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Arquitetura e padrões",
+          "lineRange": [
+            34,
+            54
+          ],
+          "explanation": "Mapa das pastas de `Assets/Scripts/` e dos padrões recorrentes: `Singleton<T>`, `ScriptableObject` usado como singleton, eventos estáticos e coroutines com `async/await`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Fluxo de cenas",
+          "lineRange": [
+            56,
+            68
+          ],
+          "explanation": "Menu, seleção do assistente, tutorial escrito, treino e níveis. O ponto não óbvio é que `LevelTraining` é a única cena de jogo no build e roda todos os níveis.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Dados e coleta",
+          "lineRange": [
+            70,
+            77
+          ],
+          "explanation": "Descreve os arquivos gerados por sessão (níveis, PANAS e log) e o `FileManager`, que sincroniza o sistema de arquivos no WebGL. Alerta que há sessões reais de participantes, dados sensíveis que não devem ser copiados nem publicados.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Versões e histórico",
+          "lineRange": [
+            79,
+            101
+          ],
+          "explanation": "Registra a versão do Unity, os pacotes, o alvo WebGL e a evolução do git. Os commits de refatoração por namespace explicam os `Undercooked.*` presentes no código.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "Assets/Scripts/UI/MenuPanelUI.cs": {
+      "overview": "Singleton de UI que centraliza pausa, fim de fase com estrelas, link do TCLE e a sequência de autorrelato emocional. Quase toda a API é estática e acessa `Instance`, o que permite que outros scripts e botões a chamem sem referência direta.",
+      "sections": [
+        {
+          "title": "Campos, eventos e TCLE",
+          "lineRange": [
+            14,
+            77
+          ],
+          "explanation": "Referências serializadas para cada painel (pausa, feedback, SAM, EmojiGrid, bem/mal, PANAS, game over) e para as estrelas. Os delegates estáticos `OnResumeButton` e afins são declarados, mas neste arquivo as invocações estão comentadas. `tcleURL` aponta para o formulário do termo de consentimento.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Inicialização e título",
+          "lineRange": [
+            79,
+            116
+          ],
+          "explanation": "`Awake` cacheia os `CanvasGroup` usados nos fades e faz asserts apenas no Editor. `AnimationUp` reduz o título pela metade e usa LeanTransition com `LeanEase.Bounce` para voltar ao tamanho normal.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Botões e coleta inicial",
+          "lineRange": [
+            136,
+            168
+          ],
+          "explanation": "Reiniciar recarrega a cena de jogo via `LevelManager` e sair chama `Application.Quit`. `HandleStartTrainButton` abre primeiro a caixa de humor: o estado emocional é coletado antes do treino, servindo de linha de base.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Gravação do autorrelato",
+          "lineRange": [
+            170,
+            203
+          ],
+          "explanation": "`SendBemMalToDatabase` apenas fecha os painéis e não usa os valores recebidos. Já `SendEmojigridToDatabase` chama `setEmotionFeedback` e `writeCSV`, e decide o próximo passo pela cena ativa: no `Menu` avança o fluxo; nas demais mostra o game over.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Navegação entre fases",
+          "lineRange": [
+            205,
+            253
+          ],
+          "explanation": "`NextLevel` manda para o tutorial quando o índice é 0 e, caso contrário, para a seleção de assistente. Também abre o TCLE no navegador e volta ao menu, escondendo o painel PANAS quando necessário.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Sequência dos instrumentos",
+          "lineRange": [
+            255,
+            294
+          ],
+          "explanation": "Cada método liga uma camada (EmojiGrid, SAM ou bem/mal) e desliga as outras. Atenção a `HandleGoToFeedbackMenu`: além de abrir a coleta, ele chama `UpToNextLevel`, então a progressão de nível acontece aqui.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Pausa e retomada",
+          "lineRange": [
+            297,
+            332
+          ],
+          "explanation": "Pausar zera `Time.timeScale`, define o botão selecionado no `EventSystem` (necessário para navegar por teclado) e faz o fade. `Unpause` desativa o painel imediatamente e restaura o `timeScale` ao fim da transição, que presumivelmente avança em tempo real.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Menu de game over",
+          "lineRange": [
+            334,
+            364
+          ],
+          "explanation": "Funciona como *toggle*: se o painel está fechado, fecha a pausa, congela o tempo, exibe o painel e calcula as estrelas; se já está aberto, esconde e retoma o tempo.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Cálculo das estrelas",
+          "lineRange": [
+            366,
+            409
+          ],
+          "explanation": "Lê a pontuação e os três limiares do `LevelData`, zera a escala das estrelas e anima de zero a três com `JoinTransition`, o que as encadeia em sequência. O próprio comentário TODO reconhece que essa lógica poderia sair da UI de menu.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "Assets/Scripts/Player/TutorialHandler.cs": {
+      "overview": "Controla o tutorial escrito: troca de páginas por teclado ou botões e, na última, segue para a seleção do assistente. É a etapa de instrução padronizada antes do treino.",
+      "sections": [
+        {
+          "title": "Páginas e assinaturas de input",
+          "lineRange": [
+            7,
+            27
+          ],
+          "explanation": "Guarda as páginas, o índice atual e o som de clique. `_moveAction` e `_startAtPlayerAction` apontam para a **mesma** ação `Move`, apesar do nome da segunda; os dois handlers são assinados nela.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Leitura das teclas",
+          "lineRange": [
+            29,
+            59
+          ],
+          "explanation": "O handler converte o controle em `KeyControl` e compara o nome da tecla. `A` volta e `D` avança. Como o código assina só `Move`, os ramos `Enter` e `Space` só disparariam se essa ação tivesse essas teclas; em `Undercooked.inputactions` ela tem apenas WASD e setas. O cast também pressupõe que o input venha de um teclado.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Avançar e voltar páginas",
+          "lineRange": [
+            62,
+            92
+          ],
+          "explanation": "`NextPage` toca o som e, se está na última página, sai do tutorial. `PreviousPage` trava no índice 0 em vez de dar a volta.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Saída para a seleção",
+          "lineRange": [
+            94,
+            100
+          ],
+          "explanation": "Desassina os handlers antes de carregar a cena, mas remove `HandleMoveTutorial` das duas referências e nunca `HandleEnterTutorial`, que continua assinado na ação.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "Assets/Scripts/CharacterSelection.cs": {
+      "overview": "Tela em que se escolhe o assistente, ou seja, a condição experimental. Mostra apelido e jogos restantes, salva a escolha, registra o modelo no CSV e carrega a cena de jogo.",
+      "sections": [
+        {
+          "title": "Estado e input",
+          "lineRange": [
+            9,
+            35
+          ],
+          "explanation": "O array `characters` contém os objetos dos assistentes. `Awake` mostra o primeiro e assina `Move` para navegar e `Start@Player` para confirmar.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Exibição dos dados",
+          "lineRange": [
+            37,
+            57
+          ],
+          "explanation": "Ativa o personagem e lê seu `AssistentModel` a partir do `AssistantController`. O texto trata zero, singular e plural dos jogos disponíveis.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Handlers de teclado",
+          "lineRange": [
+            59,
+            86
+          ],
+          "explanation": "`A`/seta esquerda e `D`/seta direita navegam; `Space` ou `Enter` confirmam. Note que, em `Undercooked.inputactions`, `Start@Player` é ligada a Enter e Escape, então com esse asset `Space` não chegaria por aqui.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Navegação circular",
+          "lineRange": [
+            89,
+            114
+          ],
+          "explanation": "Desativa o personagem atual e avança com aritmética modular (ou soma o tamanho ao voltar de 0), atualizando o texto e tocando o som.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Confirmação e início do jogo",
+          "lineRange": [
+            116,
+            154
+          ],
+          "explanation": "Salva o índice em `PlayerPrefs` e bloqueia assistentes sem jogos. Fora do treino (índice diferente de 0), consome um jogo com `reduceOneGame`. Depois desassina o input, informa o modelo a `DatabaseToCsv` e chama `LoadGameScene`. `HandleGoToMenu` volta ao menu.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "Assets/Scripts/Managers/GameManager.cs": {
+      "overview": "Orquestra uma fase: avisos iniciais, pedidos, tutorial, cronômetro, pontuação, devolução de pratos e encerramento. Conecta-se aos demais sistemas principalmente por eventos estáticos.",
+      "sections": [
+        {
+          "title": "Dependências, constantes e pontuação",
+          "lineRange": [
+            16,
+            50
+          ],
+          "explanation": "Herda de `Singleton<T>` e exige um `OrderManager`. Define 20 pontos por prato, 10 de penalidade e 3 s para o prato voltar. O setter privado de `Score` dispara `OnScoreUpdate` com o total e o delta, de modo que a UI não precisa consultar o valor a cada frame.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Eventos da fase",
+          "lineRange": [
+            52,
+            76
+          ],
+          "explanation": "Declara os eventos estáticos (contagem, pontuação, notificação, fim de tempo, início de fase). `Awake` valida referências só no Editor. `OnDisplayNotification` e `OnTimeIsOver` são declarados, mas não são disparados neste arquivo.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Arranque do game loop",
+          "lineRange": [
+            78,
+            103
+          ],
+          "explanation": "`Start` é `async void` e aguarda `GameLoop`: troca a câmera dolly, espera 3 s com `Awaitable.WaitForSecondsAsync` e busca o nível atual no `LevelManager`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Início do nível",
+          "lineRange": [
+            106,
+            152
+          ],
+          "explanation": "Zera pontos, define o tempo e exibe \"Pronto?\" e \"Vai!\" antes de iniciar pedidos e tutorial, garantindo um começo padronizado. Depois assina a pausa e liga o cronômetro. O `InputController` atual não chama `SubscribePlayerActions`, então `OnStartPressedAtPlayer` não é disparado por ele; a pausa por ESC vem do `PlayerController`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Eventos, pontuação e pausa",
+          "lineRange": [
+            154,
+            197
+          ],
+          "explanation": "Assina em `OnEnable` e desassina em `OnDisable`, evitando referências penduradas em eventos estáticos. Entrega soma base mais gorjeta; expiração subtrai. `Pause` e `Unpause` apenas delegam ao mesmo *toggle* do `MenuPanelUI`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Prato entregue",
+          "lineRange": [
+            199,
+            213
+          ],
+          "explanation": "Ao receber um prato, confere os ingredientes com os pedidos, esvazia-o e o devolve à bandeja após 3 s. A chamada `SetDirty` está comentada: a mecânica de louça suja está desativada aqui, embora o método se chame `AddDirtyPlate`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Cronômetro e fim de fase",
+          "lineRange": [
+            215,
+            252
+          ],
+          "explanation": "A coroutine decrementa `TimeRemaining` a cada segundo e emite `OnCountdownTick`; como usa `WaitForSeconds`, para quando `timeScale` é 0. `TimeOver` avisa, abre o feedback de dificuldade e limpa os pedidos. Repare que ele remove `OnStartPressedAtMenu`, mas a assinatura feita foi em `OnStartPressedAtPlayer`.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "Assets/Scripts/Managers/LevelManager.cs": {
+      "overview": "`ScriptableObject` usado como singleton para guardar os níveis e o índice atual e para trocar de cena. Os campos estáticos carregam a progressão de uma cena para a outra.",
+      "sections": [
+        {
+          "title": "Nomes de cenas e estado",
+          "lineRange": [
+            12,
+            26
+          ],
+          "explanation": "Array de 12 `LevelData`, nomes das cenas e índice/nível atual estáticos. `GameSceneName` e `TrainingSceneName` são iguais (`LevelTraining`): a mesma cena roda treino e jogo.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Carregamento dos níveis",
+          "lineRange": [
+            28,
+            57
+          ],
+          "explanation": "Carrega os assets de `Resources/Levels`. A posição 0 é o treino, de 1 a 10 são os níveis e a 11 repete o treino.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Obtenção do singleton",
+          "lineRange": [
+            58,
+            74
+          ],
+          "explanation": "Tenta achar uma instância existente com `FindObjectOfType` (útil após recompilar em Play Mode) e, se não houver, cria com `CreateInstance` e chama `StartLevels`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Avanço de nível",
+          "lineRange": [
+            76,
+            84
+          ],
+          "explanation": "Grava a pontuação no `LevelData` que acabou e incrementa o índice. Não há verificação de limite do array.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Carregamento de cenas",
+          "lineRange": [
+            87,
+            137
+          ],
+          "explanation": "Um método por cena. `LoadTutorialScene` zera o índice. `LoadGameScene` limpa e identifica o nível no `DatabaseToCsv` antes de carregar; os dois ramos do `if` levam hoje à mesma cena. `ReloadGameScene` reaproveita esse caminho.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Consulta e saltos de nível",
+          "lineRange": [
+            140,
+            177
+          ],
+          "explanation": "Getters e setters do nível atual e saltos para um índice. Em `goToNextLevel`, quando o índice é 10, `goToEndGame` só registra um log e a execução continua incrementando.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "Assets/Scripts/Player/PlayerController.cs": {
+      "overview": "Controla o cozinheiro do participante: input, movimento, pegar e soltar, animações, pausa e o pedido de ajuda ao assistente pela bancada do meio. É o principal ponto de contato entre a ação do participante e a manipulação experimental.",
+      "sections": [
+        {
+          "title": "Referências e configuração",
+          "lineRange": [
+            15,
+            74
+          ],
+          "explanation": "Agrupa referências de física, animação, ações de input, diálogo, áudio e parâmetros de dash e velocidade. Os parâmetros do Animator são convertidos em hash uma única vez com `Animator.StringToHash`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Inicialização e ativação",
+          "lineRange": [
+            76,
+            134
+          ],
+          "explanation": "`Awake` resolve as ações pelo nome e aplica a cor do jogador. `Start` ativa o controle; `ActivatePlayer` e `DeactivatePlayer` ligam e desligam input e seletor. Os eventos das bancadas são assinados em `OnEnable`/`OnDisable`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Assinaturas de eventos",
+          "lineRange": [
+            136,
+            177
+          ],
+          "explanation": "A flag `_hasSubscribedControllerEvents` evita assinatura dupla. `PickUp` vai para `HandleChoices`, `Interact` para `HandleInteract` e `PauseGame` para `HandlePause`. A linha do dash está comentada, portanto ele não é acionado.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Animações de corte e limpeza",
+          "lineRange": [
+            179,
+            232
+          ],
+          "explanation": "Como os eventos de `ChoppingBoard` e `Sink` são estáticos, cada handler confere se o evento é para este jogador antes de animar. `HandleDash` e `typeElementHandled` não são usados nas assinaturas atuais.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Decisão pela bancada do meio",
+          "lineRange": [
+            235,
+            297
+          ],
+          "explanation": "Fora da bancada `isMiddle`, a ação é um pick/drop comum. Nela, se está vazia (`isInMyHand` verdadeiro, apesar do nome), o jogador coloca o item; se tem algo, o mesmo botão vira **pedido de ajuda**. Também atualiza flags do `TutorialManager`. Se não houver interagível próximo, `interactable.GetComponent` lança `NullReferenceException`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pedido de ajuda à IA",
+          "lineRange": [
+            306,
+            397
+          ],
+          "explanation": "Cria um `Request` cujo tipo depende do nome do objeto (`Tomato(Clone)`, `Onion(Clone)`, `Plate`), mostra a fala, toca o áudio e entrega a `RequestController.HandleAsking`. A fala fecha após 6 s. O `catch` genérico engole o erro e só registra um log.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Coroutine de dash",
+          "lineRange": [
+            399,
+            412
+          ],
+          "explanation": "A coroutine `Dash` aplica força, partículas e som e controla duração e *cooldown*. Permanece no código, mas sem assinatura de input.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pegar e soltar itens",
+          "lineRange": [
+            415,
+            486
+          ],
+          "explanation": "Com as mãos vazias, pega um `IPickable` solto ou retira do slot (a `CookingPot` é bloqueada). Carregando algo, solta no chão se não há bancada, ou tenta `TryToDropIntoSlot`, que pode recusar; nesse caso o item continua na mão.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Input de interação e pausa",
+          "lineRange": [
+            488,
+            555
+          ],
+          "explanation": "Limiares de 0.3 transformam o eixo em -1, 0 ou 1. `Interact` chama o objeto destacado e ESC abre a pausa. `Update` reposiciona a caixa de diálogo acima do jogador e relê a direção.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Movimento físico e rotação",
+          "lineRange": [
+            557,
+            630
+          ],
+          "explanation": "`FixedUpdate` define `linearVelocity` diretamente (normalizada, para a diagonal não ser mais rápida), alimenta o parâmetro de velocidade do Animator e gira o personagem com `Slerp`. `CalculateInputDirection` repete a lógica de limiares de `HandleMove`.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "Assets/Scripts/Player/InteractableController.cs": {
+      "overview": "Decide qual objeto está em foco: mantém os `Interactable` dentro do trigger do jogador e destaca o mais próximo. `PlayerController` consulta `CurrentInteractable` para agir.",
+      "sections": [
+        {
+          "title": "Estado e propriedade atual",
+          "lineRange": [
+            10,
+            25
+          ],
+          "explanation": "Usa um `HashSet` para evitar duplicatas e um `playerPivot` (o próprio transform, se não configurado). `CurrentInteractable` pode ser nulo, como indica `[CanBeNull]`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Entrada e saída do alcance",
+          "lineRange": [
+            27,
+            52
+          ],
+          "explanation": "Os callbacks de trigger adicionam e removem candidatos. `Remove` existe porque um item pego deixa de ser candidato sem necessariamente disparar `OnTriggerExit`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Troca do destaque",
+          "lineRange": [
+            54,
+            67
+          ],
+          "explanation": "A cada `FixedUpdate` recalcula o mais próximo e só mexe no highlight quando ele muda. O operador `?.` ignora a checagem especial de nulo do Unity para objetos destruídos, um detalhe a ter em mente.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Busca do mais próximo",
+          "lineRange": [
+            69,
+            85
+          ],
+          "explanation": "Varredura linear pela distância ao pivot. O critério é só a distância, sem considerar a orientação do jogador.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "Assets/Scripts/Player/InputController.cs": {
+      "overview": "Ponte com o `PlayerInput` para eventos de dispositivo e de pausa/start. Boa parte da classe é resquício da troca de avatares do Undercooked e está comentada ou sem uso.",
+      "sections": [
+        {
+          "title": "Tipos, campos e delegates",
+          "lineRange": [
+            10,
+            46
+          ],
+          "explanation": "Enum para até quatro jogadores, referências e os delegates `OnStartPressedAtMenu` e `OnStartPressedAtPlayer`, nos quais o `GameManager` se inscreve.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Controle de avatar desativado",
+          "lineRange": [
+            47,
+            69
+          ],
+          "explanation": "O código de ativar e desativar jogadores está comentado, e `TogglePlayerController` ficou vazio.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Eventos do PlayerInput",
+          "lineRange": [
+            71,
+            93
+          ],
+          "explanation": "Em `OnEnable`/`OnDisable` assina perda e recuperação de dispositivo e `onActionTriggered`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Assinatura de Start",
+          "lineRange": [
+            95,
+            128
+          ],
+          "explanation": "`SubscribePlayerActions` ligaria `Start@Player` ao delegate, mas só é chamado por um método comentado no fim do arquivo. No código atual, essa assinatura não acontece.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Handlers e métodos comentados",
+          "lineRange": [
+            130,
+            186
+          ],
+          "explanation": "Repassam os eventos de start e tratam dispositivo apenas com logs (há TODOs para pausar o jogo). A troca de action map está toda comentada.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "Assets/Settings/Undercooked.inputactions": {
+      "overview": "Asset JSON do Unity Input System com os mapas `PlayerControls` e `UI`. Os scripts acessam essas ações pelo nome, então renomear uma ação aqui quebra o código em runtime.",
+      "sections": [
+        {
+          "title": "Ações de PlayerControls",
+          "lineRange": [
+            5,
+            80
+          ],
+          "explanation": "Declara `Move` (Vector2), `PickUp`, `Interact`, `Start@Player`, `Dialog`, `PauseGame` e os cliques. `PauseGame` é `PassThrough` com `expectedControlType` Vector2, embora esteja ligada a uma tecla.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Binding de movimento",
+          "lineRange": [
+            81,
+            180
+          ],
+          "explanation": "Composite `Dpad` que aceita WASD e setas. Com `mode=1`, o valor é digital, sem normalização da diagonal; a normalização é feita no `PlayerController`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Teclas de ação",
+          "lineRange": [
+            181,
+            291
+          ],
+          "explanation": "Espaço ou V pegam e soltam (e pedem ajuda na bancada do meio); Ctrl ou B interagem; Enter ou Escape são `Start@Player`; K é `Dialog`; Escape também é `PauseGame`; e há os botões do mouse.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Mapa de UI",
+          "lineRange": [
+            293,
+            387
+          ],
+          "explanation": "Ações padrão de navegação de interface: `Navigate`, `Submit`, `Cancel`, ponteiro, cliques, scroll e dispositivos rastreados.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Bindings de UI",
+          "lineRange": [
+            388,
+            808
+          ],
+          "explanation": "Ligações dessas ações a gamepad, joystick, teclado, mouse, caneta, touch e XR.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Control schemes",
+          "lineRange": [
+            810,
+            839
+          ],
+          "explanation": "Define os esquemas `Keyboard&Mouse` (teclado e mouse) e `Gamepad`. O movimento de jogo não tem binding de gamepad neste arquivo.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "Assets/Scripts/Model/Interactable.cs": {
+      "overview": "Classe base abstrata de tudo que pode ser destacado e receber ou fornecer itens (bancadas, caixas, lixeira etc.). Junto com `IPickable`, forma o contrato central da cozinha.",
+      "sections": [
+        {
+          "title": "Contrato e estado",
+          "lineRange": [
+            8,
+            24
+          ],
+          "explanation": "Exige um `Collider` (para entrar no trigger do jogador) e guarda o `slot` onde itens ficam, o `CurrentPickable` e o último jogador que interagiu.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Cache dos meshes",
+          "lineRange": [
+            26,
+            56
+          ],
+          "explanation": "`Awake` é `virtual` para as subclasses estenderem. Os `MeshRenderer` são coletados recursivamente, ignorando o filho `Slot`, para que o destaque não dependa do item apoiado.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Ocupação inicial do slot",
+          "lineRange": [
+            58,
+            66
+          ],
+          "explanation": "Descobre itens já colocados na cena pelo Editor, procurando um `IPickable` entre os filhos do slot.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Destaque via property block",
+          "lineRange": [
+            68,
+            77
+          ],
+          "explanation": "Usa `MaterialPropertyBlock` com a propriedade `Highlight_`, evitando criar cópias de material por objeto. Um mesh nulo encerra o laço com `return`, sem processar os demais.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Métodos virtuais e abstratos",
+          "lineRange": [
+            79,
+            104
+          ],
+          "explanation": "`Interact` registra o jogador; o highlight se propaga ao item apoiado quando ele também é um `Interactable`. `TryToDropIntoSlot` e `TryToPickUpFromSlot` são abstratos: cada estação define suas próprias regras de aceitação.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "Assets/Scripts/Model/IPickable.cs": {
+      "overview": "Define o contrato de tudo o que o participante pode carregar. No passo de contratos de interação, é o par de `Interactable`: um descreve o que recebe itens, o outro o que é carregado. `Ingredient`, `Plate` e `CookingPot` o implementam.",
+      "sections": [
+        {
+          "title": "Contrato do item carregável",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "A interface exige `gameObject` (para reposicionar e reparentar o objeto na cena) e os ganchos `Pick()` e `Drop()`. Declarar `gameObject` como propriedade funciona sem código extra, porque todo `MonoBehaviour` já a possui. Cada implementação decide o que fazer com física e colisor ao ser pega ou solta.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "Assets/Scripts/Model/Ingredient.cs": {
+      "overview": "Representa um ingrediente na cozinha, com estados cru, processado e cozido. É ao mesmo tempo `Interactable` (pode ser destacado) e `IPickable` (pode ser carregado), e tira seus dados de um `IngredientData`.",
+      "sections": [
+        {
+          "title": "Componentes exigidos e dados",
+          "lineRange": [
+            1,
+            25
+          ],
+          "explanation": "`[RequireComponent]` garante `MeshFilter`, `Rigidbody` e `Collider` no mesmo GameObject. Tipo, cor, tempos, sprite e meshes vêm do asset `data`, exposto por propriedades somente leitura. `startingStatus` permite que um prefab já nasça processado.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Inicialização e estado inicial",
+          "lineRange": [
+            27,
+            53
+          ],
+          "explanation": "`Awake` chama `base.Awake()` (que prepara o highlight), guarda os componentes e chama `Setup()`. O `Rigidbody` fica kinematic e o colisor desligado: a física só age quando o item é solto no chão. `Status` sempre começa em `Raw`; apenas `Processed` é tratado como exceção em `startingStatus`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Pegar e soltar",
+          "lineRange": [
+            55,
+            66
+          ],
+          "explanation": "`Pick` congela o corpo e desliga o colisor. `Drop` remove o parent e reativa a física, para que o item caia no chão.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Transições de estado",
+          "lineRange": [
+            68,
+            87
+          ],
+          "explanation": "`ChangeToProcessed` e `ChangeToCooked` atualizam `Status` e trocam a mesh. Se não houver `cookedMesh`, o status muda, mas o visual não; quando há, o renderer é reativado. `SetMeshRendererEnabled` permite que a panela esconda o ingrediente dentro do líquido.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Contrato de Interactable",
+          "lineRange": [
+            89,
+            102
+          ],
+          "explanation": "Um ingrediente não recebe outros itens, então `TryToDropIntoSlot` sempre retorna `false`. `TryToPickUpFromSlot` devolve o próprio objeto, já kinematic.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "Assets/Scripts/Appliances/ChoppingBoard.cs": {
+      "overview": "Bancada de corte: transforma um ingrediente `Raw` em `Processed` com uma coroutine que pode ser pausada e retomada. Publica eventos estáticos de início e fim de corte, assinados por `PlayerController` e `AssistantController`.",
+      "sections": [
+        {
+          "title": "Campos, eventos e Awake",
+          "lineRange": [
+            1,
+            34
+          ],
+          "explanation": "O progresso fica em `_currentProcessTime` e `_finalProcessTime`, fora da coroutine, e por isso sobrevive a uma interrupção. `OnChoppingStart` e `OnChoppingStop` são `static`. O `Assert` sobre `slider` está repetido e nada verifica `knife`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Início e retomada do corte",
+          "lineRange": [
+            37,
+            85
+          ],
+          "explanation": "Há duas sobrecargas com o mesmo corpo: `Interact()` é a usada pelo assistente em `PathForActions`, e `Interact(PlayerController)` pelo participante. Sem coroutine anterior, o progresso é zerado; com o corte pausado, ele apenas é retomado. Nenhuma chama a base, então `LastPlayerControllerInteracting` não é atribuído aqui e os eventos levam `null` nesta classe.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Pausa ao perder o destaque",
+          "lineRange": [
+            87,
+            104
+          ],
+          "explanation": "`ToggleHighlightOff` (quando o participante se afasta) para a coroutine e dispara `OnChoppingStop`, mesmo que nada estivesse sendo cortado. `_chopCoroutine` não é anulado de propósito aparente: ele marca um corte pendente, a retomar.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Coroutine de corte",
+          "lineRange": [
+            106,
+            122
+          ],
+          "explanation": "Avança o tempo com `Time.deltaTime` a cada frame e atualiza o slider. Ao terminar, chama `ChangeToProcessed()`, esconde a barra, limpa o estado e avisa que o corte parou.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Colocar e retirar ingrediente",
+          "lineRange": [
+            124,
+            161
+          ],
+          "explanation": "Só aceita `Ingredient` e apenas se a tábua estiver livre; o item é posicionado no `Slot` e a faca é escondida. A retirada é bloqueada enquanto `_chopCoroutine` existir, mesmo com o corte pausado. Ou seja, o ingrediente fica preso até o fim do processamento.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "Assets/Scripts/Appliances/CookingPot.cs": {
+      "overview": "Panela que cozinha até dois ingredientes processados do mesmo tipo base e transfere a sopa para um prato. É `Interactable` e também `IPickable`. Controla temporizadores, líquido, ícones e efeitos; a lógica de queima existe, mas está desativada no código atual.",
+      "sections": [
+        {
+          "title": "Configuração, flags e estado",
+          "lineRange": [
+            1,
+            75
+          ],
+          "explanation": "`baseIngredientType` restringe o que cada panela aceita. Os campos serializados cobrem UI, líquido e efeitos, e as flags (`_onHob`, `_isCooking`, `_inBurnProcess`) descrevem a máquina de estados. `MaxNumberIngredients` é 2; os comentários sobre sopa mista vêm da regra de só entregar sopas de um único ingrediente.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Inicialização e eventos de fase",
+          "lineRange": [
+            77,
+            112
+          ],
+          "explanation": "`Awake` guarda os componentes e deixa a panela kinematic, sem colisor e com o `CanvasGroup` invisível. `OnEnable`/`OnDisable` assinam e removem os eventos estáticos do `GameManager`, o que evita assinaturas sobrevivendo à troca de cena.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Receber e entregar itens",
+          "lineRange": [
+            114,
+            197
+          ],
+          "explanation": "Aceita apenas ingredientes `Processed` do tipo base. Com um `Plate`, a transferência vai nos dois sentidos: sopa do prato para a panela vazia, ou da panela pronta para um prato limpo; o retorno `false`/`null` mantém o objeto na mão do jogador. `TutorialManager.isCooking` é incrementado antes de `TryDrop`, portanto conta mesmo quando a panela já está cheia.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Recarregar e esvaziar panela",
+          "lineRange": [
+            199,
+            241
+          ],
+          "explanation": "`TryAddIngredients` devolve uma sopa válida à panela e a marca como já pronta. `EmptyPan` é o reset completo: para as coroutines, limpa a lista, zera tempos e flags, baixa o líquido e desliga os efeitos.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Entrar e sair do fogão",
+          "lineRange": [
+            243,
+            297
+          ],
+          "explanation": "`DroppedIntoHob` inicia ou retoma o cozimento, a menos que a panela esteja vazia, queimada ou já pronta. `RemovedFromHob` para a coroutine em curso. Como `_currentCookTime` é um campo da classe, o progresso é preservado. A chamada de `Burn()` após o ponto está comentada.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Coroutine de cozimento",
+          "lineRange": [
+            299,
+            322
+          ],
+          "explanation": "Enche o slider até `_totalCookTime`, que soma o `cookTime` de cada ingrediente. Só com os dois ingredientes o cozimento vira sucesso; com um só, ele termina parcial e espera o segundo.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Queima e alertas visuais",
+          "lineRange": [
+            324,
+            424
+          ],
+          "explanation": "`Burn` segue uma linha do tempo com marca verde, pulsos com bip cada vez mais rápidos, escurecimento do líquido e, por fim, `IsBurned`. Todas as chamadas `StartCoroutine(Burn())` estão comentadas, então esse caminho não é executado: a comida não queima. `AnimateGreenCheck` e `PulseAndBeep` usam Lean Transition.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Sucesso, física e inserção",
+          "lineRange": [
+            426,
+            489
+          ],
+          "explanation": "`TriggerSuccessfulCook` marca `IsCookFinished`, avisa o tutorial e toca o som de pronto. `TryDrop` guarda o ingrediente, soma o tempo, esconde sua mesh e inicia o cozimento se a panela estiver no fogão e parada.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Líquido, ícones e fade",
+          "lineRange": [
+            491,
+            532
+          ],
+          "explanation": "O nível sobe 0.12 por ingrediente e a cor vem do último adicionado; a cor é escrita direto no `liquidMaterial` referenciado, sem instanciar uma cópia aqui. `UpdateIngredientsUI` mostra sprites ou o ícone de mais. Os handlers de fase fazem o fade do `CanvasGroup`.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "Assets/Scripts/Appliances/Plate.cs": {
+      "overview": "Prato que recebe a sopa pronta e a leva até a entrega; também guarda o estado limpo ou sujo usado pela pia. É `Interactable` e `IPickable`, e concentra a validação de sopa em `CheckSoupIngredients`.",
+      "sections": [
+        {
+          "title": "Campos e validação no Editor",
+          "lineRange": [
+            1,
+            48
+          ],
+          "explanation": "Materiais de limpo/sujo, slots de ícone e o objeto `soup` vêm do Inspector. `MaxNumberIngredients` (3) só define a capacidade inicial da lista; a regra de sopa exige 2. Os `Assert` rodam apenas no Editor.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Estado inicial do prato",
+          "lineRange": [
+            50,
+            70
+          ],
+          "explanation": "Deixa a física desligada, obtém o material da sopa (uma instância, por usar `.material`), aplica o visual limpo ou sujo e esconde a sopa.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Adicionar e remover conteúdo",
+          "lineRange": [
+            72,
+            114
+          ],
+          "explanation": "`AddIngredients` só funciona com o prato vazio: copia a lista com `AddRange`, reparenta os objetos, atualiza os ícones e mostra o líquido se for sopa válida. Ele não verifica `IsClean`, ficando isso a cargo de quem chama. `RemoveAllIngredients` esvazia o prato sem destruir os ingredientes.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Regra de sopa válida",
+          "lineRange": [
+            116,
+            156
+          ],
+          "explanation": "Exige exatamente dois ingredientes iguais, sendo cebola, tomate ou cogumelo. O comentário XML ainda fala em três, resquício de uma regra anterior. Por ser `static`, também é usada pela panela.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Limpo, sujo e física",
+          "lineRange": [
+            158,
+            184
+          ],
+          "explanation": "`SetClean` e `SetDirty` trocam o material e a flag, com `[ContextMenu]` para testar no Editor. `Pick` e `Drop` seguem o mesmo padrão dos demais itens carregáveis.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Transferências entre recipientes",
+          "lineRange": [
+            186,
+            245
+          ],
+          "explanation": "Recebe sopa de uma panela pronta ou de outro prato, retornando `false` para o jogador continuar segurando o objeto. O ramo da panela chama `EmptyPan()` sem conferir se `AddIngredients` teve sucesso. Em `TryToPickUpFromSlot`, o prato da mão recebe o conteúdo, mas `this` não chama `RemoveAllIngredients`, e as duas listas passam a referenciar os mesmos objetos.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "Assets/Scripts/Appliances/Sink.cs": {
+      "overview": "Pia que fecha o ciclo dos pratos: recebe pratos sujos e vazios, lava um de cada vez e os empilha limpos. O corte de contato pausa a lavagem, e eventos estáticos informam início e parada.",
+      "sections": [
+        {
+          "title": "Pilhas, tempo e eventos",
+          "lineRange": [
+            1,
+            42
+          ],
+          "explanation": "Duas `Stack<Plate>` separam sujos e limpos. A lavagem dura `CleaningTime` (3 s) por prato. `OnCleanStart` e `OnCleanStop` são assinados pelo jogador e pelo assistente.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Depositar sujos, retirar limpos",
+          "lineRange": [
+            44,
+            78
+          ],
+          "explanation": "Só aceita prato vazio e sujo. A recursão desempilha fisicamente pratos carregados um dentro do outro e os coloca em `_dirtyPlates`; os dois primeiros ficam em slots próprios e os demais dividem o terceiro. Pratos limpos só saem com as mãos vazias.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Interação de lavagem",
+          "lineRange": [
+            80,
+            97
+          ],
+          "explanation": "Chama `base.Interact`, registrando quem interage. Na primeira vez zera o progresso; depois, para e reinicia a coroutine, o que retoma de onde parou e evita duas coroutines em paralelo.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Coroutine de limpeza em cadeia",
+          "lineRange": [
+            99,
+            133
+          ],
+          "explanation": "Ao completar o tempo, tira o prato do topo dos sujos, chama `SetClean()` e o posiciona sobre a pilha de limpos. Se ainda houver sujos, inicia a próxima lavagem automaticamente; senão, encerra e esconde o slider.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Pausa e controle da coroutine",
+          "lineRange": [
+            135,
+            153
+          ],
+          "explanation": "`ToggleHighlightOff` interrompe a lavagem quando o jogador se afasta. `StopCleanCoroutine` não anula `_cleanCoroutine` nem zera o tempo, o que permite retomar.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "Assets/Scripts/Managers/OrderManager.cs": {
+      "overview": "Gera pedidos a partir do `LevelData`, controla o limite de pedidos simultâneos, confere os pratos entregues e calcula a gorjeta. Publica eventos estáticos de pedido criado, expirado e entregue.",
+      "sections": [
+        {
+          "title": "Configuração, coleções e pool",
+          "lineRange": [
+            1,
+            41
+          ],
+          "explanation": "Intervalo, tempo extra e máximo de pedidos são ajustáveis no Inspector. `_orders` guarda os pedidos ativos e `_poolOrders` os entregues, reutilizados antes de instanciar um novo.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Ciclo do gerador",
+          "lineRange": [
+            43,
+            83
+          ],
+          "explanation": "`Init` é chamado pelo `GameManager` e inicia a coroutine que tenta criar um pedido a cada intervalo. `StopAndClear` para o gerador e limpa a lista, sem desassinar os eventos dos pedidos ativos. `ResumeIfPaused` usa `??=`, então só recriaria a coroutine se o campo tivesse sido anulado.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Criação de pedidos",
+          "lineRange": [
+            85,
+            110
+          ],
+          "explanation": "Cada pedido ganha tempo adicional proporcional à quantidade já ativa. `TrySpawnFirstOrder`, chamado pelo `TutorialManager`, usa sempre a primeira receita da fase e não passa pelo pool nem pelo limite.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Assinaturas e devolução ao pool",
+          "lineRange": [
+            112,
+            141
+          ],
+          "explanation": "Os handlers são `static` e apenas a expiração é repassada em `OnOrderExpired`. `DeactivateSendBackToPool` marca o pedido como entregue, desassina, remove da lista e o enfileira para reuso.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Escolha das receitas",
+          "lineRange": [
+            143,
+            153
+          ],
+          "explanation": "`Instantiate` cria uma cópia do `OrderData` para cada pedido, preservando o asset original.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Conferência do prato entregue",
+          "lineRange": [
+            155,
+            183
+          ],
+          "explanation": "Percorre os pendentes por ordem de chegada e exige mesma quantidade e nenhum tipo fora da receita. `Except` opera como conjunto, sem contar repetições: prato cebola+cebola casaria com receita cebola+tomate. No primeiro acerto calcula a gorjeta, dispara `OnOrderDelivered` e reagrupa o HUD.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Cálculo da gorjeta",
+          "lineRange": [
+            185,
+            191
+          ],
+          "explanation": "A fração de tempo restante define 6, 4, 2 ou 0, com cortes em 75%, 50% e 25%.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "Assets/Scripts/Appliances/DeliverCountertop.cs": {
+      "overview": "Balcão de entrega: recebe pratos e avisa o restante do jogo por eventos estáticos, sem conhecer pedidos nem pontuação. O `GameManager` assina a entrega e a repassa ao `OrderManager`.",
+      "sections": [
+        {
+          "title": "Eventos e referências",
+          "lineRange": [
+            1,
+            27
+          ],
+          "explanation": "`OnPlateDropped` leva o prato entregue; `OnPlateMissing` sinaliza tentativa de entregar sem prato. As referências de partículas e áudio são verificadas no Editor.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Recebimento do prato",
+          "lineRange": [
+            29,
+            50
+          ],
+          "explanation": "Para um `Plate`, dispara o evento, toca o feedback e move o objeto para longe da câmera em vez de destruí-lo. Um `Ingredient` solto é recusado e gera `OnPlateMissing`. Nada pode ser retirado do balcão.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Feedback positivo",
+          "lineRange": [
+            52,
+            58
+          ],
+          "explanation": "Marca `TutorialManager.wasDeliver`, toca as estrelas e o som. Acontece para qualquer prato, antes de se saber aqui se ele corresponde a um pedido.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "Assets/Scripts/Model/Order.cs": {
+      "overview": "Modela um pedido ativo: receita, contagem regressiva e eventos de alerta, expiração e entrega. É um `MonoBehaviour` criado e reaproveitado pelo `OrderManager`.",
+      "sections": [
+        {
+          "title": "Estado e eventos",
+          "lineRange": [
+            1,
+            36
+          ],
+          "explanation": "Guarda o `OrderData`, os tempos e a flag de entrega. `AlertLimitTime` (10 s) e `BaseInitialTime` (60 s) são constantes. Os quatro eventos são de instância, um conjunto por pedido.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Preparação do pedido",
+          "lineRange": [
+            38,
+            52
+          ],
+          "explanation": "`Setup` registra a chegada e inicia a contagem. Como `InitialRemainingTime` já começa em 60 e usa `+=`, o primeiro uso dá 120 s mais o extra; num pedido reaproveitado do pool, o valor continua acumulando.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Controle da coroutine",
+          "lineRange": [
+            54,
+            81
+          ],
+          "explanation": "`StopCoroutine(CountdownCoroutine())` recebe um enumerador novo, portanto não para a contagem em andamento (`_countdownCoroutine` é o que a referenciaria). Assim, um pedido entregue e reutilizado pode ter contagens concorrentes. `StopCountdown`, `ResumeCountdown` e `ResetCountdown` devem ser lidos com isso em mente; alterar mudaria o comportamento usado nas coletas.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Contagem regressiva",
+          "lineRange": [
+            83,
+            103
+          ],
+          "explanation": "Decrementa até o limite de alerta, dispara `OnAlertTime`, segue até zero e dispara `OnExpired`. Depois reinicia o pedido com 60 s: ele não some ao expirar.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Marcar como entregue",
+          "lineRange": [
+            105,
+            114
+          ],
+          "explanation": "Registra o tempo restante, marca `IsDelivered` e notifica via `OnDelivered`.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "Assets/Scripts/UI/OrdersPanelUI.cs": {
+      "overview": "Mostra no HUD os pedidos pendentes. Cria um `OrderUI` a cada `OnOrderSpawned`, reaproveita-os em pool e os reorganiza após uma entrega.",
+      "sections": [
+        {
+          "title": "Pool e assinatura de eventos",
+          "lineRange": [
+            1,
+            37
+          ],
+          "explanation": "Mantém a lista de painéis visíveis e uma fila para reuso. A assinatura em `OnEnable` é removida em `OnDisable`, como se espera de um evento estático.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Posicionar novo pedido",
+          "lineRange": [
+            39,
+            64
+          ],
+          "explanation": "Calcula o fim do painel não entregue mais à direita (posição mais largura) e faz o novo deslizar até lá.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Reagrupar após entrega",
+          "lineRange": [
+            66,
+            87
+          ],
+          "explanation": "Chamado diretamente pelo `OrderManager`. Devolve ao pool os painéis entregues (ajustando `i` após `RemoveAt`) e desliza os restantes para a esquerda.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "Assets/Scripts/AssistentModel.cs": {
+      "overview": "`ScriptableObject` que define um perfil de assistente: apelido, personalidade, velocidade, probabilidade de dormir e jogos disponíveis. É onde a variável independente do experimento vira dados.",
+      "sections": [
+        {
+          "title": "Asset e parâmetros do perfil",
+          "lineRange": [
+            1,
+            23
+          ],
+          "explanation": "`[CreateAssetMenu]` permite criar um asset por assistente no Editor. `probalityToSleep` (grafia do código) é uma fração de 0 a 1. O campo `_gamesAvailable` não é usado nesta classe, pois as vidas vêm do `LifeManager`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Vidas e serialização do perfil",
+          "lineRange": [
+            25,
+            43
+          ],
+          "explanation": "`getGameAvailable` e `reduceOneGame` delegam ao `MainDatabase.LifeManager`, indexado por `AssistentIndex`. `getMyData` monta um texto separado por `;` com apelido, velocidade, percentual de sono e personalidade, formato ligado ao registro em CSV.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Sorteio de ajudar ou dormir",
+          "lineRange": [
+            45,
+            62
+          ],
+          "explanation": "Sorteia um inteiro de 0 a 99 e ajuda se ele for maior ou igual a `RoundToInt(p * 100)`, o que faz o assistente dormir exatamente com probabilidade `p`. O comentário registra a correção de um erro de um ponto percentual e o motivo do arredondamento.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Reação facial por persona",
+          "lineRange": [
+            64,
+            88
+          ],
+          "explanation": "Mapeia `Good` para `Happy`, `Neutral` para `Confused` e `Bad` (e o default) para `Angry`. `RequestController` usa o resultado ao responder a um pedido.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "Assets/Scripts/Model/PersonalityType.cs": {
+      "overview": "Enum com as três condições do assistente. É o tipo de `AssistentModel.personality`.",
+      "sections": [
+        {
+          "title": "Os três perfis",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "`Good` (facilitador), `Neutral` e `Bad` (sabotador) correspondem aos perfis descritos na visão geral do projeto. Como enums são serializados pelo Unity como inteiros, mudar a ordem alteraria a personalidade dos assets já configurados.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "Assets/Scripts/LoadCharacter.cs": {
+      "overview": "Ativa na cena o assistente escolhido na tela de seleção e escreve o apelido dele na interface. `RequestController` e `FollowAssistent` leem `myCurrentAssistant` daqui, então é a ponte entre a escolha do perfil (passo 8 do tour) e o comportamento de ajuda (passo 9).",
+      "sections": [
+        {
+          "title": "Campos configurados no Editor",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "`characterPrefabs` traz os assistentes já presentes para ativação, `label` é o texto do apelido e `myCurrentAssistant` guarda o escolhido. `spawnPoint` só era usado pela abordagem antiga de instanciar o prefab, hoje comentada.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Ativação em Awake",
+          "lineRange": [
+            12,
+            21
+          ],
+          "explanation": "Lê `selectedCharacter` do `PlayerPrefs` (0 se a chave não existir), ativa o objeto correspondente e exibe `model.Nickname`. Usar `Awake` garante que `myCurrentAssistant` já esteja preenchido quando os `Start` de `RequestController` e `FollowAssistent` forem lê-lo. A ordem do array precisa bater com o índice gravado pela seleção.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "Assets/Scripts/Player/AssistantController.cs": {
+      "overview": "Componente do personagem assistente: guarda o `AssistentModel` (perfil experimental), a referência do `slot` onde ele carrega itens e handlers de animação para cortar e lavar. O deslocamento e as tarefas em si ficam em `PathForActions`.",
+      "sections": [
+        {
+          "title": "Imports e campos do assistente",
+          "lineRange": [
+            1,
+            37
+          ],
+          "explanation": "`model` é o dado mais importante: define apelido, velocidade, probabilidade de dormir e personalidade. `Animator.StringToHash` pré-calcula os ids dos parâmetros de animação para evitar comparar strings. Vários campos (áudio, dash, `_currentPickable`) não são usados neste arquivo.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Awake",
+          "lineRange": [
+            39,
+            43
+          ],
+          "explanation": "Localiza o `DialogueSystem` na cena com `FindObjectOfType`. A referência não é usada depois neste arquivo.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Assinatura de eventos estáticos",
+          "lineRange": [
+            45,
+            61
+          ],
+          "explanation": "Associa os handlers aos eventos de `ChoppingBoard` e `Sink`, com o par de remoção correspondente. Atenção: os dois métodos são `private` e nenhum é chamado dentro da classe, portanto essas assinaturas não acontecem. Quem assina eventos com o mesmo nome de método é o `PlayerController`, na própria classe.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Handlers de animação",
+          "lineRange": [
+            63,
+            91
+          ],
+          "explanation": "Ligam e desligam os parâmetros `isCleaning` e `isChopping` e mostram a faca durante o corte. `HandleInteract` é um stub com o corpo comentado.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "Assets/Scripts/Model/Request.cs": {
+      "overview": "Modelo de um pedido de ajuda: o tipo da tarefa, a mensagem a exibir e o objeto envolvido. O `PlayerController` o monta e entrega ao `RequestController`.",
+      "sections": [
+        {
+          "title": "Namespace e imports",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Classe C# comum, sem herdar de `MonoBehaviour`: é criada com `new` e serve só para transportar dados.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Estado e objeto alvo",
+          "lineRange": [
+            10,
+            17
+          ],
+          "explanation": "`_requestData` leva tipo e mensagem, `requestType` repete o tipo para o registro e `_currentPickable` é o item sobre o qual o assistente deve agir.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Definição do tipo do pedido",
+          "lineRange": [
+            19,
+            47
+          ],
+          "explanation": "`setRequestType` recria o `RequestData` e escolhe a mensagem conforme o tipo. Deve ser chamado antes de o pedido ser consumido, pois `_requestData` fica nulo até lá. `GetRandomElement` não tem ramo próprio e fica sem mensagem.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Frases exibidas",
+          "lineRange": [
+            49,
+            68
+          ],
+          "explanation": "Uma frase fixa em português por tarefa, devolvida como `string[]`. `NoOperation` usa uma string vazia.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "Assets/Scripts/Requests/RequestController.cs": {
+      "overview": "Porta de entrada dos pedidos de ajuda e ponto central da manipulação experimental: recusa se o assistente está ocupado, sorteia se ele dorme ou ajuda, escolhe a expressão conforme o perfil e registra cada pedido atendido ou recusado por sono.",
+      "sections": [
+        {
+          "title": "Referências e estado",
+          "lineRange": [
+            1,
+            32
+          ],
+          "explanation": "Guarda as duas bancadas de saída, o pedido atual, a resposta escolhida, os instantes de início e fim e a flag `_isIdle`. Os timestamps são valores de `TimeRemaining`, ou seja, tempo restante da fase, que decresce.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Inicialização",
+          "lineRange": [
+            34,
+            55
+          ],
+          "explanation": "Valida as bancadas apenas no Editor e busca `FollowAssistent` e o assistente ativo no mesmo GameObject. `Init` zera o pedido e força o estado ocioso; não há chamada a ele nos scripts C#.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Recepção e filtros",
+          "lineRange": [
+            57,
+            98
+          ],
+          "explanation": "`HandleAsking` aplica dois filtros: assistente ocupado (só toca o aviso) e bancadas de saída cheias (ignora, exceto para entrega). Nos dois casos o pedido não chega ao CSV. Passando, ele apenas guarda o pedido, que será consumido no `Update`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Ocioso, registro e limpeza",
+          "lineRange": [
+            100,
+            120
+          ],
+          "explanation": "`setIsIdle` detecta a transição de ocupado para ocioso e é nela que o pedido é salvo. Depois limpa pedido e timestamps. A ordem importa: salvar usa esses campos antes de serem zerados.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Disparo no Update",
+          "lineRange": [
+            122,
+            131
+          ],
+          "explanation": "Quando há pedido pendente e o assistente está livre, marca-o como ocupado e chama `StartRequest`. Essa mudança para `false` é o que permite a `setIsIdle` detectar depois o fim da operação.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Sorteio e reação",
+          "lineRange": [
+            133,
+            163
+          ],
+          "explanation": "`nextShouldHelp` sorteia com `probalityToSleep`. Se dormir, `_currentAssistantResponse` é definido **antes** de `BoringOperation`, porque ela salva o registro imediatamente; o comentário documenta um bug observado no piloto de 2024. Se acordado, `getFaceBasedPersona` mapeia o perfil (Good, Neutral, Bad) para a expressão e a tarefa começa.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Envio ao registro",
+          "lineRange": [
+            165,
+            179
+          ],
+          "explanation": "Monta um `RequestMade` com início, fim, expressão e tipo e o entrega ao singleton `DatabaseToCsv`, que o acumula até a gravação da fase.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "Assets/Scripts/Requests/FollowAssistent.cs": {
+      "overview": "Coordena o comportamento visível do assistente durante um pedido: estado ocupado ou ocioso, emoji, expressão facial, som, balão de diálogo e execução do caminho de ações. Recebe as decisões do `RequestController` e delega o movimento a `PathForActions`.",
+      "sections": [
+        {
+          "title": "Referências de cena e caminhos",
+          "lineRange": [
+            1,
+            50
+          ],
+          "explanation": "Reúne áudio, UI de diálogo, bancadas, `FaceData` e quatro instâncias de `PathForActions`, uma por tipo de tarefa.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Criação dos caminhos",
+          "lineRange": [
+            53,
+            72
+          ],
+          "explanation": "`PathForActions` não é `MonoBehaviour`, então é construído com `new`, recebendo as bancadas e o assistente ativo. `currentUsedPath` começa em `randomElement` para nunca ser nulo.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Estado, ocupado e sono",
+          "lineRange": [
+            74,
+            108
+          ],
+          "explanation": "`newIdleState` propaga o estado ao `RequestController`, o que pode disparar o registro. `IAmBusy` só toca som e reage, sem mudar estado. `BoringOperation` reage com sono, volta a ficar ocioso na hora (e já registra) e restaura a expressão cerca de 3 s depois (2 s mais 1 s).",
+          "tourOrder": 9
+        },
+        {
+          "title": "Início da operação",
+          "lineRange": [
+            110,
+            144
+          ],
+          "explanation": "Marca como ocupado, mostra a reação, seleciona o caminho pelo tipo de pedido (fallback em `cutTomato`) e o inicia com o objeto alvo.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Volta à expressão normal",
+          "lineRange": [
+            146,
+            170
+          ],
+          "explanation": "Espera 1 s, restaura a face `Normal` e limpa a referência da coroutine. Essa referência funciona como trava para `UpdateOperation` não disparar o encerramento duas vezes.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Reação visual e diálogo",
+          "lineRange": [
+            172,
+            229
+          ],
+          "explanation": "`StartReaction` ativa o emoji da resposta, troca a face e agenda duas coroutines: o balão abre após 1 s e fecha, junto com o emoji, após 4 s. Usar coroutines deixa a sequência correr sem bloquear o jogo.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Loop por frame",
+          "lineRange": [
+            237,
+            285
+          ],
+          "explanation": "A cada frame reposiciona o balão acima do assistente (conversão de mundo para tela mais 220 pixels) e, se ocupado, avança o caminho. Quando ele termina, volta a ficar ocioso e restaura a expressão.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "Assets/Scripts/Requests/PathForActions.cs": {
+      "overview": "Máquina de passos que executa a tarefa do assistente: ir até o item, pegar, cortar ou entregar e deixar na bancada de saída. Não é `MonoBehaviour`; quem chama seu `Update` a cada frame é o `FollowAssistent`.",
+      "sections": [
+        {
+          "title": "Campos e construtor",
+          "lineRange": [
+            1,
+            86
+          ],
+          "explanation": "Guarda as bancadas, o alvo atual, o item carregado, flags de movimento e um timer próprio. `SetCurrentAssistant` extrai do assistente o `Animator`, o `slot`, o `InteractableController` e a `movementSpeed` do perfil, que assim influencia o tempo da ajuda.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Busca de objetos disponíveis",
+          "lineRange": [
+            88,
+            158
+          ],
+          "explanation": "Procura um `Plate` (entrega) ou um `Ingredient` (corte) entre os filhos de `_countertops`. O parâmetro `isTomato` não muda nada: os dois ramos pegam o primeiro `Ingredient` encontrado.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Início e despacho de passos",
+          "lineRange": [
+            160,
+            212
+          ],
+          "explanation": "`StartOperation` reinicia o contador e verifica se há objeto disponível, mas depois substitui o alvo pelo `target` recebido (o próprio comentário chama de gambiarra). Sem objeto, conclui na hora. `NextStep` incrementa o passo e despacha para a sequência do tipo de tarefa.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Roteiros de cada tarefa",
+          "lineRange": [
+            214,
+            283
+          ],
+          "explanation": "Cada roteiro é uma cadeia de `if` sobre `_currentStep`: entrega tem 5 passos, vegetal tem 8. Passos de movimento retornam e esperam a chegada; os instantâneos chamam `NextStep` em seguida. `setIsCompleted` para a animação e sinaliza o fim.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Ações nas bancadas",
+          "lineRange": [
+            285,
+            361
+          ],
+          "explanation": "Define alvos e interage com os objetos. No corte, deposita o ingrediente, chama `Interact()` e espera 5 s antes de recolher. `getElementFromSlot` sobe dois níveis na hierarquia para achar a bancada, o que acopla o código à estrutura da cena. `PutElementOnTable` marca `TutorialManager.wasCutted`, inclusive em entregas.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Escolha da bancada de saída",
+          "lineRange": [
+            363,
+            416
+          ],
+          "explanation": "Vai para a primeira das duas bancadas vazia. Se ambas estiverem ocupadas, o método retorna sem alvo nem conclusão (há um `TODO` para tentar de novo), e a operação fica parada.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Movimento e pegar/soltar",
+          "lineRange": [
+            418,
+            495
+          ],
+          "explanation": "`HandlePickUp` replica a lógica de pegar e soltar usada para interagíveis: com as mãos vazias pega, com item tenta depositar. `FixedUpdate` aqui é um método comum, chamado manualmente por `Update`, apenas para animar a caminhada.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Timer sem coroutine",
+          "lineRange": [
+            497,
+            519
+          ],
+          "explanation": "Como a classe não é `MonoBehaviour`, não pode iniciar coroutines. `WaitingFor` guarda o instante e um callback, que `UpdateForWaitMechanism` dispara quando o prazo passa.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Loop, rotação e deslocamento",
+          "lineRange": [
+            522,
+            578
+          ],
+          "explanation": "`Update` processa o timer, gira e move o assistente e avança o passo quando as duas coisas terminam. A rotação usa `RotateTowards` e o deslocamento `MoveTowards`, considerando chegada a 1 unidade do alvo.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "Assets/EmojiGridHandler.cs": {
+      "overview": "Painel EmojiGrid: enquanto o participante pressiona dentro da grade, move o marcador e envia a posição de tela ao registro. A conversão para a escala final e a gravação ocorrem depois, no `DatabaseToCsv`.",
+      "sections": [
+        {
+          "title": "Campos e inicialização",
+          "lineRange": [
+            1,
+            25
+          ],
+          "explanation": "`bounds` é a área clicável em pixels de tela. `Time.timeScale = 1` garante que o tempo do Unity esteja correndo quando o painel abre.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Captura do clique",
+          "lineRange": [
+            27,
+            40
+          ],
+          "explanation": "Com o botão esquerdo pressionado dentro de `bounds`, move o marcador e chama `setLastEmojiGrid`. Só a última posição permanece. Como a área é em pixels fixos, depende da resolução usada na coleta.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "Assets/Scripts/Player/SamHandler.cs": {
+      "overview": "Painel SAM (Self-Assessment Manikin): captura arousal e valence em duas réguas clicáveis, converte para a escala 1 a 9 e, na confirmação, dispara a gravação do autorrelato e da fase.",
+      "sections": [
+        {
+          "title": "Áreas e valores",
+          "lineRange": [
+            1,
+            34
+          ],
+          "explanation": "Um marcador e um `Rect` para cada dimensão. Os valores começam em -1, que no CSV indica que a escala não foi tocada.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Envio do resultado",
+          "lineRange": [
+            36,
+            40
+          ],
+          "explanation": "Entrega os dois valores ao `DatabaseToCsv` e chama `MenuPanelUI.SendEmojigridToDatabase`, que fecha os painéis, converte o EmojiGrid e escreve o CSV.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Conversão para 1 a 9",
+          "lineRange": [
+            44,
+            53
+          ],
+          "explanation": "Normaliza a coordenada X de tela entre 500 e 1400 pixels, limita a 1..9 e arredonda com `Convert.ToInt32`. Os nomes `minY` e `maxY` enganam: o valor usado é horizontal.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Leitura do mouse",
+          "lineRange": [
+            55,
+            81
+          ],
+          "explanation": "Para cada área, move o marcador e recalcula o valor enquanto o botão está pressionado. Apesar do prefixo `[DatabaseToCsv]` nos logs, nada é persistido até o envio.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "Assets/Scripts/Player/BemMalHandler.cs": {
+      "overview": "Painel de autorrelato bem/mal com dois sliders. Na confirmação, registra os valores no log e chama o `MenuPanelUI`.",
+      "sections": [
+        {
+          "title": "Sliders e inicialização",
+          "lineRange": [
+            1,
+            28
+          ],
+          "explanation": "Referências aos dois sliders, validadas com `Assert`, e `Time.timeScale = 1` ao abrir o painel.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Envio das respostas",
+          "lineRange": [
+            30,
+            37
+          ],
+          "explanation": "Passa os dois valores a `MenuPanelUI.SendBemMalToDatabase`. Atenção ao analisar os dados: esse método apenas fecha os painéis e não repassa os valores ao `DatabaseToCsv`, e a chamada ao banco aqui está comentada. Pelo código, essas respostas só aparecem no log.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Código comentado",
+          "lineRange": [
+            39,
+            52
+          ],
+          "explanation": "Cópia da conversão do SAM mantida em comentário, sem efeito.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "Assets/Scripts/Managers/PanasUI.cs": {
+      "overview": "Controla o questionário PANAS em páginas de cinco itens: lê os toggles, grava cada página no CSV próprio e, ao final, libera o download e volta ao menu.",
+      "sections": [
+        {
+          "title": "Modelo de resposta",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "`CurrentAnswer` é um par simples com o texto da pergunta e o índice da opção marcada.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Configuração das páginas",
+          "lineRange": [
+            15,
+            26
+          ],
+          "explanation": "Cada instância representa uma página, ligada à anterior e à próxima por referências no Editor, além dos cinco grupos de pergunta.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Leitura das respostas",
+          "lineRange": [
+            28,
+            50
+          ],
+          "explanation": "Percorre os grupos, lê o texto em `Question` e procura o toggle ligado em `Answers`. Sem nenhuma marcação, `answerIndex` fica 0, indistinguível da primeira opção.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Navegação e gravação",
+          "lineRange": [
+            52,
+            79
+          ],
+          "explanation": "Se não há próxima página (tela de agradecimento), escreve o rodapé, baixa os CSVs e volta ao menu. Caso contrário, grava as respostas e avança. Voltar não apaga a linha já escrita, então reenviar a página gera uma linha duplicada.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "Assets/Scripts/DatabaseToCsv.cs": {
+      "overview": "Acumulador central dos dados da sessão: pontuação, entregas, perfil do assistente, pedidos de ajuda, EmojiGrid, SAM e PANAS, gravados em dois CSVs (`_levels` e `_panas`). Reúne o que os passos anteriores do tour produziram.",
+      "sections": [
+        {
+          "title": "Estado da sessão",
+          "lineRange": [
+            1,
+            35
+          ],
+          "explanation": "É um `ScriptableObject` usado como singleton em memória, o que o mantém vivo sem depender de um GameObject. Os campos guardam os valores mais recentes até a gravação.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Criação e singleton",
+          "lineRange": [
+            37,
+            79
+          ],
+          "explanation": "`Awake` define o nome dos arquivos pelo horário (precisão de minuto) e cria os `FileManager`. `GetInstance` reutiliza ou cria o objeto e chama `Start` manualmente, que assina `OnOrderDelivered`. `CleanLevel` zera os contadores por fase.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Cabeçalhos e campos",
+          "lineRange": [
+            81,
+            160
+          ],
+          "explanation": "Cada método devolve um trecho terminado em `;`, e as linhas são montadas por concatenação. A ordem dos cabeçalhos precisa bater com a dos valores; alterar isso quebra a compatibilidade com dados já coletados.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Gravação do PANAS",
+          "lineRange": [
+            162,
+            200
+          ],
+          "explanation": "Uma linha por página, com pares pergunta/resposta, e um rodapé de separadores ao final. `writeHeaderPanas` não é chamado nos scripts C#. `Persist` sincroniza o armazenamento no WebGL e `DownloadResults` oferece os dois arquivos.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Linhas da fase",
+          "lineRange": [
+            204,
+            255
+          ],
+          "explanation": "`writeLines` monta o prefixo comum e escreve uma linha por pedido registrado, ou só o prefixo se não houve pedidos. `Was Realized` é `no` apenas quando a face foi `Sleepy`. `writeCSV` repete o cabeçalho a cada fase, o que o processamento posterior precisa considerar.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Handler de entrega",
+          "lineRange": [
+            259,
+            271
+          ],
+          "explanation": "Conta as entregas recebidas por evento e registra no log o perfil do assistente.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Setters",
+          "lineRange": [
+            275,
+            299
+          ],
+          "explanation": "`setEmotionFeedback` converte a última posição do EmojiGrid e a centraliza subtraindo 50. Os demais guardam nível, assistente e pedidos.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Normalização do EmojiGrid",
+          "lineRange": [
+            303,
+            341
+          ],
+          "explanation": "Mapeiam pixels para 0..100 usando limites fixos (X de 500 a 1050, Y de 180 a 720), sem limitar valores fora da faixa. Depende da resolução usada na coleta. `setSam` apenas armazena os dois valores.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "Assets/Scripts/FileManager.cs": {
+      "overview": "Encapsula a escrita de um arquivo de texto e a sincronização do sistema de arquivos virtual com o IndexedDB no WebGL. O `DatabaseToCsv` cria uma instância para cada CSV.",
+      "sections": [
+        {
+          "title": "Criação do arquivo",
+          "lineRange": [
+            1,
+            37
+          ],
+          "explanation": "Declara `JS_FileSystem_Sync` via `DllImport(\"__Internal\")`, guarda o caminho e cria o arquivo se não existir. `cleanFile` o esvazia.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Escrita alternativa para web",
+          "lineRange": [
+            39,
+            68
+          ],
+          "explanation": "`writeLineInWeb` trata erros com try/catch, mas não acrescenta quebra de linha ao anexar. Não há chamadas a ele nos scripts C#.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Escrita de linha",
+          "lineRange": [
+            70,
+            75
+          ],
+          "explanation": "Abre em modo append, escreve e fecha a cada chamada: simples e reduz o risco de perder dados se o jogo for fechado.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Sincronização com IndexedDB",
+          "lineRange": [
+            77,
+            93
+          ],
+          "explanation": "`SyncFS` usa a API obsoleta `ExternalEval`. O caminho usado é `FlushToStorage`, que a compilação condicional limita ao build WebGL fora do Editor, onde a função nativa existe.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Writer para várias linhas",
+          "lineRange": [
+            95,
+            100
+          ],
+          "explanation": "Devolve um `StreamWriter` em append para quem vai escrever várias linhas; o chamador é responsável por fechá-lo.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "Assets/Scripts/DataExport.cs": {
+      "overview": "Classe estática que centraliza onde os arquivos da sessão são gravados e como chegam ao pesquisador. No passo de persistência do tour, é ela que isola a diferença entre rodar no Unity Editor e num build WebGL, em que o disco é o armazenamento do navegador.",
+      "sections": [
+        {
+          "title": "Imports e contrato da classe",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "O comentário resume a regra: no Editor os arquivos ficam em `Assets/results`; no WebGL vão para `persistentDataPath` (mantido no IndexedDB do navegador) e são oferecidos para download ao fim da sessão. Como é `static`, pode ser chamada sem referência em cena nem instância.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Ponte com JavaScript",
+          "lineRange": [
+            13,
+            16
+          ],
+          "explanation": "`[DllImport(\"__Internal\")]` declara `DownloadTextFile`, uma função implementada em JavaScript por um plugin `.jslib`. O `#if UNITY_WEBGL && !UNITY_EDITOR` é necessário porque essa função só existe no build web; fora dele a declaração nem é compilada.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Pasta de resultados",
+          "lineRange": [
+            18,
+            27
+          ],
+          "explanation": "`ResultsFolder()` escolhe a base em tempo de compilação: `Application.dataPath` no Editor e `persistentDataPath` nos demais alvos (não só WebGL, qualquer player). `Directory.CreateDirectory` é idempotente, então quem chama sempre recebe uma pasta existente. O caminho usa `results` em minúsculas, o que importa em sistemas de arquivos que diferenciam maiúsculas.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Download do arquivo",
+          "lineRange": [
+            29,
+            41
+          ],
+          "explanation": "`DownloadFile` primeiro confere se o arquivo existe e apenas emite um warning se não existir, sem lançar exceção. No WebGL, lê o conteúdo inteiro como texto e o entrega ao JavaScript junto com o nome do arquivo; fora dele, só registra que o download foi ignorado. Por transportar texto, serve para CSVs e não para binários.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "Assets/Scripts/LogToFile.cs": {
+      "overview": "`MonoBehaviour` que copia todas as mensagens do console do Unity para um arquivo `_logFile.txt` da sessão. Complementa os CSVs do passo de persistência com um rastro cronológico do que aconteceu durante a execução.",
+      "sections": [
+        {
+          "title": "Campos serializados",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Guarda o timestamp, o `FileManager` que faz a escrita e o caminho base do arquivo. Os três aparecem no Inspector, mas `_timestamp`, `_basename` e `fileHandler` são sobrescritos em `Awake`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Criação do arquivo em Awake",
+          "lineRange": [
+            12,
+            21
+          ],
+          "explanation": "Monta o caminho com `DataExport.ResultsFolder()` mais o timestamp e cria o `FileManager` para `_logFile.txt`. `DontDestroyOnLoad` mantém o objeto vivo entre cenas. Não há guarda contra instâncias duplicadas, então vale conferir se a cena que o contém pode ser recarregada.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Assinatura do log",
+          "lineRange": [
+            23,
+            30
+          ],
+          "explanation": "`OnEnable` assina `Application.logMessageReceived` e `OnDisable` remove a assinatura. Esse par é o padrão correto para eventos estáticos: sem a remoção, o callback sobreviveria ao objeto.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Formato do timestamp",
+          "lineRange": [
+            32,
+            42
+          ],
+          "explanation": "`GetTimestamp` usa `dd-MM-yyyy_HH-mm`, com precisão de minuto: duas execuções no mesmo minuto geram o mesmo nome. Como o formato começa pelo dia, a ordem alfabética dos arquivos não é cronológica. `Start` está vazio; a limpeza do arquivo foi comentada.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Callback de escrita",
+          "lineRange": [
+            44,
+            47
+          ],
+          "explanation": "`Log` recebe mensagem, stack trace e tipo, mas grava apenas `logString`. Portanto o arquivo não distingue erro de informação nem guarda a pilha de chamadas. Cada mensagem vira uma linha via `fileHandler.writeLine`.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "Packages/manifest.json": {
+      "overview": "Manifesto do Unity Package Manager que declara as dependências do projeto. No passo de build e distribuição, define o que precisa ser baixado para compilar e revela um ajuste específico da máquina local que afeta a portabilidade.",
+      "sections": [
+        {
+          "title": "Dependência externa via Git",
+          "lineRange": [
+            1,
+            3
+          ],
+          "explanation": "`com.daltonlima.core` vem direto de um repositório GitHub, sem tag nem hash na URL. Se o repositório sumir ou mudar, a instalação em outra máquina pode falhar ou trazer outra versão (o `packages-lock.json`, se versionado, é que costuma fixar o commit).",
+          "tourOrder": 12
+        },
+        {
+          "title": "Pacotes Unity principais",
+          "lineRange": [
+            4,
+            16
+          ],
+          "explanation": "Traz URP (`render-pipelines.universal`), Input System, Cinemachine, uGUI, AI Navigation, ProBuilder, Timeline e o test framework, além de ferramentas de IDE e exportação FBX. São versões fixas, o que ajuda a reproduzir o build usado na pesquisa.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Módulos embutidos da engine",
+          "lineRange": [
+            17,
+            52
+          ],
+          "explanation": "Os `com.unity.modules.*` ligam subsistemas internos da engine (física, áudio, UI, vídeo, XR etc.), todos em `1.0.0`. A lista é ampla; remover módulos sem uso é uma possível forma de reduzir o build, mas exige testar.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Pacote apontando para disco local",
+          "lineRange": [
+            53,
+            55
+          ],
+          "explanation": "`com.unity.pipeline` usa um caminho `file:` absoluto dentro da pasta de um usuário. O plano de distribuição explica que é um contorno para um problema de certificado de rede e que a linha não deve ser versionada; em outra máquina esse caminho não resolve. Antes de distribuir, restaure a versão normal do registro.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "scripts/publish-web.sh": {
+      "overview": "Script Bash que publica o build WebGL de `dist/web` na branch `gh-pages` do GitHub Pages. É a etapa final de distribuição do tour: recria a branch a cada publicação para não acumular builds grandes no histórico.",
+      "sections": [
+        {
+          "title": "Cabeçalho e modo estrito",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Os comentários explicam o uso e a escolha do commit órfão (o build tem cerca de 96 MB). `set -euo pipefail` faz o script parar em erro, em variável não definida e em falha no meio de um pipe, evitando publicar um estado incompleto.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Caminhos e checagem do build",
+          "lineRange": [
+            13,
+            19
+          ],
+          "explanation": "Calcula a raiz do projeto a partir da localização do próprio script, então funciona de qualquer diretório de chamada. Se não existir `dist/web/index.html`, aborta com mensagem em stderr. A checagem não verifica se o build está atualizado.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Área temporária e cópia",
+          "lineRange": [
+            21,
+            28
+          ],
+          "explanation": "Obtém a URL do `origin`, cria um diretório temporário e usa `trap` para removê-lo na saída, inclusive em erro. O arquivo `.nojekyll` impede o GitHub Pages de processar os arquivos da Unity com o Jekyll.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Commit órfão",
+          "lineRange": [
+            30,
+            36
+          ],
+          "explanation": "Inicializa um repositório novo dentro do temporário, na branch `gh-pages`, e faz um único commit com um autor genérico definido via `-c`, sem alterar a configuração global do Git. Como o repositório nasce vazio, o commit não tem histórico anterior.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Force push e confirmação",
+          "lineRange": [
+            38,
+            40
+          ],
+          "explanation": "`git push --force` substitui o conteúdo remoto de `gh-pages`. É intencional e restrito a essa branch, mas é destrutivo: qualquer commit feito manualmente nela é perdido, e a publicação fica visível ao público conforme a configuração do Pages.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "docs/contexto/plano-distribuicao.md": {
+      "overview": "Plano para entregar o projeto a outros pesquisadores sem dados de participantes e sem quebrar a comparabilidade com as coletas já feitas. Também registra decisões e o estado do build web em 2026-10-15; é um retrato datado, então confira o código antes de tratar um item como atual.",
+      "sections": [
+        {
+          "title": "Objetivo e bloqueadores",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "A regra central é não alterar fluxo, pontuação nem formato dos CSVs. Os bloqueadores são dados de participantes versionados em `Assets/Results/`, licenças de assets de terceiros, ausência de uma tag da versão usada na coleta e a visibilidade do repositório.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Limpeza sem mudar comportamento",
+          "lineRange": [
+            16,
+            23
+          ],
+          "explanation": "Separa o que é seguro fazer: organização de cenas, remoção de código comentado, métodos sem uso, verificação de assets e retirada do build web do repositório. Vários itens pedem confirmação na Unity antes de remover.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Mudanças que alteram comportamento",
+          "lineRange": [
+            25,
+            29
+          ],
+          "explanation": "Lista pasta de saída dos dados, parâmetros dos assistentes e a dependência externa. O item sobre gravar em `Application.dataPath` descreve o estado anterior ao `DataExport.cs` descrito na seção 5b.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Estrutura e README propostos",
+          "lineRange": [
+            31,
+            63
+          ],
+          "explanation": "Propõe um layout de pastas, regras de nomeação e o conteúdo de um README para quem for replicar o estudo, incluindo versão da Unity, ordem das cenas, descrição de cada CSV e créditos.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Distribuição web e decisões",
+          "lineRange": [
+            65,
+            96
+          ],
+          "explanation": "Descreve por que o WebGL original não entregava os dados e as decisões tomadas: GitHub Pages, download no navegador e armazenamento em IndexedDB. A implementação envolve `DataExport.cs`, um `.jslib`, `FlushToStorage` e o download no fim do PANAS. Atenção às limitações: fechar a aba antes do PANAS não baixa nada, e recarregar divide os dados em vários arquivos.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Ambiente, verificação e compressão",
+          "lineRange": [
+            98,
+            125
+          ],
+          "explanation": "Documenta o contorno local do `manifest.json` por causa do certificado de rede e a solução de compressão: manter Gzip com Decompression Fallback, porque o `.data` sem compressão passaria do limite de 100 MB do Pages. A lista de pendências inclui testar o build no navegador.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Peso do build e ordem sugerida",
+          "lineRange": [
+            127,
+            147
+          ],
+          "explanation": "Diagnóstico pausado do tamanho do repositório e do build, separando ações sem efeito perceptível das que mudariam o estímulo experimental. Reescrever o histórico é marcado como destrutivo e dependente de autorização. A ordem sugerida começa pelas decisões sobre dados e versão de referência.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "docs/contexto/pontos-de-atencao.md": {
+      "overview": "Registro de riscos e suspeitas de bug levantados por leitura estática em 2026-10-15, com status de cada item. Antes de mexer no código, é o documento a ler: a premissa é documentar e decidir, não corrigir por padrão, porque os dados já foram coletados.",
+      "sections": [
+        {
+          "title": "Status e premissa de trabalho",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "Define os três status (a verificar, confirmado, corrigido) e a premissa de que o código atual é a referência do que os participantes jogaram. Mudar cenas, pontuação ou CSVs pode tornar os dados incomparáveis.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Cena única e índice de nível",
+          "lineRange": [
+            15,
+            26
+          ],
+          "explanation": "Confirma que todos os níveis rodam em `LevelTraining`, diferenciados só pelo `LevelData`, e que isso deve ser documentado e não corrigido. O estouro de índice existe em `goToNextLevel()`, que não tem chamadores segundo o documento.",
+          "tourOrder": 12
+        },
+        {
+          "title": "LevelData e avanço de nível",
+          "lineRange": [
+            28,
+            36
+          ],
+          "explanation": "Fica a verificar se o getter `GameManager.LevelData`, que retorna `level1` e é usado pelo `MenuPanelUI`, pode mostrar dados de um nível diferente do jogado. A suspeita sobre os dois métodos de avanço foi descartada: o fluxo usa `UpToNextLevel()`.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Inconsistências de documentação",
+          "lineRange": [
+            38,
+            43
+          ],
+          "explanation": "Aponta README desatualizado sobre a versão da Unity e sobre os perfis: são 5 assistentes (dois `Good`, um `Neutral`, dois `Bad`), o que afeta o número de participantes por condição na análise.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Dados e privacidade",
+          "lineRange": [
+            45,
+            52
+          ],
+          "explanation": "Prioridade alta: arquivos com dados reais de participantes estão versionados apesar do `.gitignore`. O documento sugere confirmar a visibilidade do remoto, remover do índice e avaliar a reescrita de histórico, sempre com autorização. Não copie nem compartilhe esse conteúdo.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Estado do repositório",
+          "lineRange": [
+            54,
+            58
+          ],
+          "explanation": "Registra `.meta` modificados por provável reimportação, código comentado e logs em excesso, e a dependência Git `com.daltonlima.core`. A orientação é não misturar limpeza com correção de bug.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Bug de câmera no build web",
+          "lineRange": [
+            60,
+            68
+          ],
+          "explanation": "Problema em aberto: no WebGL a câmera da fase fica presa após a animação inicial, embora funcione no Editor. A ordem dos logs enfraquece a hipótese de referência nula; restam Cinemachine, a oscilação do dolly e a ordem com `await Task.Delay`.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Próximas verificações",
+          "lineRange": [
+            70,
+            74
+          ],
+          "explanation": "Três ações objetivas: confirmar a cena de jogo, rastrear os usos dos métodos de nível e resolver os dados de participantes no git.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "Assets/Scripts/DialogueSystem.cs": {
+      "overview": "Sistema de caixa de diálogo que exibe as falas com efeito de digitação e som, usado para os pedidos de ajuda ao assistente.",
+      "sections": []
+    },
+    "Assets/Scripts/Managers/TutorialManager.cs": {
+      "overview": "Conduz o tutorial da fase 0 como uma sequência de popups que avançam conforme flags estáticas marcadas por outras partes do jogo.",
+      "sections": []
+    },
+    "Assets/Scripts/Model/FaceData.cs": {
+      "overview": "Componente que guarda os balões/faces de humor e devolve o GameObject correspondente a cada ResponseType.",
+      "sections": []
+    },
+    "Assets/Scripts/Model/RequestType.cs": {
+      "overview": "Enum das ações que o assistente pode executar: cortar cebola, cortar tomate, entregar pedido, nenhuma ou elemento aleatório.",
+      "sections": []
+    },
+    "Assets/Scripts/Model/ResponseType.cs": {
+      "overview": "Enum das reações visuais do assistente (Normal, Happy, Confused, Angry, Saluting, Sleepy, Busy).",
+      "sections": []
+    },
+    "Assets/Scripts/Requests/ChangeFace.cs": {
+      "overview": "Troca a face do assistente conforme o ResponseType e dispara uma animação curta de destaque.",
+      "sections": []
+    },
+    "Assets/Scripts/Requests/RequestMade.cs": {
+      "overview": "Registro de um pedido atendido (tempos de início e fim, expressão mostrada e ação) para exportação.",
+      "sections": []
+    },
+    "Assets/Scripts/Appliances/Countertop.cs": {
+      "overview": "Bancada genérica que guarda um item e repassa novos drops ao item já apoiado (panela, ingrediente ou prato).",
+      "sections": []
+    },
+    "Assets/Scripts/Appliances/DishTray.cs": {
+      "overview": "Bandeja que acumula pratos sujos devolvidos e os entrega de uma vez, como uma pilha, ao jogador de mãos vazias.",
+      "sections": []
+    },
+    "Assets/Scripts/Appliances/Extinguisher.cs": {
+      "overview": "Extintor que pode ser pego e largado; a ação de apagar fogo ainda não foi implementada.",
+      "sections": []
+    },
+    "Assets/Scripts/Appliances/Hob.cs": {
+      "overview": "Fogão que recebe a panela e inicia ou interrompe o cozimento ao colocá-la ou retirá-la.",
+      "sections": []
+    },
+    "Assets/Scripts/Appliances/IngredientCrate.cs": {
+      "overview": "Caixa de ingredientes que instancia um novo ingrediente a partir do prefab quando está vazia e também serve de apoio.",
+      "sections": []
+    },
+    "Assets/Scripts/Appliances/Trash.cs": {
+      "overview": "Lixeira que destrói ingredientes com animação e esvazia panelas e pratos sem descartá-los.",
+      "sections": []
+    },
+    "Assets/Scripts/Model/IngredientStatus.cs": {
+      "overview": "Enum dos estágios de preparo do ingrediente: Raw, Processed e Cooked.",
+      "sections": []
+    },
+    "Assets/Scripts/Model/IngredientType.cs": {
+      "overview": "Enum dos tipos de ingrediente do jogo, como cebola, tomate, cogumelo, carne, alface e pão.",
+      "sections": []
+    },
+    "Assets/LastScoreController.cs": {
+      "overview": "Exibe as pontuações das fases anteriores e, ao fim das fases, um painel final com o placar das 10 fases.",
+      "sections": []
+    },
+    "Assets/Scripts/DebugUndercooked.cs": {
+      "overview": "Utilitário de depuração que imprime qualquer objeto como JSON no console.",
+      "sections": []
+    },
+    "Assets/Scripts/Managers/CameraManager.cs": {
+      "overview": "Controla as câmeras Cinemachine da fase (foco no avatar e dolly de apresentação) e o efeito de estrela que acompanha a transição. Contém logs temporários [CamDebug] para investigar um bug de câmera.",
+      "sections": []
+    },
+    "Assets/Scripts/Managers/SoftGameManager.cs": {
+      "overview": "Singleton remanescente de um fluxo de menu; o Start apenas aguarda 1 s e o código de controle de menu está comentado.",
+      "sections": []
+    },
+    "Assets/Scripts/UI/CountdownUI.cs": {
+      "overview": "HUD do cronômetro da fase: aparece no início, mostra o tempo em m:ss a cada tick e some no fim.",
+      "sections": []
+    },
+    "Assets/Scripts/UI/DeliverCountertopUI.cs": {
+      "overview": "Feedback flutuante no balcão de entrega, avisando gorjeta recebida ou falta de prato.",
+      "sections": []
+    },
+    "Assets/Scripts/UI/NotificationUI.cs": {
+      "overview": "Exibe avisos centrais temporizados na tela por um método estático assíncrono, recuperando a referência ao texto caso tenha sido destruída na troca de cena.",
+      "sections": []
+    },
+    "Assets/Scripts/UI/OrderUI.cs": {
+      "overview": "Cartão visual de um pedido no HUD: imagens dos ingredientes, barra de tempo, sons e animações de entrada, alerta, expiração e entrega.",
+      "sections": []
+    },
+    "Assets/Scripts/UI/ScoreUI.cs": {
+      "overview": "HUD de pontuação: mostra o total e anima a variação positiva ou negativa a cada atualização.",
+      "sections": []
+    },
+    "ProjectSettings/BurstAotSettings_StandaloneWindows.json": {
+      "overview": "Configuração do compilador Burst AOT para builds Standalone Windows: compilação e otimizações ativas, safety checks desligados e alvos de CPU x32/x64 definidos.",
+      "sections": []
+    },
+    "ProjectSettings/BurstAotSettings_WebGL.json": {
+      "overview": "Configuração do Burst AOT para builds WebGL, com compilação e otimizações ativas e safety checks desligados.",
+      "sections": []
+    },
+    "ProjectSettings/CommonBurstAotSettings.json": {
+      "overview": "Configuração do Burst AOT comum a todas as plataformas; nenhum warning desativado.",
+      "sections": []
+    },
+    "ProjectSettings/ProjectVersion.txt": {
+      "overview": "Registra a versão do Unity Editor usada pelo projeto (6000.6.6f1, Unity 6) e sua revisão.",
+      "sections": []
+    },
+    "ProjectSettings/SceneTemplateSettings.json": {
+      "overview": "Configuração dos Scene Templates do Unity: define, para cada tipo de asset, se ele é referenciado ou clonado ao instanciar uma cena a partir de um template.",
+      "sections": []
+    },
+    "docs/contexto/README.md": {
+      "overview": "Índice da pasta de contexto: descreve cada nota técnica e define regras de edição, como não incluir dados de participantes.",
+      "sections": []
+    },
+    "docs/contexto/dead-code.md": {
+      "overview": "Levantamento estático de candidatos a código morto, com nível de certeza e evidência por método e script, além de itens que não devem ser tratados como mortos.",
+      "sections": []
+    },
+    ".vsconfig": {
+      "overview": "Declara o workload de desenvolvimento de jogos (ManagedGame) exigido pelo Visual Studio para abrir o projeto.",
+      "sections": []
+    },
+    "Assets/2D Atlas Speechbubbles Alphabet Numbers/Assets/Scenes/Example_Demo_SceneSettings.lighting": {
+      "overview": "LightingSettings da cena de demonstração do atlas de balões de fala, sem lightmaps baked nem realtime.",
+      "sections": []
+    },
+    "Assets/Art/Animations/BodyExceptHandsAvatarMask.mask": {
+      "overview": "AvatarMask que aplica animações ao corpo do personagem, separado da máscara das mãos.",
+      "sections": []
+    },
+    "Assets/Art/Animations/HandsAvatarMask.mask": {
+      "overview": "AvatarMask que restringe a animação às mãos, permitindo sobrepor ações como carregar ou cortar.",
+      "sections": []
+    },
+    "Assets/Art/Fonts/Boogaloo/OFL.txt": {
+      "overview": "Licença SIL Open Font License 1.1 da fonte Boogaloo.",
+      "sections": []
+    },
+    "Assets/Fonts/Roboto/LICENSE.txt": {
+      "overview": "Licença Apache 2.0 da fonte Roboto.",
+      "sections": []
+    },
+    "Assets/Scripts/LookAndRotate.cs": {
+      "overview": "Script que mantém o objeto olhando para um alvo enquanto se desloca lateralmente, produzindo uma órbita; também restaura Time.timeScale para 1.",
+      "sections": []
+    },
+    "Assets/Scripts/UI/FollowTarget.cs": {
+      "overview": "Faz elementos de UI em modo Overlay seguirem um alvo no espaço do mundo.",
+      "sections": []
+    },
+    "Assets/Scripts/UI/VersionInfo.cs": {
+      "overview": "Exibe na UI a versão do build obtida de Application.version.",
+      "sections": []
+    },
+    "Assets/Scripts/Undercooked.asmdef": {
+      "overview": "Assembly definition do código de jogo Undercooked, com namespace raiz e referências a pacotes por GUID.",
+      "sections": []
+    },
+    "Assets/Scripts/Utils/MoveDollyTarget.cs": {
+      "overview": "Oscila horizontalmente o alvo do dolly da câmera com LeanTransition.",
+      "sections": []
+    },
+    "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs": {
+      "overview": "Toca um clipe de áudio aleatório quando acionado por um animation event.",
+      "sections": []
+    },
+    "Assets/Settings/New Lighting Settings.lighting": {
+      "overview": "LightingSettings do projeto com lightmaps baked habilitados e resolução 60.",
+      "sections": []
+    },
+    "Assets/Shaders/Flames.shadergraph": {
+      "overview": "Shader Graph de chamas com ruído Voronoi e gradient noise para distorção e dissolução, mais realce por Fresnel.",
+      "sections": []
+    },
+    "Assets/Shaders/Highlight.shadergraph": {
+      "overview": "Shader Graph de superfície com textura e realce de borda (rim/Fresnel) ligado por um Branch, usado para destacar objetos.",
+      "sections": []
+    },
+    "Assets/Shaders/HighlightFlame.shadergraph": {
+      "overview": "Shader Graph que combina o realce por Fresnel com oscilação senoidal no tempo para elementos de chama.",
+      "sections": []
+    },
+    "Assets/Shaders/ScrollingTexture.shadergraph": {
+      "overview": "Shader Graph que rola uma textura ao longo do tempo com velocidade configurável.",
+      "sections": []
+    },
+    "Assets/Shaders/SwingFlames.shadergraph": {
+      "overview": "Shader Graph de chamas com balanço de vértices simulando vento, além de ruído, distorção e realce.",
+      "sections": []
+    },
+    "License.txt": {
+      "overview": "Licença MIT do projeto, copyright de Dalton Lima (2020), autor da base Undercooked.",
+      "sections": []
+    },
+    "Packages/packages-lock.json": {
+      "overview": "Lock file gerado pelo Unity Package Manager que fixa as versões resolvidas das dependências.",
+      "sections": []
+    },
+    "ProjectSettings/Packages/com.unity.probuilder/Settings.json": {
+      "overview": "Preferências do editor ProBuilder (log, versão e opções de modelagem).",
+      "sections": []
+    }
+  }
+}

@@ -1,0 +1,676 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 94,
+    "filesWithImports": 47,
+    "totalEdges": 165
+  },
+  "failures": [],
+  "importMap": {
+    ".vsconfig": [],
+    "Assets/2D Atlas Speechbubbles Alphabet Numbers/Assets/Scenes/Example_Demo_SceneSettings.lighting": [],
+    "Assets/Art/Animations/BodyExceptHandsAvatarMask.mask": [],
+    "Assets/Art/Animations/HandsAvatarMask.mask": [],
+    "Assets/Art/Fonts/Boogaloo/OFL.txt": [],
+    "Assets/EmojiGridHandler.cs": [
+      "Assets/Scripts/DatabaseToCsv.cs"
+    ],
+    "Assets/Fonts/Roboto/LICENSE.txt": [],
+    "Assets/LastScoreController.cs": [
+      "Assets/Scripts/Managers/LevelManager.cs"
+    ],
+    "Assets/Scripts/Appliances/ChoppingBoard.cs": [
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Ingredient.cs",
+      "Assets/Scripts/Model/IngredientStatus.cs",
+      "Assets/Scripts/Model/Interactable.cs",
+      "Assets/Scripts/Player/PlayerController.cs"
+    ],
+    "Assets/Scripts/Appliances/CookingPot.cs": [
+      "Assets/Scripts/Appliances/Plate.cs",
+      "Assets/Scripts/Managers/GameManager.cs",
+      "Assets/Scripts/Managers/TutorialManager.cs",
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Ingredient.cs",
+      "Assets/Scripts/Model/IngredientStatus.cs",
+      "Assets/Scripts/Model/IngredientType.cs",
+      "Assets/Scripts/Model/Interactable.cs"
+    ],
+    "Assets/Scripts/Appliances/Countertop.cs": [
+      "Assets/Scripts/Appliances/CookingPot.cs",
+      "Assets/Scripts/Appliances/Plate.cs",
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Ingredient.cs",
+      "Assets/Scripts/Model/Interactable.cs"
+    ],
+    "Assets/Scripts/Appliances/DeliverCountertop.cs": [
+      "Assets/Scripts/Appliances/Plate.cs",
+      "Assets/Scripts/Managers/TutorialManager.cs",
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Ingredient.cs",
+      "Assets/Scripts/Model/Interactable.cs"
+    ],
+    "Assets/Scripts/Appliances/DishTray.cs": [
+      "Assets/Scripts/Appliances/Plate.cs",
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Interactable.cs"
+    ],
+    "Assets/Scripts/Appliances/Extinguisher.cs": [
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Interactable.cs",
+      "Assets/Scripts/Player/PlayerController.cs"
+    ],
+    "Assets/Scripts/Appliances/Hob.cs": [
+      "Assets/Scripts/Appliances/CookingPot.cs",
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Interactable.cs"
+    ],
+    "Assets/Scripts/Appliances/IngredientCrate.cs": [
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Ingredient.cs",
+      "Assets/Scripts/Model/Interactable.cs"
+    ],
+    "Assets/Scripts/Appliances/Plate.cs": [
+      "Assets/Scripts/Appliances/CookingPot.cs",
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Ingredient.cs",
+      "Assets/Scripts/Model/IngredientType.cs",
+      "Assets/Scripts/Model/Interactable.cs"
+    ],
+    "Assets/Scripts/Appliances/Sink.cs": [
+      "Assets/Scripts/Appliances/Plate.cs",
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Interactable.cs",
+      "Assets/Scripts/Player/PlayerController.cs"
+    ],
+    "Assets/Scripts/Appliances/Trash.cs": [
+      "Assets/Scripts/Appliances/CookingPot.cs",
+      "Assets/Scripts/Appliances/Plate.cs",
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Ingredient.cs",
+      "Assets/Scripts/Model/Interactable.cs"
+    ],
+    "Assets/Scripts/AssistentModel.cs": [
+      "Assets/Scripts/Model/PersonalityType.cs",
+      "Assets/Scripts/Model/ResponseType.cs"
+    ],
+    "Assets/Scripts/CharacterSelection.cs": [
+      "Assets/Scripts/DatabaseToCsv.cs",
+      "Assets/Scripts/Managers/LevelManager.cs",
+      "Assets/Scripts/Player/AssistantController.cs"
+    ],
+    "Assets/Scripts/DataExport.cs": [],
+    "Assets/Scripts/DatabaseToCsv.cs": [
+      "Assets/Scripts/AssistentModel.cs",
+      "Assets/Scripts/DataExport.cs",
+      "Assets/Scripts/FileManager.cs",
+      "Assets/Scripts/Managers/GameManager.cs",
+      "Assets/Scripts/Managers/OrderManager.cs",
+      "Assets/Scripts/Managers/PanasUI.cs",
+      "Assets/Scripts/Model/Order.cs",
+      "Assets/Scripts/Requests/RequestMade.cs"
+    ],
+    "Assets/Scripts/DebugUndercooked.cs": [],
+    "Assets/Scripts/DialogueSystem.cs": [],
+    "Assets/Scripts/FileManager.cs": [],
+    "Assets/Scripts/LoadCharacter.cs": [
+      "Assets/Scripts/Player/AssistantController.cs"
+    ],
+    "Assets/Scripts/LogToFile.cs": [
+      "Assets/Scripts/DataExport.cs",
+      "Assets/Scripts/FileManager.cs"
+    ],
+    "Assets/Scripts/LookAndRotate.cs": [],
+    "Assets/Scripts/Managers/CameraManager.cs": [
+      "Assets/Scripts/Player/InputController.cs"
+    ],
+    "Assets/Scripts/Managers/GameManager.cs": [
+      "Assets/Scripts/Appliances/DeliverCountertop.cs",
+      "Assets/Scripts/Appliances/DishTray.cs",
+      "Assets/Scripts/Appliances/Plate.cs",
+      "Assets/Scripts/DebugUndercooked.cs",
+      "Assets/Scripts/Managers/CameraManager.cs",
+      "Assets/Scripts/Managers/LevelManager.cs",
+      "Assets/Scripts/Managers/OrderManager.cs",
+      "Assets/Scripts/Managers/TutorialManager.cs",
+      "Assets/Scripts/Model/Order.cs",
+      "Assets/Scripts/Player/InputController.cs",
+      "Assets/Scripts/UI/MenuPanelUI.cs",
+      "Assets/Scripts/UI/NotificationUI.cs"
+    ],
+    "Assets/Scripts/Managers/LevelManager.cs": [
+      "Assets/Scripts/DatabaseToCsv.cs",
+      "Assets/Scripts/DebugUndercooked.cs",
+      "Assets/Scripts/Managers/GameManager.cs"
+    ],
+    "Assets/Scripts/Managers/OrderManager.cs": [
+      "Assets/Scripts/Model/Ingredient.cs",
+      "Assets/Scripts/Model/IngredientType.cs",
+      "Assets/Scripts/Model/Order.cs",
+      "Assets/Scripts/UI/OrdersPanelUI.cs"
+    ],
+    "Assets/Scripts/Managers/PanasUI.cs": [
+      "Assets/Scripts/DatabaseToCsv.cs",
+      "Assets/Scripts/Managers/LevelManager.cs"
+    ],
+    "Assets/Scripts/Managers/SoftGameManager.cs": [
+      "Assets/Scripts/Player/InputController.cs"
+    ],
+    "Assets/Scripts/Managers/TutorialManager.cs": [
+      "Assets/Scripts/Managers/LevelManager.cs",
+      "Assets/Scripts/Managers/OrderManager.cs"
+    ],
+    "Assets/Scripts/Model/FaceData.cs": [
+      "Assets/Scripts/Model/ResponseType.cs"
+    ],
+    "Assets/Scripts/Model/IPickable.cs": [],
+    "Assets/Scripts/Model/Ingredient.cs": [
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/IngredientStatus.cs",
+      "Assets/Scripts/Model/IngredientType.cs",
+      "Assets/Scripts/Model/Interactable.cs"
+    ],
+    "Assets/Scripts/Model/IngredientStatus.cs": [],
+    "Assets/Scripts/Model/IngredientType.cs": [],
+    "Assets/Scripts/Model/Interactable.cs": [
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Player/PlayerController.cs"
+    ],
+    "Assets/Scripts/Model/Order.cs": [],
+    "Assets/Scripts/Model/PersonalityType.cs": [],
+    "Assets/Scripts/Model/Request.cs": [
+      "Assets/Scripts/Model/RequestType.cs"
+    ],
+    "Assets/Scripts/Model/RequestType.cs": [],
+    "Assets/Scripts/Model/ResponseType.cs": [],
+    "Assets/Scripts/Player/AssistantController.cs": [
+      "Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "Assets/Scripts/Appliances/Sink.cs",
+      "Assets/Scripts/AssistentModel.cs",
+      "Assets/Scripts/DialogueSystem.cs",
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Player/PlayerController.cs"
+    ],
+    "Assets/Scripts/Player/BemMalHandler.cs": [
+      "Assets/Scripts/UI/MenuPanelUI.cs"
+    ],
+    "Assets/Scripts/Player/InputController.cs": [
+      "Assets/Scripts/Player/PlayerController.cs"
+    ],
+    "Assets/Scripts/Player/InteractableController.cs": [
+      "Assets/Scripts/Model/Interactable.cs"
+    ],
+    "Assets/Scripts/Player/PlayerController.cs": [
+      "Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "Assets/Scripts/Appliances/Countertop.cs",
+      "Assets/Scripts/Appliances/Sink.cs",
+      "Assets/Scripts/DialogueSystem.cs",
+      "Assets/Scripts/Managers/TutorialManager.cs",
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Request.cs",
+      "Assets/Scripts/Model/RequestType.cs",
+      "Assets/Scripts/Player/InteractableController.cs",
+      "Assets/Scripts/Requests/RequestController.cs",
+      "Assets/Scripts/UI/MenuPanelUI.cs"
+    ],
+    "Assets/Scripts/Player/SamHandler.cs": [
+      "Assets/Scripts/DatabaseToCsv.cs",
+      "Assets/Scripts/UI/MenuPanelUI.cs"
+    ],
+    "Assets/Scripts/Player/TutorialHandler.cs": [
+      "Assets/Scripts/Managers/LevelManager.cs"
+    ],
+    "Assets/Scripts/Requests/ChangeFace.cs": [
+      "Assets/Scripts/Model/ResponseType.cs"
+    ],
+    "Assets/Scripts/Requests/FollowAssistent.cs": [
+      "Assets/Scripts/LoadCharacter.cs",
+      "Assets/Scripts/Model/FaceData.cs",
+      "Assets/Scripts/Model/Request.cs",
+      "Assets/Scripts/Model/RequestType.cs",
+      "Assets/Scripts/Model/ResponseType.cs",
+      "Assets/Scripts/Requests/ChangeFace.cs",
+      "Assets/Scripts/Requests/PathForActions.cs",
+      "Assets/Scripts/Requests/RequestController.cs"
+    ],
+    "Assets/Scripts/Requests/PathForActions.cs": [
+      "Assets/Scripts/Appliances/Plate.cs",
+      "Assets/Scripts/Managers/TutorialManager.cs",
+      "Assets/Scripts/Model/IPickable.cs",
+      "Assets/Scripts/Model/Ingredient.cs",
+      "Assets/Scripts/Model/Interactable.cs",
+      "Assets/Scripts/Model/RequestType.cs",
+      "Assets/Scripts/Player/AssistantController.cs",
+      "Assets/Scripts/Player/InteractableController.cs"
+    ],
+    "Assets/Scripts/Requests/RequestController.cs": [
+      "Assets/Scripts/DatabaseToCsv.cs",
+      "Assets/Scripts/DebugUndercooked.cs",
+      "Assets/Scripts/LoadCharacter.cs",
+      "Assets/Scripts/Managers/GameManager.cs",
+      "Assets/Scripts/Model/Interactable.cs",
+      "Assets/Scripts/Model/Request.cs",
+      "Assets/Scripts/Model/RequestType.cs",
+      "Assets/Scripts/Model/ResponseType.cs",
+      "Assets/Scripts/Player/AssistantController.cs",
+      "Assets/Scripts/Requests/FollowAssistent.cs",
+      "Assets/Scripts/Requests/RequestMade.cs"
+    ],
+    "Assets/Scripts/Requests/RequestMade.cs": [
+      "Assets/Scripts/Model/RequestType.cs",
+      "Assets/Scripts/Model/ResponseType.cs"
+    ],
+    "Assets/Scripts/UI/CountdownUI.cs": [
+      "Assets/Scripts/Managers/GameManager.cs"
+    ],
+    "Assets/Scripts/UI/DeliverCountertopUI.cs": [
+      "Assets/Scripts/Appliances/DeliverCountertop.cs",
+      "Assets/Scripts/Managers/OrderManager.cs",
+      "Assets/Scripts/Model/Order.cs"
+    ],
+    "Assets/Scripts/UI/FollowTarget.cs": [],
+    "Assets/Scripts/UI/MenuPanelUI.cs": [
+      "Assets/Scripts/DatabaseToCsv.cs",
+      "Assets/Scripts/Managers/GameManager.cs",
+      "Assets/Scripts/Managers/LevelManager.cs"
+    ],
+    "Assets/Scripts/UI/NotificationUI.cs": [],
+    "Assets/Scripts/UI/OrderUI.cs": [
+      "Assets/Scripts/Model/Order.cs"
+    ],
+    "Assets/Scripts/UI/OrdersPanelUI.cs": [
+      "Assets/Scripts/Managers/OrderManager.cs",
+      "Assets/Scripts/Model/Order.cs",
+      "Assets/Scripts/UI/OrderUI.cs"
+    ],
+    "Assets/Scripts/UI/ScoreUI.cs": [
+      "Assets/Scripts/Managers/GameManager.cs"
+    ],
+    "Assets/Scripts/UI/VersionInfo.cs": [],
+    "Assets/Scripts/Undercooked.asmdef": [],
+    "Assets/Scripts/Utils/MoveDollyTarget.cs": [],
+    "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs": [],
+    "Assets/Settings/New Lighting Settings.lighting": [],
+    "Assets/Settings/Undercooked.inputactions": [],
+    "Assets/Shaders/Flames.shadergraph": [],
+    "Assets/Shaders/Highlight.shadergraph": [],
+    "Assets/Shaders/HighlightFlame.shadergraph": [],
+    "Assets/Shaders/ScrollingTexture.shadergraph": [],
+    "Assets/Shaders/SwingFlames.shadergraph": [],
+    "License.txt": [],
+    "Packages/manifest.json": [],
+    "Packages/packages-lock.json": [],
+    "ProjectSettings/BurstAotSettings_StandaloneWindows.json": [],
+    "ProjectSettings/BurstAotSettings_WebGL.json": [],
+    "ProjectSettings/CommonBurstAotSettings.json": [],
+    "ProjectSettings/Packages/com.unity.probuilder/Settings.json": [],
+    "ProjectSettings/ProjectVersion.txt": [],
+    "ProjectSettings/SceneTemplateSettings.json": [],
+    "README.md": [],
+    "docs/contexto/README.md": [],
+    "docs/contexto/contexto.md": [],
+    "docs/contexto/dead-code.md": [],
+    "docs/contexto/plano-distribuicao.md": [],
+    "docs/contexto/pontos-de-atencao.md": [],
+    "scripts/publish-web.sh": []
+  },
+  "namespaceImportMap": {
+    ".vsconfig": [],
+    "Assets/2D Atlas Speechbubbles Alphabet Numbers/Assets/Scenes/Example_Demo_SceneSettings.lighting": [],
+    "Assets/Art/Animations/BodyExceptHandsAvatarMask.mask": [],
+    "Assets/Art/Animations/HandsAvatarMask.mask": [],
+    "Assets/Art/Fonts/Boogaloo/OFL.txt": [],
+    "Assets/EmojiGridHandler.cs": [],
+    "Assets/Fonts/Roboto/LICENSE.txt": [],
+    "Assets/LastScoreController.cs": [
+      "module:csharp-namespace::Undercooked.Managers"
+    ],
+    "Assets/Scripts/Appliances/ChoppingBoard.cs": [
+      "module:csharp-namespace::Undercooked.Model",
+      "module:csharp-namespace::Undercooked.Player"
+    ],
+    "Assets/Scripts/Appliances/CookingPot.cs": [
+      "module:csharp-namespace::Undercooked.Managers",
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/Appliances/Countertop.cs": [
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/Appliances/DeliverCountertop.cs": [
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/Appliances/DishTray.cs": [
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/Appliances/Extinguisher.cs": [
+      "module:csharp-namespace::Undercooked.Model",
+      "module:csharp-namespace::Undercooked.Player"
+    ],
+    "Assets/Scripts/Appliances/Hob.cs": [
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/Appliances/IngredientCrate.cs": [
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/Appliances/Plate.cs": [
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/Appliances/Sink.cs": [
+      "module:csharp-namespace::Undercooked.Model",
+      "module:csharp-namespace::Undercooked.Player"
+    ],
+    "Assets/Scripts/Appliances/Trash.cs": [
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/AssistentModel.cs": [
+      "module:csharp-namespace::Undercooked",
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/CharacterSelection.cs": [
+      "module:csharp-namespace::Undercooked",
+      "module:csharp-namespace::Undercooked.Managers"
+    ],
+    "Assets/Scripts/DataExport.cs": [],
+    "Assets/Scripts/DatabaseToCsv.cs": [
+      "module:csharp-namespace::Undercooked",
+      "module:csharp-namespace::Undercooked.Managers",
+      "module:csharp-namespace::Undercooked.Model",
+      "module:csharp-namespace::Undercooked.Requests"
+    ],
+    "Assets/Scripts/DebugUndercooked.cs": [
+      "module:csharp-namespace::Undercooked.Appliances",
+      "module:csharp-namespace::Undercooked.Model",
+      "module:csharp-namespace::Undercooked.Player",
+      "module:csharp-namespace::Undercooked.UI"
+    ],
+    "Assets/Scripts/DialogueSystem.cs": [],
+    "Assets/Scripts/FileManager.cs": [],
+    "Assets/Scripts/LoadCharacter.cs": [
+      "module:csharp-namespace::Undercooked"
+    ],
+    "Assets/Scripts/LogToFile.cs": [],
+    "Assets/Scripts/LookAndRotate.cs": [],
+    "Assets/Scripts/Managers/CameraManager.cs": [
+      "module:csharp-namespace::Undercooked.Player"
+    ],
+    "Assets/Scripts/Managers/GameManager.cs": [
+      "module:csharp-namespace::Undercooked.Appliances",
+      "module:csharp-namespace::Undercooked.Model",
+      "module:csharp-namespace::Undercooked.Player",
+      "module:csharp-namespace::Undercooked.UI"
+    ],
+    "Assets/Scripts/Managers/LevelManager.cs": [],
+    "Assets/Scripts/Managers/OrderManager.cs": [
+      "module:csharp-namespace::Undercooked.Model",
+      "module:csharp-namespace::Undercooked.UI"
+    ],
+    "Assets/Scripts/Managers/PanasUI.cs": [
+      "module:csharp-namespace::Undercooked.Managers"
+    ],
+    "Assets/Scripts/Managers/SoftGameManager.cs": [
+      "module:csharp-namespace::Undercooked.Player"
+    ],
+    "Assets/Scripts/Managers/TutorialManager.cs": [
+      "module:csharp-namespace::Undercooked.Managers"
+    ],
+    "Assets/Scripts/Model/FaceData.cs": [],
+    "Assets/Scripts/Model/IPickable.cs": [],
+    "Assets/Scripts/Model/Ingredient.cs": [],
+    "Assets/Scripts/Model/IngredientStatus.cs": [],
+    "Assets/Scripts/Model/IngredientType.cs": [],
+    "Assets/Scripts/Model/Interactable.cs": [
+      "module:csharp-namespace::Undercooked.Player"
+    ],
+    "Assets/Scripts/Model/Order.cs": [],
+    "Assets/Scripts/Model/PersonalityType.cs": [],
+    "Assets/Scripts/Model/Request.cs": [],
+    "Assets/Scripts/Model/RequestType.cs": [],
+    "Assets/Scripts/Model/ResponseType.cs": [],
+    "Assets/Scripts/Player/AssistantController.cs": [
+      "module:csharp-namespace::Undercooked",
+      "module:csharp-namespace::Undercooked.Appliances",
+      "module:csharp-namespace::Undercooked.Model",
+      "module:csharp-namespace::Undercooked.Player"
+    ],
+    "Assets/Scripts/Player/BemMalHandler.cs": [
+      "module:csharp-namespace::Undercooked.UI"
+    ],
+    "Assets/Scripts/Player/InputController.cs": [],
+    "Assets/Scripts/Player/InteractableController.cs": [
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/Player/PlayerController.cs": [
+      "module:csharp-namespace::Undercooked.Appliances",
+      "module:csharp-namespace::Undercooked.Model",
+      "module:csharp-namespace::Undercooked.Requests",
+      "module:csharp-namespace::Undercooked.UI"
+    ],
+    "Assets/Scripts/Player/SamHandler.cs": [
+      "module:csharp-namespace::Undercooked.UI"
+    ],
+    "Assets/Scripts/Player/TutorialHandler.cs": [
+      "module:csharp-namespace::Undercooked.Managers"
+    ],
+    "Assets/Scripts/Requests/ChangeFace.cs": [
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/Requests/FollowAssistent.cs": [
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/Requests/PathForActions.cs": [
+      "module:csharp-namespace::Undercooked.Appliances",
+      "module:csharp-namespace::Undercooked.Model",
+      "module:csharp-namespace::Undercooked.Player"
+    ],
+    "Assets/Scripts/Requests/RequestController.cs": [
+      "module:csharp-namespace::Undercooked.Managers",
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/Requests/RequestMade.cs": [
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/UI/CountdownUI.cs": [
+      "module:csharp-namespace::Undercooked.Managers"
+    ],
+    "Assets/Scripts/UI/DeliverCountertopUI.cs": [
+      "module:csharp-namespace::Undercooked.Appliances",
+      "module:csharp-namespace::Undercooked.Managers",
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/UI/FollowTarget.cs": [],
+    "Assets/Scripts/UI/MenuPanelUI.cs": [
+      "module:csharp-namespace::Undercooked.Managers"
+    ],
+    "Assets/Scripts/UI/NotificationUI.cs": [],
+    "Assets/Scripts/UI/OrderUI.cs": [
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/UI/OrdersPanelUI.cs": [
+      "module:csharp-namespace::Undercooked.Managers",
+      "module:csharp-namespace::Undercooked.Model"
+    ],
+    "Assets/Scripts/UI/ScoreUI.cs": [
+      "module:csharp-namespace::Undercooked.Managers"
+    ],
+    "Assets/Scripts/UI/VersionInfo.cs": [],
+    "Assets/Scripts/Undercooked.asmdef": [],
+    "Assets/Scripts/Utils/MoveDollyTarget.cs": [],
+    "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs": [],
+    "Assets/Settings/New Lighting Settings.lighting": [],
+    "Assets/Settings/Undercooked.inputactions": [],
+    "Assets/Shaders/Flames.shadergraph": [],
+    "Assets/Shaders/Highlight.shadergraph": [],
+    "Assets/Shaders/HighlightFlame.shadergraph": [],
+    "Assets/Shaders/ScrollingTexture.shadergraph": [],
+    "Assets/Shaders/SwingFlames.shadergraph": [],
+    "License.txt": [],
+    "Packages/manifest.json": [],
+    "Packages/packages-lock.json": [],
+    "ProjectSettings/BurstAotSettings_StandaloneWindows.json": [],
+    "ProjectSettings/BurstAotSettings_WebGL.json": [],
+    "ProjectSettings/CommonBurstAotSettings.json": [],
+    "ProjectSettings/Packages/com.unity.probuilder/Settings.json": [],
+    "ProjectSettings/ProjectVersion.txt": [],
+    "ProjectSettings/SceneTemplateSettings.json": [],
+    "README.md": [],
+    "docs/contexto/README.md": [],
+    "docs/contexto/contexto.md": [],
+    "docs/contexto/dead-code.md": [],
+    "docs/contexto/plano-distribuicao.md": [],
+    "docs/contexto/pontos-de-atencao.md": [],
+    "scripts/publish-web.sh": []
+  },
+  "csharpNamespaces": {
+    "module:csharp-namespace::Undercooked": {
+      "name": "Undercooked",
+      "projectPath": "",
+      "declaringFiles": [
+        "Assets/EmojiGridHandler.cs",
+        "Assets/LastScoreController.cs",
+        "Assets/Scripts/Appliances/ChoppingBoard.cs",
+        "Assets/Scripts/Appliances/CookingPot.cs",
+        "Assets/Scripts/Appliances/Countertop.cs",
+        "Assets/Scripts/Appliances/DeliverCountertop.cs",
+        "Assets/Scripts/Appliances/DishTray.cs",
+        "Assets/Scripts/Appliances/Extinguisher.cs",
+        "Assets/Scripts/Appliances/Hob.cs",
+        "Assets/Scripts/Appliances/IngredientCrate.cs",
+        "Assets/Scripts/Appliances/Plate.cs",
+        "Assets/Scripts/Appliances/Sink.cs",
+        "Assets/Scripts/Appliances/Trash.cs",
+        "Assets/Scripts/AssistentModel.cs",
+        "Assets/Scripts/DataExport.cs",
+        "Assets/Scripts/DebugUndercooked.cs",
+        "Assets/Scripts/FileManager.cs",
+        "Assets/Scripts/LogToFile.cs",
+        "Assets/Scripts/LookAndRotate.cs",
+        "Assets/Scripts/Managers/CameraManager.cs",
+        "Assets/Scripts/Managers/GameManager.cs",
+        "Assets/Scripts/Managers/LevelManager.cs",
+        "Assets/Scripts/Managers/OrderManager.cs",
+        "Assets/Scripts/Managers/PanasUI.cs",
+        "Assets/Scripts/Managers/SoftGameManager.cs",
+        "Assets/Scripts/Model/FaceData.cs",
+        "Assets/Scripts/Model/IPickable.cs",
+        "Assets/Scripts/Model/Ingredient.cs",
+        "Assets/Scripts/Model/IngredientStatus.cs",
+        "Assets/Scripts/Model/IngredientType.cs",
+        "Assets/Scripts/Model/Interactable.cs",
+        "Assets/Scripts/Model/Order.cs",
+        "Assets/Scripts/Model/PersonalityType.cs",
+        "Assets/Scripts/Model/Request.cs",
+        "Assets/Scripts/Model/RequestType.cs",
+        "Assets/Scripts/Model/ResponseType.cs",
+        "Assets/Scripts/Player/BemMalHandler.cs",
+        "Assets/Scripts/Player/InputController.cs",
+        "Assets/Scripts/Player/InteractableController.cs",
+        "Assets/Scripts/Player/PlayerController.cs",
+        "Assets/Scripts/Player/SamHandler.cs",
+        "Assets/Scripts/Requests/ChangeFace.cs",
+        "Assets/Scripts/Requests/FollowAssistent.cs",
+        "Assets/Scripts/Requests/PathForActions.cs",
+        "Assets/Scripts/Requests/RequestController.cs",
+        "Assets/Scripts/Requests/RequestMade.cs",
+        "Assets/Scripts/UI/CountdownUI.cs",
+        "Assets/Scripts/UI/DeliverCountertopUI.cs",
+        "Assets/Scripts/UI/FollowTarget.cs",
+        "Assets/Scripts/UI/MenuPanelUI.cs",
+        "Assets/Scripts/UI/NotificationUI.cs",
+        "Assets/Scripts/UI/OrderUI.cs",
+        "Assets/Scripts/UI/OrdersPanelUI.cs",
+        "Assets/Scripts/UI/ScoreUI.cs",
+        "Assets/Scripts/UI/VersionInfo.cs",
+        "Assets/Scripts/Utils/MoveDollyTarget.cs",
+        "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs"
+      ]
+    },
+    "module:csharp-namespace::Undercooked.Appliances": {
+      "name": "Undercooked.Appliances",
+      "projectPath": "",
+      "declaringFiles": [
+        "Assets/Scripts/Appliances/ChoppingBoard.cs",
+        "Assets/Scripts/Appliances/CookingPot.cs",
+        "Assets/Scripts/Appliances/Countertop.cs",
+        "Assets/Scripts/Appliances/DeliverCountertop.cs",
+        "Assets/Scripts/Appliances/DishTray.cs",
+        "Assets/Scripts/Appliances/Extinguisher.cs",
+        "Assets/Scripts/Appliances/Hob.cs",
+        "Assets/Scripts/Appliances/IngredientCrate.cs",
+        "Assets/Scripts/Appliances/Plate.cs",
+        "Assets/Scripts/Appliances/Sink.cs",
+        "Assets/Scripts/Appliances/Trash.cs"
+      ]
+    },
+    "module:csharp-namespace::Undercooked.Managers": {
+      "name": "Undercooked.Managers",
+      "projectPath": "",
+      "declaringFiles": [
+        "Assets/Scripts/Managers/CameraManager.cs",
+        "Assets/Scripts/Managers/GameManager.cs",
+        "Assets/Scripts/Managers/LevelManager.cs",
+        "Assets/Scripts/Managers/OrderManager.cs",
+        "Assets/Scripts/Managers/SoftGameManager.cs"
+      ]
+    },
+    "module:csharp-namespace::Undercooked.Model": {
+      "name": "Undercooked.Model",
+      "projectPath": "",
+      "declaringFiles": [
+        "Assets/Scripts/Model/FaceData.cs",
+        "Assets/Scripts/Model/IPickable.cs",
+        "Assets/Scripts/Model/Ingredient.cs",
+        "Assets/Scripts/Model/IngredientStatus.cs",
+        "Assets/Scripts/Model/IngredientType.cs",
+        "Assets/Scripts/Model/Interactable.cs",
+        "Assets/Scripts/Model/Order.cs",
+        "Assets/Scripts/Model/PersonalityType.cs",
+        "Assets/Scripts/Model/Request.cs",
+        "Assets/Scripts/Model/RequestType.cs",
+        "Assets/Scripts/Model/ResponseType.cs"
+      ]
+    },
+    "module:csharp-namespace::Undercooked.Player": {
+      "name": "Undercooked.Player",
+      "projectPath": "",
+      "declaringFiles": [
+        "Assets/Scripts/Player/InputController.cs",
+        "Assets/Scripts/Player/InteractableController.cs",
+        "Assets/Scripts/Player/PlayerController.cs"
+      ]
+    },
+    "module:csharp-namespace::Undercooked.Requests": {
+      "name": "Undercooked.Requests",
+      "projectPath": "",
+      "declaringFiles": [
+        "Assets/Scripts/Requests/ChangeFace.cs",
+        "Assets/Scripts/Requests/FollowAssistent.cs",
+        "Assets/Scripts/Requests/PathForActions.cs",
+        "Assets/Scripts/Requests/RequestController.cs",
+        "Assets/Scripts/Requests/RequestMade.cs"
+      ]
+    },
+    "module:csharp-namespace::Undercooked.UI": {
+      "name": "Undercooked.UI",
+      "projectPath": "",
+      "declaringFiles": [
+        "Assets/Scripts/UI/CountdownUI.cs",
+        "Assets/Scripts/UI/DeliverCountertopUI.cs",
+        "Assets/Scripts/UI/FollowTarget.cs",
+        "Assets/Scripts/UI/MenuPanelUI.cs",
+        "Assets/Scripts/UI/NotificationUI.cs",
+        "Assets/Scripts/UI/OrderUI.cs",
+        "Assets/Scripts/UI/OrdersPanelUI.cs",
+        "Assets/Scripts/UI/ScoreUI.cs",
+        "Assets/Scripts/UI/VersionInfo.cs"
+      ]
+    },
+    "module:csharp-namespace::Undercooked.Utils": {
+      "name": "Undercooked.Utils",
+      "projectPath": "",
+      "declaringFiles": [
+        "Assets/Scripts/Utils/MoveDollyTarget.cs",
+        "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs"
+      ]
+    }
+  }
+}

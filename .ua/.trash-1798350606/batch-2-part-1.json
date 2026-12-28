@@ -1,0 +1,1821 @@
+{
+  "nodes": [
+    {
+      "id": "file:Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "type": "file",
+      "name": "ChoppingBoard.cs",
+      "filePath": "Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "summary": "Tábua de corte onde o ingrediente cru é processado por uma coroutine com barra de progresso, que pode ser pausada e retomada; o item fica travado até terminar.",
+      "tags": [
+        "appliance",
+        "processamento-ingrediente",
+        "coroutine",
+        "gameplay"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Eventos estáticos com delegate notificam o início e o fim do corte sem acoplar a tábua aos ouvintes."
+    },
+    {
+      "id": "class:Assets/Scripts/Appliances/ChoppingBoard.cs:ChoppingBoard",
+      "type": "class",
+      "name": "ChoppingBoard",
+      "filePath": "Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "lineRange": [
+        10,
+        162
+      ],
+      "summary": "Interactable que corta ingredientes e emite os eventos estáticos OnChoppingStart e OnChoppingStop para quem está cortando.",
+      "tags": [
+        "appliance",
+        "event-handler",
+        "coroutine"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/ChoppingBoard.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "lineRange": [
+        25,
+        34
+      ],
+      "summary": "Valida o slider, chama a inicialização da classe base e esconde a barra de progresso.",
+      "tags": [
+        "inicialização",
+        "validation",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/ChoppingBoard.cs:Interact",
+      "type": "function",
+      "name": "Interact",
+      "filePath": "Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "lineRange": [
+        63,
+        85
+      ],
+      "summary": "Inicia ou retoma o corte de um ingrediente cru colocado na tábua; há duas sobrecargas com a mesma lógica (com e sem PlayerController).",
+      "tags": [
+        "gameplay",
+        "interação",
+        "processamento-ingrediente"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/ChoppingBoard.cs:Chop",
+      "type": "function",
+      "name": "Chop",
+      "filePath": "Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "lineRange": [
+        106,
+        122
+      ],
+      "summary": "Coroutine que avança o tempo de corte, atualiza o slider e marca o ingrediente como processado ao final.",
+      "tags": [
+        "coroutine",
+        "processamento-ingrediente",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/ChoppingBoard.cs:TryToPickUpFromSlot",
+      "type": "function",
+      "name": "TryToPickUpFromSlot",
+      "filePath": "Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "lineRange": [
+        133,
+        146
+      ],
+      "summary": "Entrega o ingrediente apenas se não houver corte em andamento e volta a exibir a faca.",
+      "tags": [
+        "gameplay",
+        "interação",
+        "slot"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/ChoppingBoard.cs:TryDropIfNotOccupied",
+      "type": "function",
+      "name": "TryDropIfNotOccupied",
+      "filePath": "Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "lineRange": [
+        148,
+        161
+      ],
+      "summary": "Posiciona o ingrediente no slot livre, captura o tempo de processamento e oculta a faca.",
+      "tags": [
+        "slot",
+        "gameplay",
+        "processamento-ingrediente"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "type": "file",
+      "name": "CookingPot.cs",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "summary": "Panela que aceita até dois ingredientes processados do seu tipo base, cozinha no fogão e serve a sopa em um prato; o ciclo de queima está implementado, mas sua ativação está comentada.",
+      "tags": [
+        "appliance",
+        "cozimento",
+        "ui",
+        "gameplay",
+        "coroutine"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Coroutines controlam cozimento e queima; a queima (Burn) não é iniciada porque as chamadas StartCoroutine(Burn()) estão comentadas."
+    },
+    {
+      "id": "class:Assets/Scripts/Appliances/CookingPot.cs:CookingPot",
+      "type": "class",
+      "name": "CookingPot",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        14,
+        531
+      ],
+      "summary": "Interactable e IPickable que controla ingredientes, temporizadores, líquido, ícones, efeitos sonoros e visuais da panela, atualizando flags do TutorialManager.",
+      "tags": [
+        "appliance",
+        "cozimento",
+        "coroutine",
+        "estado"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        77,
+        91
+      ],
+      "summary": "Obtém os componentes físicos e o CanvasGroup e executa a configuração inicial.",
+      "tags": [
+        "inicialização",
+        "validation",
+        "componentes"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:TryToDropIntoSlot",
+      "type": "function",
+      "name": "TryToDropIntoSlot",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        114,
+        174
+      ],
+      "summary": "Decide o que aceitar: ingrediente processado do tipo base, sopa devolvida de um prato ou prato limpo para receber a sopa pronta.",
+      "tags": [
+        "gameplay",
+        "validation",
+        "cozimento"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:TryToPickUpFromSlot",
+      "type": "function",
+      "name": "TryToPickUpFromSlot",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        176,
+        197
+      ],
+      "summary": "Transfere a sopa pronta, não queimada e de um só tipo, para o prato limpo e vazio que o jogador segura.",
+      "tags": [
+        "gameplay",
+        "validation",
+        "sopa"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:TryAddIngredients",
+      "type": "function",
+      "name": "TryAddIngredients",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        199,
+        216
+      ],
+      "summary": "Recoloca na panela vazia uma sopa válida vinda de um prato, já marcada como cozida.",
+      "tags": [
+        "sopa",
+        "estado",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:EmptyPan",
+      "type": "function",
+      "name": "EmptyPan",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        218,
+        241
+      ],
+      "summary": "Interrompe coroutines, limpa ingredientes e zera temporizadores, UI e efeitos da panela.",
+      "tags": [
+        "reset",
+        "estado",
+        "coroutine"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:DroppedIntoHob",
+      "type": "function",
+      "name": "DroppedIntoHob",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        243,
+        259
+      ],
+      "summary": "Marca a panela como sobre o fogão e inicia ou retoma o cozimento, se houver ingredientes.",
+      "tags": [
+        "fogão",
+        "cozimento",
+        "event-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:TryStopBurn",
+      "type": "function",
+      "name": "TryStopBurn",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        269,
+        280
+      ],
+      "summary": "Para a coroutine de queima e desliga os alertas visuais.",
+      "tags": [
+        "queima",
+        "coroutine",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:RemovedFromHob",
+      "type": "function",
+      "name": "RemovedFromHob",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        282,
+        297
+      ],
+      "summary": "Pausa o cozimento ou a queima quando a panela sai do fogão.",
+      "tags": [
+        "fogão",
+        "estado",
+        "event-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:Cook",
+      "type": "function",
+      "name": "Cook",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        299,
+        322
+      ],
+      "summary": "Coroutine que avança o cozimento e dispara o sucesso quando a panela tem dois ingredientes.",
+      "tags": [
+        "coroutine",
+        "cozimento",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:Burn",
+      "type": "function",
+      "name": "Burn",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        324,
+        404
+      ],
+      "summary": "Coroutine em etapas com check verde, fumaça, alertas pulsantes com beep e escurecimento do líquido até queimar; atualmente não é chamada.",
+      "tags": [
+        "coroutine",
+        "queima",
+        "efeitos",
+        "código-inativo"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:PulseAndBeep",
+      "type": "function",
+      "name": "PulseAndBeep",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        415,
+        424
+      ],
+      "summary": "Pulsa o ícone de alerta com som de beep usando LeanTransition.",
+      "tags": [
+        "animação",
+        "áudio",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:TriggerSuccessfulCook",
+      "type": "function",
+      "name": "TriggerSuccessfulCook",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        426,
+        435
+      ],
+      "summary": "Marca a refeição como pronta para o tutorial e toca o som de conclusão.",
+      "tags": [
+        "tutorial",
+        "cozimento",
+        "áudio"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:TryDrop",
+      "type": "function",
+      "name": "TryDrop",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        450,
+        489
+      ],
+      "summary": "Adiciona o ingrediente respeitando o limite, soma o tempo de cozimento, atualiza o líquido e (re)inicia o cozimento.",
+      "tags": [
+        "cozimento",
+        "validation",
+        "estado"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/CookingPot.cs:UpdateIngredientsUI",
+      "type": "function",
+      "name": "UpdateIngredientsUI",
+      "filePath": "Assets/Scripts/Appliances/CookingPot.cs",
+      "lineRange": [
+        498,
+        519
+      ],
+      "summary": "Atualiza os ícones de ingredientes, o espaço vazio ou o ícone de queimado.",
+      "tags": [
+        "ui",
+        "estado",
+        "ícones"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Appliances/Countertop.cs",
+      "type": "file",
+      "name": "Countertop.cs",
+      "filePath": "Assets/Scripts/Appliances/Countertop.cs",
+      "summary": "Bancada genérica que guarda um item e repassa novos drops ao item já apoiado (panela, ingrediente ou prato).",
+      "tags": [
+        "appliance",
+        "slot",
+        "gameplay"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Usa switch expression com type patterns para delegar o drop ao item presente."
+    },
+    {
+      "id": "class:Assets/Scripts/Appliances/Countertop.cs:Countertop",
+      "type": "class",
+      "name": "Countertop",
+      "filePath": "Assets/Scripts/Appliances/Countertop.cs",
+      "lineRange": [
+        6,
+        45
+      ],
+      "summary": "Interactable de apoio simples, com flag isMiddle que distingue a bancada central.",
+      "tags": [
+        "appliance",
+        "slot",
+        "interação"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Countertop.cs:TryToDropIntoSlot",
+      "type": "function",
+      "name": "TryToDropIntoSlot",
+      "filePath": "Assets/Scripts/Appliances/Countertop.cs",
+      "lineRange": [
+        12,
+        23
+      ],
+      "summary": "Apoia o item na bancada livre ou delega o drop ao item que já está nela.",
+      "tags": [
+        "delegação",
+        "pattern-matching",
+        "slot"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Countertop.cs:TryToPickUpFromSlot",
+      "type": "function",
+      "name": "TryToPickUpFromSlot",
+      "filePath": "Assets/Scripts/Appliances/Countertop.cs",
+      "lineRange": [
+        25,
+        34
+      ],
+      "summary": "Remove o item da bancada e desliga o highlight.",
+      "tags": [
+        "slot",
+        "interação",
+        "gameplay"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Appliances/DeliverCountertop.cs",
+      "type": "file",
+      "name": "DeliverCountertop.cs",
+      "filePath": "Assets/Scripts/Appliances/DeliverCountertop.cs",
+      "summary": "Balcão de entrega que recebe pratos, notifica os assinantes por eventos estáticos e toca o feedback positivo.",
+      "tags": [
+        "appliance",
+        "entrega",
+        "event-handler",
+        "feedback"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Appliances/DeliverCountertop.cs:DeliverCountertop",
+      "type": "class",
+      "name": "DeliverCountertop",
+      "filePath": "Assets/Scripts/Appliances/DeliverCountertop.cs",
+      "lineRange": [
+        8,
+        58
+      ],
+      "summary": "Interactable que publica OnPlateDropped e OnPlateMissing e move o prato entregue para fora da cena.",
+      "tags": [
+        "appliance",
+        "entrega",
+        "eventos"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/DeliverCountertop.cs:TryToDropIntoSlot",
+      "type": "function",
+      "name": "TryToDropIntoSlot",
+      "filePath": "Assets/Scripts/Appliances/DeliverCountertop.cs",
+      "lineRange": [
+        29,
+        48
+      ],
+      "summary": "Aceita um prato, dispara OnPlateDropped e o feedback; um ingrediente solto dispara OnPlateMissing.",
+      "tags": [
+        "entrega",
+        "eventos",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Appliances/DishTray.cs",
+      "type": "file",
+      "name": "DishTray.cs",
+      "filePath": "Assets/Scripts/Appliances/DishTray.cs",
+      "summary": "Bandeja que acumula pratos sujos devolvidos e os entrega de uma vez, como uma pilha, ao jogador de mãos vazias.",
+      "tags": [
+        "appliance",
+        "pratos-sujos",
+        "gameplay"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Appliances/DishTray.cs:DishTray",
+      "type": "class",
+      "name": "DishTray",
+      "filePath": "Assets/Scripts/Appliances/DishTray.cs",
+      "lineRange": [
+        8,
+        34
+      ],
+      "summary": "Interactable que empilha pratos via hierarquia de transforms e devolve a pilha pelo prato da base.",
+      "tags": [
+        "appliance",
+        "pilha",
+        "slot"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Appliances/Extinguisher.cs",
+      "type": "file",
+      "name": "Extinguisher.cs",
+      "filePath": "Assets/Scripts/Appliances/Extinguisher.cs",
+      "summary": "Extintor que pode ser pego e largado; a ação de apagar fogo ainda não foi implementada.",
+      "tags": [
+        "appliance",
+        "pickable",
+        "não-implementado"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Appliances/Extinguisher.cs:Extinguisher",
+      "type": "class",
+      "name": "Extinguisher",
+      "filePath": "Assets/Scripts/Appliances/Extinguisher.cs",
+      "lineRange": [
+        8,
+        67
+      ],
+      "summary": "Interactable e IPickable cujo Interact apenas registra que a função não existe.",
+      "tags": [
+        "appliance",
+        "pickable",
+        "física"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Extinguisher.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/Appliances/Extinguisher.cs",
+      "lineRange": [
+        18,
+        33
+      ],
+      "summary": "Obtém Rigidbody e Collider e aplica a configuração física inicial.",
+      "tags": [
+        "inicialização",
+        "componentes",
+        "física"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Appliances/Hob.cs",
+      "type": "file",
+      "name": "Hob.cs",
+      "filePath": "Assets/Scripts/Appliances/Hob.cs",
+      "summary": "Fogão que recebe a panela e inicia ou interrompe o cozimento ao colocá-la ou retirá-la.",
+      "tags": [
+        "appliance",
+        "fogão",
+        "cozimento"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Appliances/Hob.cs:Hob",
+      "type": "class",
+      "name": "Hob",
+      "filePath": "Assets/Scripts/Appliances/Hob.cs",
+      "lineRange": [
+        6,
+        55
+      ],
+      "summary": "Interactable que só aceita CookingPot e repassa ingredientes à panela apoiada.",
+      "tags": [
+        "appliance",
+        "fogão",
+        "delegação"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Hob.cs:TryToDropIntoSlot",
+      "type": "function",
+      "name": "TryToDropIntoSlot",
+      "filePath": "Assets/Scripts/Appliances/Hob.cs",
+      "lineRange": [
+        14,
+        24
+      ],
+      "summary": "Apoia uma panela no fogão livre ou repassa o item à panela presente.",
+      "tags": [
+        "delegação",
+        "slot",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Hob.cs:TryToPickUpFromSlot",
+      "type": "function",
+      "name": "TryToPickUpFromSlot",
+      "filePath": "Assets/Scripts/Appliances/Hob.cs",
+      "lineRange": [
+        26,
+        40
+      ],
+      "summary": "Retira a panela, parando o cozimento e o highlight.",
+      "tags": [
+        "fogão",
+        "slot",
+        "interação"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Hob.cs:TryDropIfNotOccupied",
+      "type": "function",
+      "name": "TryDropIfNotOccupied",
+      "filePath": "Assets/Scripts/Appliances/Hob.cs",
+      "lineRange": [
+        42,
+        54
+      ],
+      "summary": "Posiciona o item no slot e notifica a panela de que está no fogo.",
+      "tags": [
+        "slot",
+        "fogão",
+        "cozimento"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Appliances/IngredientCrate.cs",
+      "type": "file",
+      "name": "IngredientCrate.cs",
+      "filePath": "Assets/Scripts/Appliances/IngredientCrate.cs",
+      "summary": "Caixa de ingredientes que instancia um novo ingrediente a partir do prefab quando está vazia e também serve de apoio.",
+      "tags": [
+        "appliance",
+        "spawn",
+        "ingrediente"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Appliances/IngredientCrate.cs:IngredientCrate",
+      "type": "class",
+      "name": "IngredientCrate",
+      "filePath": "Assets/Scripts/Appliances/IngredientCrate.cs",
+      "lineRange": [
+        7,
+        48
+      ],
+      "summary": "Interactable fonte de ingredientes, com animação de abertura.",
+      "tags": [
+        "appliance",
+        "factory",
+        "animação"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/IngredientCrate.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/Appliances/IngredientCrate.cs",
+      "lineRange": [
+        13,
+        22
+      ],
+      "summary": "Obtém o Animator e valida o prefab de ingrediente.",
+      "tags": [
+        "inicialização",
+        "validation",
+        "animação"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/IngredientCrate.cs:TryToPickUpFromSlot",
+      "type": "function",
+      "name": "TryToPickUpFromSlot",
+      "filePath": "Assets/Scripts/Appliances/IngredientCrate.cs",
+      "lineRange": [
+        34,
+        47
+      ],
+      "summary": "Devolve o item apoiado ou instancia um ingrediente novo disparando a animação.",
+      "tags": [
+        "spawn",
+        "factory",
+        "interação"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Appliances/Plate.cs",
+      "type": "file",
+      "name": "Plate.cs",
+      "filePath": "Assets/Scripts/Appliances/Plate.cs",
+      "summary": "Prato carregável que guarda ingredientes, mostra sopa e ícones, alterna entre limpo e sujo e troca conteúdo com panelas e outros pratos.",
+      "tags": [
+        "appliance",
+        "prato",
+        "sopa",
+        "pickable",
+        "ui"
+      ],
+      "complexity": "complex",
+      "languageNotes": "O comentário XML de CheckSoupIngredients fala em três ingredientes, mas o código exige exatamente dois."
+    },
+    {
+      "id": "class:Assets/Scripts/Appliances/Plate.cs:Plate",
+      "type": "class",
+      "name": "Plate",
+      "filePath": "Assets/Scripts/Appliances/Plate.cs",
+      "lineRange": [
+        9,
+        245
+      ],
+      "summary": "Interactable e IPickable que define a regra de sopa válida (dois ingredientes iguais de cebola, tomate ou cogumelo).",
+      "tags": [
+        "prato",
+        "estado",
+        "validation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Plate.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/Appliances/Plate.cs",
+      "lineRange": [
+        31,
+        48
+      ],
+      "summary": "Obtém os componentes, valida referências serializadas e configura o prato.",
+      "tags": [
+        "inicialização",
+        "validation",
+        "componentes"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Plate.cs:Setup",
+      "type": "function",
+      "name": "Setup",
+      "filePath": "Assets/Scripts/Appliances/Plate.cs",
+      "lineRange": [
+        50,
+        70
+      ],
+      "summary": "Ajusta física, material da sopa e aparência limpa ou suja.",
+      "tags": [
+        "inicialização",
+        "material",
+        "estado"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Plate.cs:AddIngredients",
+      "type": "function",
+      "name": "AddIngredients",
+      "filePath": "Assets/Scripts/Appliances/Plate.cs",
+      "lineRange": [
+        72,
+        91
+      ],
+      "summary": "Coloca ingredientes no prato vazio, atualiza ícones e exibe a sopa se a combinação for válida.",
+      "tags": [
+        "sopa",
+        "estado",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Plate.cs:UpdateIconsUI",
+      "type": "function",
+      "name": "UpdateIconsUI",
+      "filePath": "Assets/Scripts/Appliances/Plate.cs",
+      "lineRange": [
+        100,
+        114
+      ],
+      "summary": "Sincroniza os ícones do prato com os ingredientes presentes.",
+      "tags": [
+        "ui",
+        "ícones",
+        "estado"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Plate.cs:CheckSoupIngredients",
+      "type": "function",
+      "name": "CheckSoupIngredients",
+      "filePath": "Assets/Scripts/Appliances/Plate.cs",
+      "lineRange": [
+        119,
+        145
+      ],
+      "summary": "Verifica se há exatamente dois ingredientes iguais de tipo permitido para formar sopa.",
+      "tags": [
+        "validation",
+        "sopa",
+        "regra-de-jogo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Plate.cs:TryToDropIntoSlot",
+      "type": "function",
+      "name": "TryToDropIntoSlot",
+      "filePath": "Assets/Scripts/Appliances/Plate.cs",
+      "lineRange": [
+        186,
+        217
+      ],
+      "summary": "Recebe a sopa de uma panela pronta ou o conteúdo de outro prato.",
+      "tags": [
+        "gameplay",
+        "transferência",
+        "sopa"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Plate.cs:TryToPickUpFromSlot",
+      "type": "function",
+      "name": "TryToPickUpFromSlot",
+      "filePath": "Assets/Scripts/Appliances/Plate.cs",
+      "lineRange": [
+        219,
+        244
+      ],
+      "summary": "Transfere os ingredientes deste prato para o prato vazio que o jogador segura.",
+      "tags": [
+        "gameplay",
+        "transferência",
+        "prato"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Appliances/Sink.cs",
+      "type": "file",
+      "name": "Sink.cs",
+      "filePath": "Assets/Scripts/Appliances/Sink.cs",
+      "summary": "Pia que recebe pilhas de pratos sujos, lava um por vez enquanto o jogador interage e monta a pilha de pratos limpos.",
+      "tags": [
+        "appliance",
+        "lavagem",
+        "coroutine",
+        "gameplay"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Appliances/Sink.cs:Sink",
+      "type": "class",
+      "name": "Sink",
+      "filePath": "Assets/Scripts/Appliances/Sink.cs",
+      "lineRange": [
+        16,
+        153
+      ],
+      "summary": "Interactable com pilhas de pratos sujos e limpos e eventos estáticos OnCleanStart e OnCleanStop; a lavagem pausada pode ser retomada.",
+      "tags": [
+        "appliance",
+        "pilha",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Sink.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/Appliances/Sink.cs",
+      "lineRange": [
+        32,
+        42
+      ],
+      "summary": "Inicializa a base e valida slots, pilhas e slider.",
+      "tags": [
+        "inicialização",
+        "validation",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Sink.cs:AddPileDirtyPlatesRecursively",
+      "type": "function",
+      "name": "AddPileDirtyPlatesRecursively",
+      "filePath": "Assets/Scripts/Appliances/Sink.cs",
+      "lineRange": [
+        55,
+        71
+      ],
+      "summary": "Desmonta recursivamente a pilha carregada e distribui os pratos nos slots sujos, sobrepondo os excedentes no terceiro.",
+      "tags": [
+        "recursão",
+        "pilha",
+        "pratos-sujos"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Sink.cs:Interact",
+      "type": "function",
+      "name": "Interact",
+      "filePath": "Assets/Scripts/Appliances/Sink.cs",
+      "lineRange": [
+        80,
+        97
+      ],
+      "summary": "Inicia ou retoma a lavagem quando há pratos sujos.",
+      "tags": [
+        "interação",
+        "lavagem",
+        "coroutine"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Sink.cs:Clean",
+      "type": "function",
+      "name": "Clean",
+      "filePath": "Assets/Scripts/Appliances/Sink.cs",
+      "lineRange": [
+        99,
+        133
+      ],
+      "summary": "Coroutine que lava o prato do topo, move para a pilha limpa e encadeia o próximo.",
+      "tags": [
+        "coroutine",
+        "lavagem",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Appliances/Trash.cs",
+      "type": "file",
+      "name": "Trash.cs",
+      "filePath": "Assets/Scripts/Appliances/Trash.cs",
+      "summary": "Lixeira que destrói ingredientes com animação e esvazia panelas e pratos sem descartá-los.",
+      "tags": [
+        "appliance",
+        "descarte",
+        "animação"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "target": "class:Assets/Scripts/Appliances/ChoppingBoard.cs:ChoppingBoard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/ChoppingBoard.cs:ChoppingBoard",
+      "target": "function:Assets/Scripts/Appliances/ChoppingBoard.cs:Interact",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "class:Assets/Scripts/Appliances/CookingPot.cs:CookingPot",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Countertop.cs",
+      "target": "class:Assets/Scripts/Appliances/Countertop.cs:Countertop",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/DeliverCountertop.cs",
+      "target": "class:Assets/Scripts/Appliances/DeliverCountertop.cs:DeliverCountertop",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/DishTray.cs",
+      "target": "class:Assets/Scripts/Appliances/DishTray.cs:DishTray",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Extinguisher.cs",
+      "target": "class:Assets/Scripts/Appliances/Extinguisher.cs:Extinguisher",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Hob.cs",
+      "target": "class:Assets/Scripts/Appliances/Hob.cs:Hob",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/IngredientCrate.cs",
+      "target": "class:Assets/Scripts/Appliances/IngredientCrate.cs:IngredientCrate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Plate.cs",
+      "target": "class:Assets/Scripts/Appliances/Plate.cs:Plate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Sink.cs",
+      "target": "class:Assets/Scripts/Appliances/Sink.cs:Sink",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Trash.cs",
+      "target": "class:Assets/Scripts/Appliances/Trash.cs:Trash",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Model/IPickable.cs",
+      "target": "class:Assets/Scripts/Model/IPickable.cs:IPickable",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Ingredient.cs",
+      "target": "class:Assets/Scripts/Model/Ingredient.cs:Ingredient",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Model/IngredientStatus.cs",
+      "target": "class:Assets/Scripts/Model/IngredientStatus.cs:IngredientStatus",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Model/IngredientType.cs",
+      "target": "class:Assets/Scripts/Model/IngredientType.cs:IngredientType",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Interactable.cs",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/ChoppingBoard.cs:ChoppingBoard",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/CookingPot.cs:CookingPot",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/Countertop.cs:Countertop",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/DeliverCountertop.cs:DeliverCountertop",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/DishTray.cs:DishTray",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/Extinguisher.cs:Extinguisher",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/Hob.cs:Hob",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/IngredientCrate.cs:IngredientCrate",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/Plate.cs:Plate",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/Sink.cs:Sink",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/Trash.cs:Trash",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Model/Ingredient.cs:Ingredient",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/CookingPot.cs:CookingPot",
+      "target": "class:Assets/Scripts/Model/IPickable.cs:IPickable",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/Extinguisher.cs:Extinguisher",
+      "target": "class:Assets/Scripts/Model/IPickable.cs:IPickable",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Appliances/Plate.cs:Plate",
+      "target": "class:Assets/Scripts/Model/IPickable.cs:IPickable",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:Assets/Scripts/Model/Ingredient.cs:Ingredient",
+      "target": "class:Assets/Scripts/Model/IPickable.cs:IPickable",
+      "type": "implements",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/ChoppingBoard.cs:Chop",
+      "target": "file:Assets/Scripts/Model/Ingredient.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/CookingPot.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:CheckSoupIngredients",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/CookingPot.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:AddIngredients",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/CookingPot.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:TryDrop",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/CookingPot.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:EmptyPan",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/CookingPot.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:TryAddIngredients",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/CookingPot.cs:TryToPickUpFromSlot",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:AddIngredients",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/CookingPot.cs:TryAddIngredients",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:CheckSoupIngredients",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/CookingPot.cs:DroppedIntoHob",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:Cook",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/CookingPot.cs:RemovedFromHob",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:TryStopBurn",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/CookingPot.cs:Cook",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:TriggerSuccessfulCook",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/CookingPot.cs:Burn",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:PulseAndBeep",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/Countertop.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:TryToDropIntoSlot",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/Countertop.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:TryToDropIntoSlot",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/Hob.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:TryToDropIntoSlot",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/Hob.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/Hob.cs:TryDropIfNotOccupied",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/Hob.cs:TryDropIfNotOccupied",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:DroppedIntoHob",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/Hob.cs:TryToPickUpFromSlot",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:RemovedFromHob",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/Plate.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:EmptyPan",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/Plate.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:CheckSoupIngredients",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/Plate.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:AddIngredients",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/Plate.cs:TryToPickUpFromSlot",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:AddIngredients",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/Trash.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:EmptyPan",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Appliances/Trash.cs:TryToDropIntoSlot",
+      "target": "function:Assets/Scripts/Appliances/Trash.cs:AnimateAndDestroy",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Interactable.cs",
+      "target": "file:Assets/Scripts/Player/PlayerController.cs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "target": "class:Assets/Scripts/Appliances/ChoppingBoard.cs:ChoppingBoard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "target": "function:Assets/Scripts/Appliances/ChoppingBoard.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "target": "function:Assets/Scripts/Appliances/ChoppingBoard.cs:Chop",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "target": "function:Assets/Scripts/Appliances/ChoppingBoard.cs:TryToPickUpFromSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "target": "function:Assets/Scripts/Appliances/ChoppingBoard.cs:TryDropIfNotOccupied",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "class:Assets/Scripts/Appliances/CookingPot.cs:CookingPot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:TryToDropIntoSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:TryToPickUpFromSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:TryAddIngredients",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:EmptyPan",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:DroppedIntoHob",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:TryStopBurn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:RemovedFromHob",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:Cook",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:Burn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:PulseAndBeep",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:TriggerSuccessfulCook",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:TryDrop",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "target": "function:Assets/Scripts/Appliances/CookingPot.cs:UpdateIngredientsUI",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Countertop.cs",
+      "target": "class:Assets/Scripts/Appliances/Countertop.cs:Countertop",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Countertop.cs",
+      "target": "function:Assets/Scripts/Appliances/Countertop.cs:TryToDropIntoSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Countertop.cs",
+      "target": "function:Assets/Scripts/Appliances/Countertop.cs:TryToPickUpFromSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/DeliverCountertop.cs",
+      "target": "class:Assets/Scripts/Appliances/DeliverCountertop.cs:DeliverCountertop",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/DeliverCountertop.cs",
+      "target": "function:Assets/Scripts/Appliances/DeliverCountertop.cs:TryToDropIntoSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/DishTray.cs",
+      "target": "class:Assets/Scripts/Appliances/DishTray.cs:DishTray",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Extinguisher.cs",
+      "target": "class:Assets/Scripts/Appliances/Extinguisher.cs:Extinguisher",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Extinguisher.cs",
+      "target": "function:Assets/Scripts/Appliances/Extinguisher.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Hob.cs",
+      "target": "class:Assets/Scripts/Appliances/Hob.cs:Hob",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Hob.cs",
+      "target": "function:Assets/Scripts/Appliances/Hob.cs:TryToDropIntoSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Hob.cs",
+      "target": "function:Assets/Scripts/Appliances/Hob.cs:TryToPickUpFromSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Hob.cs",
+      "target": "function:Assets/Scripts/Appliances/Hob.cs:TryDropIfNotOccupied",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/IngredientCrate.cs",
+      "target": "class:Assets/Scripts/Appliances/IngredientCrate.cs:IngredientCrate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/IngredientCrate.cs",
+      "target": "function:Assets/Scripts/Appliances/IngredientCrate.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/IngredientCrate.cs",
+      "target": "function:Assets/Scripts/Appliances/IngredientCrate.cs:TryToPickUpFromSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Plate.cs",
+      "target": "class:Assets/Scripts/Appliances/Plate.cs:Plate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Plate.cs",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Plate.cs",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:Setup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Plate.cs",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:AddIngredients",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Plate.cs",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:UpdateIconsUI",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Plate.cs",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:CheckSoupIngredients",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Plate.cs",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:TryToDropIntoSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Plate.cs",
+      "target": "function:Assets/Scripts/Appliances/Plate.cs:TryToPickUpFromSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Sink.cs",
+      "target": "class:Assets/Scripts/Appliances/Sink.cs:Sink",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Sink.cs",
+      "target": "function:Assets/Scripts/Appliances/Sink.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Sink.cs",
+      "target": "function:Assets/Scripts/Appliances/Sink.cs:AddPileDirtyPlatesRecursively",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Sink.cs",
+      "target": "function:Assets/Scripts/Appliances/Sink.cs:Interact",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Sink.cs",
+      "target": "function:Assets/Scripts/Appliances/Sink.cs:Clean",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Trash.cs",
+      "target": "class:Assets/Scripts/Appliances/Trash.cs:Trash",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Trash.cs",
+      "target": "function:Assets/Scripts/Appliances/Trash.cs:TryToDropIntoSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Appliances/Trash.cs",
+      "target": "function:Assets/Scripts/Appliances/Trash.cs:AnimateAndDestroy",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/IPickable.cs",
+      "target": "class:Assets/Scripts/Model/IPickable.cs:IPickable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Ingredient.cs",
+      "target": "class:Assets/Scripts/Model/Ingredient.cs:Ingredient",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Ingredient.cs",
+      "target": "function:Assets/Scripts/Model/Ingredient.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Ingredient.cs",
+      "target": "function:Assets/Scripts/Model/Ingredient.cs:Setup",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/IngredientStatus.cs",
+      "target": "class:Assets/Scripts/Model/IngredientStatus.cs:IngredientStatus",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/IngredientType.cs",
+      "target": "class:Assets/Scripts/Model/IngredientType.cs:IngredientType",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Interactable.cs",
+      "target": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Interactable.cs",
+      "target": "function:Assets/Scripts/Model/Interactable.cs:CacheMeshRenderersRecursivelyIgnoringSlot",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Model/Interactable.cs",
+      "target": "function:Assets/Scripts/Model/Interactable.cs:ChangePropertyBlock",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

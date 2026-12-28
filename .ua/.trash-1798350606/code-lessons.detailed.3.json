@@ -1,0 +1,597 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-27T05:48:53.526551+00:00",
+ "files": {
+  "Assets/Scripts/LoadCharacter.cs": {
+   "overview": "Ativa na cena o assistente escolhido na tela de seleção e escreve o apelido dele na interface. `RequestController` e `FollowAssistent` leem `myCurrentAssistant` daqui, então é a ponte entre a escolha do perfil (passo 8 do tour) e o comportamento de ajuda (passo 9).",
+   "sections": [
+    {
+     "title": "Campos configurados no Editor",
+     "lineRange": [
+      1,
+      10
+     ],
+     "explanation": "`characterPrefabs` traz os assistentes já presentes para ativação, `label` é o texto do apelido e `myCurrentAssistant` guarda o escolhido. `spawnPoint` só era usado pela abordagem antiga de instanciar o prefab, hoje comentada.",
+     "tourOrder": 8
+    },
+    {
+     "title": "Ativação em Awake",
+     "lineRange": [
+      12,
+      21
+     ],
+     "explanation": "Lê `selectedCharacter` do `PlayerPrefs` (0 se a chave não existir), ativa o objeto correspondente e exibe `model.Nickname`. Usar `Awake` garante que `myCurrentAssistant` já esteja preenchido quando os `Start` de `RequestController` e `FollowAssistent` forem lê-lo. A ordem do array precisa bater com o índice gravado pela seleção.",
+     "tourOrder": 8
+    }
+   ]
+  },
+  "Assets/Scripts/Player/AssistantController.cs": {
+   "overview": "Componente do personagem assistente: guarda o `AssistentModel` (perfil experimental), a referência do `slot` onde ele carrega itens e handlers de animação para cortar e lavar. O deslocamento e as tarefas em si ficam em `PathForActions`.",
+   "sections": [
+    {
+     "title": "Imports e campos do assistente",
+     "lineRange": [
+      1,
+      37
+     ],
+     "explanation": "`model` é o dado mais importante: define apelido, velocidade, probabilidade de dormir e personalidade. `Animator.StringToHash` pré-calcula os ids dos parâmetros de animação para evitar comparar strings. Vários campos (áudio, dash, `_currentPickable`) não são usados neste arquivo.",
+     "tourOrder": 8
+    },
+    {
+     "title": "Awake",
+     "lineRange": [
+      39,
+      43
+     ],
+     "explanation": "Localiza o `DialogueSystem` na cena com `FindObjectOfType`. A referência não é usada depois neste arquivo.",
+     "tourOrder": 8
+    },
+    {
+     "title": "Assinatura de eventos estáticos",
+     "lineRange": [
+      45,
+      61
+     ],
+     "explanation": "Associa os handlers aos eventos de `ChoppingBoard` e `Sink`, com o par de remoção correspondente. Atenção: os dois métodos são `private` e nenhum é chamado dentro da classe, portanto essas assinaturas não acontecem. Quem assina eventos com o mesmo nome de método é o `PlayerController`, na própria classe.",
+     "tourOrder": 8
+    },
+    {
+     "title": "Handlers de animação",
+     "lineRange": [
+      63,
+      91
+     ],
+     "explanation": "Ligam e desligam os parâmetros `isCleaning` e `isChopping` e mostram a faca durante o corte. `HandleInteract` é um stub com o corpo comentado.",
+     "tourOrder": 8
+    }
+   ]
+  },
+  "Assets/Scripts/Model/Request.cs": {
+   "overview": "Modelo de um pedido de ajuda: o tipo da tarefa, a mensagem a exibir e o objeto envolvido. O `PlayerController` o monta e entrega ao `RequestController`.",
+   "sections": [
+    {
+     "title": "Namespace e imports",
+     "lineRange": [
+      1,
+      9
+     ],
+     "explanation": "Classe C# comum, sem herdar de `MonoBehaviour`: é criada com `new` e serve só para transportar dados.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Estado e objeto alvo",
+     "lineRange": [
+      10,
+      17
+     ],
+     "explanation": "`_requestData` leva tipo e mensagem, `requestType` repete o tipo para o registro e `_currentPickable` é o item sobre o qual o assistente deve agir.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Definição do tipo do pedido",
+     "lineRange": [
+      19,
+      47
+     ],
+     "explanation": "`setRequestType` recria o `RequestData` e escolhe a mensagem conforme o tipo. Deve ser chamado antes de o pedido ser consumido, pois `_requestData` fica nulo até lá. `GetRandomElement` não tem ramo próprio e fica sem mensagem.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Frases exibidas",
+     "lineRange": [
+      49,
+      68
+     ],
+     "explanation": "Uma frase fixa em português por tarefa, devolvida como `string[]`. `NoOperation` usa uma string vazia.",
+     "tourOrder": 9
+    }
+   ]
+  },
+  "Assets/Scripts/Requests/RequestController.cs": {
+   "overview": "Porta de entrada dos pedidos de ajuda e ponto central da manipulação experimental: recusa se o assistente está ocupado, sorteia se ele dorme ou ajuda, escolhe a expressão conforme o perfil e registra cada pedido atendido ou recusado por sono.",
+   "sections": [
+    {
+     "title": "Referências e estado",
+     "lineRange": [
+      1,
+      32
+     ],
+     "explanation": "Guarda as duas bancadas de saída, o pedido atual, a resposta escolhida, os instantes de início e fim e a flag `_isIdle`. Os timestamps são valores de `TimeRemaining`, ou seja, tempo restante da fase, que decresce.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Inicialização",
+     "lineRange": [
+      34,
+      55
+     ],
+     "explanation": "Valida as bancadas apenas no Editor e busca `FollowAssistent` e o assistente ativo no mesmo GameObject. `Init` zera o pedido e força o estado ocioso; não há chamada a ele nos scripts C#.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Recepção e filtros",
+     "lineRange": [
+      57,
+      98
+     ],
+     "explanation": "`HandleAsking` aplica dois filtros: assistente ocupado (só toca o aviso) e bancadas de saída cheias (ignora, exceto para entrega). Nos dois casos o pedido não chega ao CSV. Passando, ele apenas guarda o pedido, que será consumido no `Update`.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Ocioso, registro e limpeza",
+     "lineRange": [
+      100,
+      120
+     ],
+     "explanation": "`setIsIdle` detecta a transição de ocupado para ocioso e é nela que o pedido é salvo. Depois limpa pedido e timestamps. A ordem importa: salvar usa esses campos antes de serem zerados.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Disparo no Update",
+     "lineRange": [
+      122,
+      131
+     ],
+     "explanation": "Quando há pedido pendente e o assistente está livre, marca-o como ocupado e chama `StartRequest`. Essa mudança para `false` é o que permite a `setIsIdle` detectar depois o fim da operação.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Sorteio e reação",
+     "lineRange": [
+      133,
+      163
+     ],
+     "explanation": "`nextShouldHelp` sorteia com `probalityToSleep`. Se dormir, `_currentAssistantResponse` é definido **antes** de `BoringOperation`, porque ela salva o registro imediatamente; o comentário documenta um bug observado no piloto de 2024. Se acordado, `getFaceBasedPersona` mapeia o perfil (Good, Neutral, Bad) para a expressão e a tarefa começa.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Envio ao registro",
+     "lineRange": [
+      165,
+      179
+     ],
+     "explanation": "Monta um `RequestMade` com início, fim, expressão e tipo e o entrega ao singleton `DatabaseToCsv`, que o acumula até a gravação da fase.",
+     "tourOrder": 9
+    }
+   ]
+  },
+  "Assets/Scripts/Requests/FollowAssistent.cs": {
+   "overview": "Coordena o comportamento visível do assistente durante um pedido: estado ocupado ou ocioso, emoji, expressão facial, som, balão de diálogo e execução do caminho de ações. Recebe as decisões do `RequestController` e delega o movimento a `PathForActions`.",
+   "sections": [
+    {
+     "title": "Referências de cena e caminhos",
+     "lineRange": [
+      1,
+      50
+     ],
+     "explanation": "Reúne áudio, UI de diálogo, bancadas, `FaceData` e quatro instâncias de `PathForActions`, uma por tipo de tarefa.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Criação dos caminhos",
+     "lineRange": [
+      53,
+      72
+     ],
+     "explanation": "`PathForActions` não é `MonoBehaviour`, então é construído com `new`, recebendo as bancadas e o assistente ativo. `currentUsedPath` começa em `randomElement` para nunca ser nulo.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Estado, ocupado e sono",
+     "lineRange": [
+      74,
+      108
+     ],
+     "explanation": "`newIdleState` propaga o estado ao `RequestController`, o que pode disparar o registro. `IAmBusy` só toca som e reage, sem mudar estado. `BoringOperation` reage com sono, volta a ficar ocioso na hora (e já registra) e restaura a expressão cerca de 3 s depois (2 s mais 1 s).",
+     "tourOrder": 9
+    },
+    {
+     "title": "Início da operação",
+     "lineRange": [
+      110,
+      144
+     ],
+     "explanation": "Marca como ocupado, mostra a reação, seleciona o caminho pelo tipo de pedido (fallback em `cutTomato`) e o inicia com o objeto alvo.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Volta à expressão normal",
+     "lineRange": [
+      146,
+      170
+     ],
+     "explanation": "Espera 1 s, restaura a face `Normal` e limpa a referência da coroutine. Essa referência funciona como trava para `UpdateOperation` não disparar o encerramento duas vezes.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Reação visual e diálogo",
+     "lineRange": [
+      172,
+      229
+     ],
+     "explanation": "`StartReaction` ativa o emoji da resposta, troca a face e agenda duas coroutines: o balão abre após 1 s e fecha, junto com o emoji, após 4 s. Usar coroutines deixa a sequência correr sem bloquear o jogo.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Loop por frame",
+     "lineRange": [
+      237,
+      285
+     ],
+     "explanation": "A cada frame reposiciona o balão acima do assistente (conversão de mundo para tela mais 220 pixels) e, se ocupado, avança o caminho. Quando ele termina, volta a ficar ocioso e restaura a expressão.",
+     "tourOrder": 9
+    }
+   ]
+  },
+  "Assets/Scripts/Requests/PathForActions.cs": {
+   "overview": "Máquina de passos que executa a tarefa do assistente: ir até o item, pegar, cortar ou entregar e deixar na bancada de saída. Não é `MonoBehaviour`; quem chama seu `Update` a cada frame é o `FollowAssistent`.",
+   "sections": [
+    {
+     "title": "Campos e construtor",
+     "lineRange": [
+      1,
+      86
+     ],
+     "explanation": "Guarda as bancadas, o alvo atual, o item carregado, flags de movimento e um timer próprio. `SetCurrentAssistant` extrai do assistente o `Animator`, o `slot`, o `InteractableController` e a `movementSpeed` do perfil, que assim influencia o tempo da ajuda.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Busca de objetos disponíveis",
+     "lineRange": [
+      88,
+      158
+     ],
+     "explanation": "Procura um `Plate` (entrega) ou um `Ingredient` (corte) entre os filhos de `_countertops`. O parâmetro `isTomato` não muda nada: os dois ramos pegam o primeiro `Ingredient` encontrado.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Início e despacho de passos",
+     "lineRange": [
+      160,
+      212
+     ],
+     "explanation": "`StartOperation` reinicia o contador e verifica se há objeto disponível, mas depois substitui o alvo pelo `target` recebido (o próprio comentário chama de gambiarra). Sem objeto, conclui na hora. `NextStep` incrementa o passo e despacha para a sequência do tipo de tarefa.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Roteiros de cada tarefa",
+     "lineRange": [
+      214,
+      283
+     ],
+     "explanation": "Cada roteiro é uma cadeia de `if` sobre `_currentStep`: entrega tem 5 passos, vegetal tem 8. Passos de movimento retornam e esperam a chegada; os instantâneos chamam `NextStep` em seguida. `setIsCompleted` para a animação e sinaliza o fim.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Ações nas bancadas",
+     "lineRange": [
+      285,
+      361
+     ],
+     "explanation": "Define alvos e interage com os objetos. No corte, deposita o ingrediente, chama `Interact()` e espera 5 s antes de recolher. `getElementFromSlot` sobe dois níveis na hierarquia para achar a bancada, o que acopla o código à estrutura da cena. `PutElementOnTable` marca `TutorialManager.wasCutted`, inclusive em entregas.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Escolha da bancada de saída",
+     "lineRange": [
+      363,
+      416
+     ],
+     "explanation": "Vai para a primeira das duas bancadas vazia. Se ambas estiverem ocupadas, o método retorna sem alvo nem conclusão (há um `TODO` para tentar de novo), e a operação fica parada.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Movimento e pegar/soltar",
+     "lineRange": [
+      418,
+      495
+     ],
+     "explanation": "`HandlePickUp` replica a lógica de pegar e soltar usada para interagíveis: com as mãos vazias pega, com item tenta depositar. `FixedUpdate` aqui é um método comum, chamado manualmente por `Update`, apenas para animar a caminhada.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Timer sem coroutine",
+     "lineRange": [
+      497,
+      519
+     ],
+     "explanation": "Como a classe não é `MonoBehaviour`, não pode iniciar coroutines. `WaitingFor` guarda o instante e um callback, que `UpdateForWaitMechanism` dispara quando o prazo passa.",
+     "tourOrder": 9
+    },
+    {
+     "title": "Loop, rotação e deslocamento",
+     "lineRange": [
+      522,
+      578
+     ],
+     "explanation": "`Update` processa o timer, gira e move o assistente e avança o passo quando as duas coisas terminam. A rotação usa `RotateTowards` e o deslocamento `MoveTowards`, considerando chegada a 1 unidade do alvo.",
+     "tourOrder": 9
+    }
+   ]
+  },
+  "Assets/EmojiGridHandler.cs": {
+   "overview": "Painel EmojiGrid: enquanto o participante pressiona dentro da grade, move o marcador e envia a posição de tela ao registro. A conversão para a escala final e a gravação ocorrem depois, no `DatabaseToCsv`.",
+   "sections": [
+    {
+     "title": "Campos e inicialização",
+     "lineRange": [
+      1,
+      25
+     ],
+     "explanation": "`bounds` é a área clicável em pixels de tela. `Time.timeScale = 1` garante que o tempo do Unity esteja correndo quando o painel abre.",
+     "tourOrder": 10
+    },
+    {
+     "title": "Captura do clique",
+     "lineRange": [
+      27,
+      40
+     ],
+     "explanation": "Com o botão esquerdo pressionado dentro de `bounds`, move o marcador e chama `setLastEmojiGrid`. Só a última posição permanece. Como a área é em pixels fixos, depende da resolução usada na coleta.",
+     "tourOrder": 10
+    }
+   ]
+  },
+  "Assets/Scripts/Player/SamHandler.cs": {
+   "overview": "Painel SAM (Self-Assessment Manikin): captura arousal e valence em duas réguas clicáveis, converte para a escala 1 a 9 e, na confirmação, dispara a gravação do autorrelato e da fase.",
+   "sections": [
+    {
+     "title": "Áreas e valores",
+     "lineRange": [
+      1,
+      34
+     ],
+     "explanation": "Um marcador e um `Rect` para cada dimensão. Os valores começam em -1, que no CSV indica que a escala não foi tocada.",
+     "tourOrder": 10
+    },
+    {
+     "title": "Envio do resultado",
+     "lineRange": [
+      36,
+      40
+     ],
+     "explanation": "Entrega os dois valores ao `DatabaseToCsv` e chama `MenuPanelUI.SendEmojigridToDatabase`, que fecha os painéis, converte o EmojiGrid e escreve o CSV.",
+     "tourOrder": 10
+    },
+    {
+     "title": "Conversão para 1 a 9",
+     "lineRange": [
+      44,
+      53
+     ],
+     "explanation": "Normaliza a coordenada X de tela entre 500 e 1400 pixels, limita a 1..9 e arredonda com `Convert.ToInt32`. Os nomes `minY` e `maxY` enganam: o valor usado é horizontal.",
+     "tourOrder": 10
+    },
+    {
+     "title": "Leitura do mouse",
+     "lineRange": [
+      55,
+      81
+     ],
+     "explanation": "Para cada área, move o marcador e recalcula o valor enquanto o botão está pressionado. Apesar do prefixo `[DatabaseToCsv]` nos logs, nada é persistido até o envio.",
+     "tourOrder": 10
+    }
+   ]
+  },
+  "Assets/Scripts/Player/BemMalHandler.cs": {
+   "overview": "Painel de autorrelato bem/mal com dois sliders. Na confirmação, registra os valores no log e chama o `MenuPanelUI`.",
+   "sections": [
+    {
+     "title": "Sliders e inicialização",
+     "lineRange": [
+      1,
+      28
+     ],
+     "explanation": "Referências aos dois sliders, validadas com `Assert`, e `Time.timeScale = 1` ao abrir o painel.",
+     "tourOrder": 10
+    },
+    {
+     "title": "Envio das respostas",
+     "lineRange": [
+      30,
+      37
+     ],
+     "explanation": "Passa os dois valores a `MenuPanelUI.SendBemMalToDatabase`. Atenção ao analisar os dados: esse método apenas fecha os painéis e não repassa os valores ao `DatabaseToCsv`, e a chamada ao banco aqui está comentada. Pelo código, essas respostas só aparecem no log.",
+     "tourOrder": 10
+    },
+    {
+     "title": "Código comentado",
+     "lineRange": [
+      39,
+      52
+     ],
+     "explanation": "Cópia da conversão do SAM mantida em comentário, sem efeito.",
+     "tourOrder": 10
+    }
+   ]
+  },
+  "Assets/Scripts/Managers/PanasUI.cs": {
+   "overview": "Controla o questionário PANAS em páginas de cinco itens: lê os toggles, grava cada página no CSV próprio e, ao final, libera o download e volta ao menu.",
+   "sections": [
+    {
+     "title": "Modelo de resposta",
+     "lineRange": [
+      1,
+      13
+     ],
+     "explanation": "`CurrentAnswer` é um par simples com o texto da pergunta e o índice da opção marcada.",
+     "tourOrder": 10
+    },
+    {
+     "title": "Configuração das páginas",
+     "lineRange": [
+      15,
+      26
+     ],
+     "explanation": "Cada instância representa uma página, ligada à anterior e à próxima por referências no Editor, além dos cinco grupos de pergunta.",
+     "tourOrder": 10
+    },
+    {
+     "title": "Leitura das respostas",
+     "lineRange": [
+      28,
+      50
+     ],
+     "explanation": "Percorre os grupos, lê o texto em `Question` e procura o toggle ligado em `Answers`. Sem nenhuma marcação, `answerIndex` fica 0, indistinguível da primeira opção.",
+     "tourOrder": 10
+    },
+    {
+     "title": "Navegação e gravação",
+     "lineRange": [
+      52,
+      79
+     ],
+     "explanation": "Se não há próxima página (tela de agradecimento), escreve o rodapé, baixa os CSVs e volta ao menu. Caso contrário, grava as respostas e avança. Voltar não apaga a linha já escrita, então reenviar a página gera uma linha duplicada.",
+     "tourOrder": 10
+    }
+   ]
+  },
+  "Assets/Scripts/DatabaseToCsv.cs": {
+   "overview": "Acumulador central dos dados da sessão: pontuação, entregas, perfil do assistente, pedidos de ajuda, EmojiGrid, SAM e PANAS, gravados em dois CSVs (`_levels` e `_panas`). Reúne o que os passos anteriores do tour produziram.",
+   "sections": [
+    {
+     "title": "Estado da sessão",
+     "lineRange": [
+      1,
+      35
+     ],
+     "explanation": "É um `ScriptableObject` usado como singleton em memória, o que o mantém vivo sem depender de um GameObject. Os campos guardam os valores mais recentes até a gravação.",
+     "tourOrder": 11
+    },
+    {
+     "title": "Criação e singleton",
+     "lineRange": [
+      37,
+      79
+     ],
+     "explanation": "`Awake` define o nome dos arquivos pelo horário (precisão de minuto) e cria os `FileManager`. `GetInstance` reutiliza ou cria o objeto e chama `Start` manualmente, que assina `OnOrderDelivered`. `CleanLevel` zera os contadores por fase.",
+     "tourOrder": 11
+    },
+    {
+     "title": "Cabeçalhos e campos",
+     "lineRange": [
+      81,
+      160
+     ],
+     "explanation": "Cada método devolve um trecho terminado em `;`, e as linhas são montadas por concatenação. A ordem dos cabeçalhos precisa bater com a dos valores; alterar isso quebra a compatibilidade com dados já coletados.",
+     "tourOrder": 11
+    },
+    {
+     "title": "Gravação do PANAS",
+     "lineRange": [
+      162,
+      200
+     ],
+     "explanation": "Uma linha por página, com pares pergunta/resposta, e um rodapé de separadores ao final. `writeHeaderPanas` não é chamado nos scripts C#. `Persist` sincroniza o armazenamento no WebGL e `DownloadResults` oferece os dois arquivos.",
+     "tourOrder": 11
+    },
+    {
+     "title": "Linhas da fase",
+     "lineRange": [
+      204,
+      255
+     ],
+     "explanation": "`writeLines` monta o prefixo comum e escreve uma linha por pedido registrado, ou só o prefixo se não houve pedidos. `Was Realized` é `no` apenas quando a face foi `Sleepy`. `writeCSV` repete o cabeçalho a cada fase, o que o processamento posterior precisa considerar.",
+     "tourOrder": 11
+    },
+    {
+     "title": "Handler de entrega",
+     "lineRange": [
+      259,
+      271
+     ],
+     "explanation": "Conta as entregas recebidas por evento e registra no log o perfil do assistente.",
+     "tourOrder": 11
+    },
+    {
+     "title": "Setters",
+     "lineRange": [
+      275,
+      299
+     ],
+     "explanation": "`setEmotionFeedback` converte a última posição do EmojiGrid e a centraliza subtraindo 50. Os demais guardam nível, assistente e pedidos.",
+     "tourOrder": 11
+    },
+    {
+     "title": "Normalização do EmojiGrid",
+     "lineRange": [
+      303,
+      341
+     ],
+     "explanation": "Mapeiam pixels para 0..100 usando limites fixos (X de 500 a 1050, Y de 180 a 720), sem limitar valores fora da faixa. Depende da resolução usada na coleta. `setSam` apenas armazena os dois valores.",
+     "tourOrder": 11
+    }
+   ]
+  },
+  "Assets/Scripts/FileManager.cs": {
+   "overview": "Encapsula a escrita de um arquivo de texto e a sincronização do sistema de arquivos virtual com o IndexedDB no WebGL. O `DatabaseToCsv` cria uma instância para cada CSV.",
+   "sections": [
+    {
+     "title": "Criação do arquivo",
+     "lineRange": [
+      1,
+      37
+     ],
+     "explanation": "Declara `JS_FileSystem_Sync` via `DllImport(\"__Internal\")`, guarda o caminho e cria o arquivo se não existir. `cleanFile` o esvazia.",
+     "tourOrder": 11
+    },
+    {
+     "title": "Escrita alternativa para web",
+     "lineRange": [
+      39,
+      68
+     ],
+     "explanation": "`writeLineInWeb` trata erros com try/catch, mas não acrescenta quebra de linha ao anexar. Não há chamadas a ele nos scripts C#.",
+     "tourOrder": 11
+    },
+    {
+     "title": "Escrita de linha",
+     "lineRange": [
+      70,
+      75
+     ],
+     "explanation": "Abre em modo append, escreve e fecha a cada chamada: simples e reduz o risco de perder dados se o jogo for fechado.",
+     "tourOrder": 11
+    },
+    {
+     "title": "Sincronização com IndexedDB",
+     "lineRange": [
+      77,
+      93
+     ],
+     "explanation": "`SyncFS` usa a API obsoleta `ExternalEval`. O caminho usado é `FlushToStorage`, que a compilação condicional limita ao build WebGL fora do Editor, onde a função nativa existe.",
+     "tourOrder": 11
+    },
+    {
+     "title": "Writer para várias linhas",
+     "lineRange": [
+      95,
+      100
+     ],
+     "explanation": "Devolve um `StreamWriter` em append para quem vai escrever várias linhas; o chamador é responsável por fechá-lo.",
+     "tourOrder": 11
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,155 @@
+{
+  "nodes": [
+    {
+      "id": "class:Assets/Scripts/UI/OrdersPanelUI.cs:OrdersPanelUI",
+      "type": "class",
+      "name": "OrdersPanelUI",
+      "filePath": "Assets/Scripts/UI/OrdersPanelUI.cs",
+      "lineRange": [
+        11,
+        87
+      ],
+      "summary": "Gerencia os OrderUI ativos, assinando a criação de pedidos do OrderManager.",
+      "tags": [
+        "ui",
+        "object-pool",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/OrdersPanelUI.cs:HandleOrderSpawned",
+      "type": "function",
+      "name": "HandleOrderSpawned",
+      "filePath": "Assets/Scripts/UI/OrdersPanelUI.cs",
+      "lineRange": [
+        39,
+        46
+      ],
+      "summary": "Obtém um cartão do pool, associa ao pedido e anima a entrada à direita do último.",
+      "tags": [
+        "event-handler",
+        "pedidos",
+        "spawn"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/OrdersPanelUI.cs:GetRightmostXFromLastElement",
+      "type": "function",
+      "name": "GetRightmostXFromLastElement",
+      "filePath": "Assets/Scripts/UI/OrdersPanelUI.cs",
+      "lineRange": [
+        48,
+        64
+      ],
+      "summary": "Calcula a posição horizontal livre após o último cartão não entregue.",
+      "tags": [
+        "layout",
+        "ui",
+        "calculo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/OrdersPanelUI.cs:RegroupPanelsLeft",
+      "type": "function",
+      "name": "RegroupPanelsLeft",
+      "filePath": "Assets/Scripts/UI/OrdersPanelUI.cs",
+      "lineRange": [
+        66,
+        85
+      ],
+      "summary": "Devolve ao pool os cartões entregues e desliza os restantes para a esquerda.",
+      "tags": [
+        "layout",
+        "object-pool",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/UI/ScoreUI.cs",
+      "type": "file",
+      "name": "ScoreUI.cs",
+      "filePath": "Assets/Scripts/UI/ScoreUI.cs",
+      "summary": "HUD de pontuação: mostra o total e anima a variação positiva ou negativa a cada atualização.",
+      "tags": [
+        "ui",
+        "pontuacao",
+        "animacao",
+        "hud"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/UI/ScoreUI.cs:ScoreUI",
+      "type": "class",
+      "name": "ScoreUI",
+      "filePath": "Assets/Scripts/UI/ScoreUI.cs",
+      "lineRange": [
+        9,
+        96
+      ],
+      "summary": "Assina os eventos do GameManager e atualiza e anima a pontuação.",
+      "tags": [
+        "ui",
+        "pontuacao",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/ScoreUI.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/UI/ScoreUI.cs",
+      "lineRange": [
+        26,
+        39
+      ],
+      "summary": "Guarda a posição inicial do texto animado, valida referências e oculta o painel.",
+      "tags": [
+        "inicializacao",
+        "ui",
+        "unity-lifecycle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/ScoreUI.cs:HandleScoreUpdate",
+      "type": "function",
+      "name": "HandleScoreUpdate",
+      "filePath": "Assets/Scripts/UI/ScoreUI.cs",
+      "lineRange": [
+        65,
+        76
+      ],
+      "summary": "Atualiza o total e dispara o texto animado com cores conforme o sinal da variação.",
+      "tags": [
+        "event-handler",
+        "pontuacao",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/ScoreUI.cs:ScrollAndFadeText",
+      "type": "function",
+      "name": "ScrollAndFadeText",
+      "filePath": "Assets/Scripts/UI/ScoreUI.cs",
+      "lineRange": [
+        78,
+        95
+      ],
+      "summary": "Anima o delta de pontos com pulso de escala, subida e desaparecimento.",
+      "tags": [
+        "animacao",
+        "ui",
+        "feedback"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": []
+}

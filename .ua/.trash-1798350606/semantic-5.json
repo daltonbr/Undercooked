@@ -1,0 +1,76 @@
+{
+ "nodes": [
+  {
+   "id": "config:ProjectSettings/BurstAotSettings_StandaloneWindows.json",
+   "summary": "Configuração do compilador Burst AOT para builds Standalone Windows: compilação e otimizações ativas, safety checks desligados e alvos de CPU x32/x64 definidos.",
+   "tags": [
+    "configuracao",
+    "burst",
+    "build-system",
+    "windows"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:ProjectSettings/BurstAotSettings_WebGL.json",
+   "summary": "Configuração do Burst AOT para builds WebGL, com compilação e otimizações ativas e safety checks desligados.",
+   "tags": [
+    "configuracao",
+    "burst",
+    "build-system",
+    "webgl"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "config:ProjectSettings/CommonBurstAotSettings.json",
+   "summary": "Configuração do Burst AOT comum a todas as plataformas; nenhum warning desativado.",
+   "tags": [
+    "configuracao",
+    "burst",
+    "build-system"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "document:ProjectSettings/ProjectVersion.txt",
+   "summary": "Registra a versão do Unity Editor usada pelo projeto (6000.6.6f1, Unity 6) e sua revisão.",
+   "tags": [
+    "documentation",
+    "unity",
+    "versionamento"
+   ],
+   "complexity": "simple",
+   "type": "document",
+   "name": "ProjectVersion.txt",
+   "filePath": "ProjectSettings/ProjectVersion.txt"
+  },
+  {
+   "id": "config:ProjectSettings/SceneTemplateSettings.json",
+   "summary": "Configuração dos Scene Templates do Unity: define, para cada tipo de asset, se ele é referenciado ou clonado ao instanciar uma cena a partir de um template.",
+   "tags": [
+    "configuracao",
+    "unity",
+    "editor",
+    "scene-template"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "config:ProjectSettings/CommonBurstAotSettings.json",
+   "target": "config:ProjectSettings/BurstAotSettings_StandaloneWindows.json",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "config:ProjectSettings/CommonBurstAotSettings.json",
+   "target": "config:ProjectSettings/BurstAotSettings_WebGL.json",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

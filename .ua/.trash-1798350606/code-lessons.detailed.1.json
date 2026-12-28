@@ -1,0 +1,714 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-27T05:48:54.683Z",
+  "files": {
+    "README.md": {
+      "overview": "Porta de entrada do repositório: apresenta o **Let's Cook** como *serious game* de indução emocional controlada e o **Undercooked** como o predecessor técnico. É a primeira parada do tour, porque explica por que as mecânicas do jogo existem.",
+      "sections": [
+        {
+          "title": "Protocolo e racional experimental",
+          "lineRange": [
+            1,
+            23
+          ],
+          "explanation": "Define o projeto (com o registro CAAE) e o objetivo: manipular estados emocionais por meio de agentes de IA em uma simulação de cozinha com pressão de tempo. A manipulação é operacionalizada pela variação do comportamento do assistente.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Game design e ambiente",
+          "lineRange": [
+            26,
+            72
+          ],
+          "explanation": "Rodadas de **60 segundos**, um participante cooperando com um assistente, pontuação de 0 a 3 estrelas, quatro estações e duas receitas (tomate com tomate, cebola com cebola). O escopo pequeno favorece o controle experimental. Observe que o README cita Unity 2021 LTS, enquanto `contexto.md` registra uma versão mais nova.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Perfis do assistente",
+          "lineRange": [
+            76,
+            115
+          ],
+          "explanation": "A variável independente: **Facilitator**, **Neutral** (controle) e **Detractor**. Cada um difere em velocidade, cooperação e emojis. No código, eles correspondem a `PersonalityType` Good, Neutral e Bad.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Undercooked, o predecessor",
+          "lineRange": [
+            119,
+            160
+          ],
+          "explanation": "Recriação sem fins comerciais de Overcooked, feita como exercício de arquitetura. A lista de sistemas (`Interactable`, `IPickable`, pick/drop contextual, corte, cozimento) é um bom mapa das classes que você vai encontrar.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Técnicas e ferramentas",
+          "lineRange": [
+            164,
+            199
+          ],
+          "explanation": "Cita Coroutines, `async/await`, *pattern matching*, Input System orientado a eventos, Cinemachine e LeanTransition. Fecha explicando que o Let's Cook estende essa base para pesquisa experimental.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "docs/contexto/contexto.md": {
+      "overview": "Nota de contexto que liga o protocolo do README ao código: perfis com seus parâmetros, mapa de pastas, fluxo de cenas, dados coletados e versões. Use como índice antes de abrir os scripts; os fatos sobre build e git são um retrato de quando a nota foi escrita.",
+      "sections": [
+        {
+          "title": "Objetivo e origem",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Resume o jogo, a variável independente (perfil do assistente) e a origem técnica no Undercooked, de onde vem a arquitetura de interação e estados.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Perfis e parâmetros",
+          "lineRange": [
+            13,
+            32
+          ],
+          "explanation": "Mapeia os perfis do README para o enum `PersonalityType` e para os cinco assistentes, com velocidade e probabilidade de dormir. \"Dormir\" é deixar de ajudar naquela ação (`AssistentModel.nextShouldHelp`), o mecanismo de sabotagem sutil do perfil Bad.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Arquitetura e padrões",
+          "lineRange": [
+            34,
+            54
+          ],
+          "explanation": "Mapa das pastas de `Assets/Scripts/` e dos padrões recorrentes: `Singleton<T>`, `ScriptableObject` usado como singleton, eventos estáticos e coroutines com `async/await`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Fluxo de cenas",
+          "lineRange": [
+            56,
+            68
+          ],
+          "explanation": "Menu, seleção do assistente, tutorial escrito, treino e níveis. O ponto não óbvio é que `LevelTraining` é a única cena de jogo no build e roda todos os níveis.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Dados e coleta",
+          "lineRange": [
+            70,
+            77
+          ],
+          "explanation": "Descreve os arquivos gerados por sessão (níveis, PANAS e log) e o `FileManager`, que sincroniza o sistema de arquivos no WebGL. Alerta que há sessões reais de participantes, dados sensíveis que não devem ser copiados nem publicados.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Versões e histórico",
+          "lineRange": [
+            79,
+            101
+          ],
+          "explanation": "Registra a versão do Unity, os pacotes, o alvo WebGL e a evolução do git. Os commits de refatoração por namespace explicam os `Undercooked.*` presentes no código.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "Assets/Scripts/UI/MenuPanelUI.cs": {
+      "overview": "Singleton de UI que centraliza pausa, fim de fase com estrelas, link do TCLE e a sequência de autorrelato emocional. Quase toda a API é estática e acessa `Instance`, o que permite que outros scripts e botões a chamem sem referência direta.",
+      "sections": [
+        {
+          "title": "Campos, eventos e TCLE",
+          "lineRange": [
+            14,
+            77
+          ],
+          "explanation": "Referências serializadas para cada painel (pausa, feedback, SAM, EmojiGrid, bem/mal, PANAS, game over) e para as estrelas. Os delegates estáticos `OnResumeButton` e afins são declarados, mas neste arquivo as invocações estão comentadas. `tcleURL` aponta para o formulário do termo de consentimento.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Inicialização e título",
+          "lineRange": [
+            79,
+            116
+          ],
+          "explanation": "`Awake` cacheia os `CanvasGroup` usados nos fades e faz asserts apenas no Editor. `AnimationUp` reduz o título pela metade e usa LeanTransition com `LeanEase.Bounce` para voltar ao tamanho normal.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Botões e coleta inicial",
+          "lineRange": [
+            136,
+            168
+          ],
+          "explanation": "Reiniciar recarrega a cena de jogo via `LevelManager` e sair chama `Application.Quit`. `HandleStartTrainButton` abre primeiro a caixa de humor: o estado emocional é coletado antes do treino, servindo de linha de base.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Gravação do autorrelato",
+          "lineRange": [
+            170,
+            203
+          ],
+          "explanation": "`SendBemMalToDatabase` apenas fecha os painéis e não usa os valores recebidos. Já `SendEmojigridToDatabase` chama `setEmotionFeedback` e `writeCSV`, e decide o próximo passo pela cena ativa: no `Menu` avança o fluxo; nas demais mostra o game over.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Navegação entre fases",
+          "lineRange": [
+            205,
+            253
+          ],
+          "explanation": "`NextLevel` manda para o tutorial quando o índice é 0 e, caso contrário, para a seleção de assistente. Também abre o TCLE no navegador e volta ao menu, escondendo o painel PANAS quando necessário.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Sequência dos instrumentos",
+          "lineRange": [
+            255,
+            294
+          ],
+          "explanation": "Cada método liga uma camada (EmojiGrid, SAM ou bem/mal) e desliga as outras. Atenção a `HandleGoToFeedbackMenu`: além de abrir a coleta, ele chama `UpToNextLevel`, então a progressão de nível acontece aqui.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Pausa e retomada",
+          "lineRange": [
+            297,
+            332
+          ],
+          "explanation": "Pausar zera `Time.timeScale`, define o botão selecionado no `EventSystem` (necessário para navegar por teclado) e faz o fade. `Unpause` desativa o painel imediatamente e restaura o `timeScale` ao fim da transição, que presumivelmente avança em tempo real.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Menu de game over",
+          "lineRange": [
+            334,
+            364
+          ],
+          "explanation": "Funciona como *toggle*: se o painel está fechado, fecha a pausa, congela o tempo, exibe o painel e calcula as estrelas; se já está aberto, esconde e retoma o tempo.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Cálculo das estrelas",
+          "lineRange": [
+            366,
+            409
+          ],
+          "explanation": "Lê a pontuação e os três limiares do `LevelData`, zera a escala das estrelas e anima de zero a três com `JoinTransition`, o que as encadeia em sequência. O próprio comentário TODO reconhece que essa lógica poderia sair da UI de menu.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "Assets/Scripts/Player/TutorialHandler.cs": {
+      "overview": "Controla o tutorial escrito: troca de páginas por teclado ou botões e, na última, segue para a seleção do assistente. É a etapa de instrução padronizada antes do treino.",
+      "sections": [
+        {
+          "title": "Páginas e assinaturas de input",
+          "lineRange": [
+            7,
+            27
+          ],
+          "explanation": "Guarda as páginas, o índice atual e o som de clique. `_moveAction` e `_startAtPlayerAction` apontam para a **mesma** ação `Move`, apesar do nome da segunda; os dois handlers são assinados nela.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Leitura das teclas",
+          "lineRange": [
+            29,
+            59
+          ],
+          "explanation": "O handler converte o controle em `KeyControl` e compara o nome da tecla. `A` volta e `D` avança. Como o código assina só `Move`, os ramos `Enter` e `Space` só disparariam se essa ação tivesse essas teclas; em `Undercooked.inputactions` ela tem apenas WASD e setas. O cast também pressupõe que o input venha de um teclado.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Avançar e voltar páginas",
+          "lineRange": [
+            62,
+            92
+          ],
+          "explanation": "`NextPage` toca o som e, se está na última página, sai do tutorial. `PreviousPage` trava no índice 0 em vez de dar a volta.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Saída para a seleção",
+          "lineRange": [
+            94,
+            100
+          ],
+          "explanation": "Desassina os handlers antes de carregar a cena, mas remove `HandleMoveTutorial` das duas referências e nunca `HandleEnterTutorial`, que continua assinado na ação.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "Assets/Scripts/CharacterSelection.cs": {
+      "overview": "Tela em que se escolhe o assistente, ou seja, a condição experimental. Mostra apelido e jogos restantes, salva a escolha, registra o modelo no CSV e carrega a cena de jogo.",
+      "sections": [
+        {
+          "title": "Estado e input",
+          "lineRange": [
+            9,
+            35
+          ],
+          "explanation": "O array `characters` contém os objetos dos assistentes. `Awake` mostra o primeiro e assina `Move` para navegar e `Start@Player` para confirmar.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Exibição dos dados",
+          "lineRange": [
+            37,
+            57
+          ],
+          "explanation": "Ativa o personagem e lê seu `AssistentModel` a partir do `AssistantController`. O texto trata zero, singular e plural dos jogos disponíveis.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Handlers de teclado",
+          "lineRange": [
+            59,
+            86
+          ],
+          "explanation": "`A`/seta esquerda e `D`/seta direita navegam; `Space` ou `Enter` confirmam. Note que, em `Undercooked.inputactions`, `Start@Player` é ligada a Enter e Escape, então com esse asset `Space` não chegaria por aqui.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Navegação circular",
+          "lineRange": [
+            89,
+            114
+          ],
+          "explanation": "Desativa o personagem atual e avança com aritmética modular (ou soma o tamanho ao voltar de 0), atualizando o texto e tocando o som.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Confirmação e início do jogo",
+          "lineRange": [
+            116,
+            154
+          ],
+          "explanation": "Salva o índice em `PlayerPrefs` e bloqueia assistentes sem jogos. Fora do treino (índice diferente de 0), consome um jogo com `reduceOneGame`. Depois desassina o input, informa o modelo a `DatabaseToCsv` e chama `LoadGameScene`. `HandleGoToMenu` volta ao menu.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "Assets/Scripts/Managers/GameManager.cs": {
+      "overview": "Orquestra uma fase: avisos iniciais, pedidos, tutorial, cronômetro, pontuação, devolução de pratos e encerramento. Conecta-se aos demais sistemas principalmente por eventos estáticos.",
+      "sections": [
+        {
+          "title": "Dependências, constantes e pontuação",
+          "lineRange": [
+            16,
+            50
+          ],
+          "explanation": "Herda de `Singleton<T>` e exige um `OrderManager`. Define 20 pontos por prato, 10 de penalidade e 3 s para o prato voltar. O setter privado de `Score` dispara `OnScoreUpdate` com o total e o delta, de modo que a UI não precisa consultar o valor a cada frame.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Eventos da fase",
+          "lineRange": [
+            52,
+            76
+          ],
+          "explanation": "Declara os eventos estáticos (contagem, pontuação, notificação, fim de tempo, início de fase). `Awake` valida referências só no Editor. `OnDisplayNotification` e `OnTimeIsOver` são declarados, mas não são disparados neste arquivo.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Arranque do game loop",
+          "lineRange": [
+            78,
+            103
+          ],
+          "explanation": "`Start` é `async void` e aguarda `GameLoop`: troca a câmera dolly, espera 3 s com `Awaitable.WaitForSecondsAsync` e busca o nível atual no `LevelManager`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Início do nível",
+          "lineRange": [
+            106,
+            152
+          ],
+          "explanation": "Zera pontos, define o tempo e exibe \"Pronto?\" e \"Vai!\" antes de iniciar pedidos e tutorial, garantindo um começo padronizado. Depois assina a pausa e liga o cronômetro. O `InputController` atual não chama `SubscribePlayerActions`, então `OnStartPressedAtPlayer` não é disparado por ele; a pausa por ESC vem do `PlayerController`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Eventos, pontuação e pausa",
+          "lineRange": [
+            154,
+            197
+          ],
+          "explanation": "Assina em `OnEnable` e desassina em `OnDisable`, evitando referências penduradas em eventos estáticos. Entrega soma base mais gorjeta; expiração subtrai. `Pause` e `Unpause` apenas delegam ao mesmo *toggle* do `MenuPanelUI`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Prato entregue",
+          "lineRange": [
+            199,
+            213
+          ],
+          "explanation": "Ao receber um prato, confere os ingredientes com os pedidos, esvazia-o e o devolve à bandeja após 3 s. A chamada `SetDirty` está comentada: a mecânica de louça suja está desativada aqui, embora o método se chame `AddDirtyPlate`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Cronômetro e fim de fase",
+          "lineRange": [
+            215,
+            252
+          ],
+          "explanation": "A coroutine decrementa `TimeRemaining` a cada segundo e emite `OnCountdownTick`; como usa `WaitForSeconds`, para quando `timeScale` é 0. `TimeOver` avisa, abre o feedback de dificuldade e limpa os pedidos. Repare que ele remove `OnStartPressedAtMenu`, mas a assinatura feita foi em `OnStartPressedAtPlayer`.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "Assets/Scripts/Managers/LevelManager.cs": {
+      "overview": "`ScriptableObject` usado como singleton para guardar os níveis e o índice atual e para trocar de cena. Os campos estáticos carregam a progressão de uma cena para a outra.",
+      "sections": [
+        {
+          "title": "Nomes de cenas e estado",
+          "lineRange": [
+            12,
+            26
+          ],
+          "explanation": "Array de 12 `LevelData`, nomes das cenas e índice/nível atual estáticos. `GameSceneName` e `TrainingSceneName` são iguais (`LevelTraining`): a mesma cena roda treino e jogo.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Carregamento dos níveis",
+          "lineRange": [
+            28,
+            57
+          ],
+          "explanation": "Carrega os assets de `Resources/Levels`. A posição 0 é o treino, de 1 a 10 são os níveis e a 11 repete o treino.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Obtenção do singleton",
+          "lineRange": [
+            58,
+            74
+          ],
+          "explanation": "Tenta achar uma instância existente com `FindObjectOfType` (útil após recompilar em Play Mode) e, se não houver, cria com `CreateInstance` e chama `StartLevels`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Avanço de nível",
+          "lineRange": [
+            76,
+            84
+          ],
+          "explanation": "Grava a pontuação no `LevelData` que acabou e incrementa o índice. Não há verificação de limite do array.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Carregamento de cenas",
+          "lineRange": [
+            87,
+            137
+          ],
+          "explanation": "Um método por cena. `LoadTutorialScene` zera o índice. `LoadGameScene` limpa e identifica o nível no `DatabaseToCsv` antes de carregar; os dois ramos do `if` levam hoje à mesma cena. `ReloadGameScene` reaproveita esse caminho.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Consulta e saltos de nível",
+          "lineRange": [
+            140,
+            177
+          ],
+          "explanation": "Getters e setters do nível atual e saltos para um índice. Em `goToNextLevel`, quando o índice é 10, `goToEndGame` só registra um log e a execução continua incrementando.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "Assets/Scripts/Player/PlayerController.cs": {
+      "overview": "Controla o cozinheiro do participante: input, movimento, pegar e soltar, animações, pausa e o pedido de ajuda ao assistente pela bancada do meio. É o principal ponto de contato entre a ação do participante e a manipulação experimental.",
+      "sections": [
+        {
+          "title": "Referências e configuração",
+          "lineRange": [
+            15,
+            74
+          ],
+          "explanation": "Agrupa referências de física, animação, ações de input, diálogo, áudio e parâmetros de dash e velocidade. Os parâmetros do Animator são convertidos em hash uma única vez com `Animator.StringToHash`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Inicialização e ativação",
+          "lineRange": [
+            76,
+            134
+          ],
+          "explanation": "`Awake` resolve as ações pelo nome e aplica a cor do jogador. `Start` ativa o controle; `ActivatePlayer` e `DeactivatePlayer` ligam e desligam input e seletor. Os eventos das bancadas são assinados em `OnEnable`/`OnDisable`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Assinaturas de eventos",
+          "lineRange": [
+            136,
+            177
+          ],
+          "explanation": "A flag `_hasSubscribedControllerEvents` evita assinatura dupla. `PickUp` vai para `HandleChoices`, `Interact` para `HandleInteract` e `PauseGame` para `HandlePause`. A linha do dash está comentada, portanto ele não é acionado.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Animações de corte e limpeza",
+          "lineRange": [
+            179,
+            232
+          ],
+          "explanation": "Como os eventos de `ChoppingBoard` e `Sink` são estáticos, cada handler confere se o evento é para este jogador antes de animar. `HandleDash` e `typeElementHandled` não são usados nas assinaturas atuais.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Decisão pela bancada do meio",
+          "lineRange": [
+            235,
+            297
+          ],
+          "explanation": "Fora da bancada `isMiddle`, a ação é um pick/drop comum. Nela, se está vazia (`isInMyHand` verdadeiro, apesar do nome), o jogador coloca o item; se tem algo, o mesmo botão vira **pedido de ajuda**. Também atualiza flags do `TutorialManager`. Se não houver interagível próximo, `interactable.GetComponent` lança `NullReferenceException`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pedido de ajuda à IA",
+          "lineRange": [
+            306,
+            397
+          ],
+          "explanation": "Cria um `Request` cujo tipo depende do nome do objeto (`Tomato(Clone)`, `Onion(Clone)`, `Plate`), mostra a fala, toca o áudio e entrega a `RequestController.HandleAsking`. A fala fecha após 6 s. O `catch` genérico engole o erro e só registra um log.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Coroutine de dash",
+          "lineRange": [
+            399,
+            412
+          ],
+          "explanation": "A coroutine `Dash` aplica força, partículas e som e controla duração e *cooldown*. Permanece no código, mas sem assinatura de input.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pegar e soltar itens",
+          "lineRange": [
+            415,
+            486
+          ],
+          "explanation": "Com as mãos vazias, pega um `IPickable` solto ou retira do slot (a `CookingPot` é bloqueada). Carregando algo, solta no chão se não há bancada, ou tenta `TryToDropIntoSlot`, que pode recusar; nesse caso o item continua na mão.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Input de interação e pausa",
+          "lineRange": [
+            488,
+            555
+          ],
+          "explanation": "Limiares de 0.3 transformam o eixo em -1, 0 ou 1. `Interact` chama o objeto destacado e ESC abre a pausa. `Update` reposiciona a caixa de diálogo acima do jogador e relê a direção.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Movimento físico e rotação",
+          "lineRange": [
+            557,
+            630
+          ],
+          "explanation": "`FixedUpdate` define `linearVelocity` diretamente (normalizada, para a diagonal não ser mais rápida), alimenta o parâmetro de velocidade do Animator e gira o personagem com `Slerp`. `CalculateInputDirection` repete a lógica de limiares de `HandleMove`.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "Assets/Scripts/Player/InteractableController.cs": {
+      "overview": "Decide qual objeto está em foco: mantém os `Interactable` dentro do trigger do jogador e destaca o mais próximo. `PlayerController` consulta `CurrentInteractable` para agir.",
+      "sections": [
+        {
+          "title": "Estado e propriedade atual",
+          "lineRange": [
+            10,
+            25
+          ],
+          "explanation": "Usa um `HashSet` para evitar duplicatas e um `playerPivot` (o próprio transform, se não configurado). `CurrentInteractable` pode ser nulo, como indica `[CanBeNull]`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Entrada e saída do alcance",
+          "lineRange": [
+            27,
+            52
+          ],
+          "explanation": "Os callbacks de trigger adicionam e removem candidatos. `Remove` existe porque um item pego deixa de ser candidato sem necessariamente disparar `OnTriggerExit`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Troca do destaque",
+          "lineRange": [
+            54,
+            67
+          ],
+          "explanation": "A cada `FixedUpdate` recalcula o mais próximo e só mexe no highlight quando ele muda. O operador `?.` ignora a checagem especial de nulo do Unity para objetos destruídos, um detalhe a ter em mente.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Busca do mais próximo",
+          "lineRange": [
+            69,
+            85
+          ],
+          "explanation": "Varredura linear pela distância ao pivot. O critério é só a distância, sem considerar a orientação do jogador.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "Assets/Scripts/Player/InputController.cs": {
+      "overview": "Ponte com o `PlayerInput` para eventos de dispositivo e de pausa/start. Boa parte da classe é resquício da troca de avatares do Undercooked e está comentada ou sem uso.",
+      "sections": [
+        {
+          "title": "Tipos, campos e delegates",
+          "lineRange": [
+            10,
+            46
+          ],
+          "explanation": "Enum para até quatro jogadores, referências e os delegates `OnStartPressedAtMenu` e `OnStartPressedAtPlayer`, nos quais o `GameManager` se inscreve.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Controle de avatar desativado",
+          "lineRange": [
+            47,
+            69
+          ],
+          "explanation": "O código de ativar e desativar jogadores está comentado, e `TogglePlayerController` ficou vazio.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Eventos do PlayerInput",
+          "lineRange": [
+            71,
+            93
+          ],
+          "explanation": "Em `OnEnable`/`OnDisable` assina perda e recuperação de dispositivo e `onActionTriggered`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Assinatura de Start",
+          "lineRange": [
+            95,
+            128
+          ],
+          "explanation": "`SubscribePlayerActions` ligaria `Start@Player` ao delegate, mas só é chamado por um método comentado no fim do arquivo. No código atual, essa assinatura não acontece.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Handlers e métodos comentados",
+          "lineRange": [
+            130,
+            186
+          ],
+          "explanation": "Repassam os eventos de start e tratam dispositivo apenas com logs (há TODOs para pausar o jogo). A troca de action map está toda comentada.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "Assets/Settings/Undercooked.inputactions": {
+      "overview": "Asset JSON do Unity Input System com os mapas `PlayerControls` e `UI`. Os scripts acessam essas ações pelo nome, então renomear uma ação aqui quebra o código em runtime.",
+      "sections": [
+        {
+          "title": "Ações de PlayerControls",
+          "lineRange": [
+            5,
+            80
+          ],
+          "explanation": "Declara `Move` (Vector2), `PickUp`, `Interact`, `Start@Player`, `Dialog`, `PauseGame` e os cliques. `PauseGame` é `PassThrough` com `expectedControlType` Vector2, embora esteja ligada a uma tecla.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Binding de movimento",
+          "lineRange": [
+            81,
+            180
+          ],
+          "explanation": "Composite `Dpad` que aceita WASD e setas. Com `mode=1`, o valor é digital, sem normalização da diagonal; a normalização é feita no `PlayerController`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Teclas de ação",
+          "lineRange": [
+            181,
+            291
+          ],
+          "explanation": "Espaço ou V pegam e soltam (e pedem ajuda na bancada do meio); Ctrl ou B interagem; Enter ou Escape são `Start@Player`; K é `Dialog`; Escape também é `PauseGame`; e há os botões do mouse.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Mapa de UI",
+          "lineRange": [
+            293,
+            387
+          ],
+          "explanation": "Ações padrão de navegação de interface: `Navigate`, `Submit`, `Cancel`, ponteiro, cliques, scroll e dispositivos rastreados.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Bindings de UI",
+          "lineRange": [
+            388,
+            808
+          ],
+          "explanation": "Ligações dessas ações a gamepad, joystick, teclado, mouse, caneta, touch e XR.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Control schemes",
+          "lineRange": [
+            810,
+            839
+          ],
+          "explanation": "Define os esquemas `Keyboard&Mouse` (teclado e mouse) e `Gamepad`. O movimento de jogo não tem binding de gamepad neste arquivo.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "Assets/Scripts/Model/Interactable.cs": {
+      "overview": "Classe base abstrata de tudo que pode ser destacado e receber ou fornecer itens (bancadas, caixas, lixeira etc.). Junto com `IPickable`, forma o contrato central da cozinha.",
+      "sections": [
+        {
+          "title": "Contrato e estado",
+          "lineRange": [
+            8,
+            24
+          ],
+          "explanation": "Exige um `Collider` (para entrar no trigger do jogador) e guarda o `slot` onde itens ficam, o `CurrentPickable` e o último jogador que interagiu.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Cache dos meshes",
+          "lineRange": [
+            26,
+            56
+          ],
+          "explanation": "`Awake` é `virtual` para as subclasses estenderem. Os `MeshRenderer` são coletados recursivamente, ignorando o filho `Slot`, para que o destaque não dependa do item apoiado.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Ocupação inicial do slot",
+          "lineRange": [
+            58,
+            66
+          ],
+          "explanation": "Descobre itens já colocados na cena pelo Editor, procurando um `IPickable` entre os filhos do slot.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Destaque via property block",
+          "lineRange": [
+            68,
+            77
+          ],
+          "explanation": "Usa `MaterialPropertyBlock` com a propriedade `Highlight_`, evitando criar cópias de material por objeto. Um mesh nulo encerra o laço com `return`, sem processar os demais.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Métodos virtuais e abstratos",
+          "lineRange": [
+            79,
+            104
+          ],
+          "explanation": "`Interact` registra o jogador; o highlight se propaga ao item apoiado quando ele também é um `Interactable`. `TryToDropIntoSlot` e `TryToPickUpFromSlot` são abstratos: cada estação define suas próprias regras de aceitação.",
+          "tourOrder": 5
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "order": 1,
+    "title": "O que é o LetCook",
+    "description": "Comece pelo README e pela nota de contexto: o LetCook é um serious game para indução emocional controlada em laboratório, em que o participante cozinha ao lado de um assistente de IA facilitador, neutro ou sabotador. A variável independente é o perfil do assistente, então as mecânicas existem para sustentar um protocolo experimental.",
+    "nodeIds": [
+      "document:README.md",
+      "document:docs/contexto/contexto.md"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "Menus, seleção e tutorial",
+    "description": "Não há main(): o Unity executa os componentes presentes nas cenas, e o participante percorre menus, tutorial escrito e seleção do assistente. MenuPanelUI centraliza pausa, fim de fase, TCLE e coleta emocional, enquanto CharacterSelection registra o personagem escolhido.",
+    "nodeIds": [
+      "file:Assets/Scripts/UI/MenuPanelUI.cs",
+      "file:Assets/Scripts/Player/TutorialHandler.cs",
+      "file:Assets/Scripts/CharacterSelection.cs"
+    ]
+  },
+  {
+    "order": 3,
+    "title": "Ciclo de uma fase",
+    "description": "GameManager orquestra cada fase: carrega o LevelData, mostra avisos, inicia pedidos e tutorial, controla cronômetro e pontuação e encerra a rodada. LevelManager controla a progressão entre fases e a troca de cenas, amarrando o fluxo visto no passo anterior.",
+    "nodeIds": [
+      "file:Assets/Scripts/Managers/GameManager.cs",
+      "file:Assets/Scripts/Managers/LevelManager.cs"
+    ],
+    "languageLesson": "No Unity, classes MonoBehaviour têm métodos como Awake e Start chamados pela engine; coroutines permitem distribuir uma sequência ao longo de vários frames."
+  },
+  {
+    "order": 4,
+    "title": "Controle do participante",
+    "description": "PlayerController cuida de movimento, dash, pegar e soltar itens, bancadas, pausa e do pedido de ajuda ao assistente. InteractableController destaca o objeto interagível mais próximo, e InputController faz a ponte com o Unity Input System.",
+    "nodeIds": [
+      "file:Assets/Scripts/Player/PlayerController.cs",
+      "file:Assets/Scripts/Player/InteractableController.cs",
+      "file:Assets/Scripts/Player/InputController.cs",
+      "file:Assets/Settings/Undercooked.inputactions"
+    ]
+  },
+  {
+    "order": 5,
+    "title": "Contratos de interação",
+    "description": "Toda a cozinha se apoia em dois contratos: Interactable, a classe base de tudo que é destacado e recebe ou fornece itens, e IPickable, o que pode ser carregado. Ingredient implementa o item carregável, com estados cru, processado e cozido.",
+    "nodeIds": [
+      "file:Assets/Scripts/Model/Interactable.cs",
+      "file:Assets/Scripts/Model/IPickable.cs",
+      "file:Assets/Scripts/Model/Ingredient.cs"
+    ],
+    "languageLesson": "Em C#, uma abstract class compartilha estado e implementação (slot, item atual), enquanto uma interface define apenas o contrato que tipos diferentes cumprem."
+  },
+  {
+    "order": 6,
+    "title": "Cortar, cozinhar e servir",
+    "description": "Sobre esses contratos, as bancadas formam a receita: ChoppingBoard processa o ingrediente com uma coroutine pausável, CookingPot cozinha até dois ingredientes e Plate recebe a sopa. Sink fecha o ciclo lavando os pratos sujos.",
+    "nodeIds": [
+      "file:Assets/Scripts/Appliances/ChoppingBoard.cs",
+      "file:Assets/Scripts/Appliances/CookingPot.cs",
+      "file:Assets/Scripts/Appliances/Plate.cs",
+      "file:Assets/Scripts/Appliances/Sink.cs"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "Pedidos, entrega e pontuação",
+    "description": "OrderManager gera pedidos a partir do LevelData, reaproveita-os em pool e confere os pratos que chegam ao DeliverCountertop, calculando a gorjeta. O balcão avisa por eventos estáticos, e OrdersPanelUI mostra os pedidos pendentes no HUD.",
+    "nodeIds": [
+      "file:Assets/Scripts/Managers/OrderManager.cs",
+      "file:Assets/Scripts/Appliances/DeliverCountertop.cs",
+      "file:Assets/Scripts/Model/Order.cs",
+      "file:Assets/Scripts/UI/OrdersPanelUI.cs"
+    ],
+    "languageLesson": "Events em C# desacoplam quem publica de quem assina; assinaturas em eventos estáticos precisam ser removidas para não sobreviver à troca de cena."
+  },
+  {
+    "order": 8,
+    "title": "Perfis do assistente",
+    "description": "AssistentModel define cada assistente: apelido, perfil, velocidade e probabilidades de comportamento; PersonalityType distingue Good, Neutral e Bad. LoadCharacter ativa na cena o assistente escolhido na seleção, e AssistantController reage aos eventos de cortar e lavar.",
+    "nodeIds": [
+      "file:Assets/Scripts/AssistentModel.cs",
+      "file:Assets/Scripts/Model/PersonalityType.cs",
+      "file:Assets/Scripts/LoadCharacter.cs",
+      "file:Assets/Scripts/Player/AssistantController.cs"
+    ],
+    "languageLesson": "ScriptableObject é um asset de dados do Unity: cada perfil é configurado no Editor sem duplicar código."
+  },
+  {
+    "order": 9,
+    "title": "Pedindo ajuda à IA",
+    "description": "É aqui que a manipulação experimental acontece: RequestController recebe o pedido, decide se o assistente está ocupado, dormindo ou disposto e registra a operação. FollowAssistent coordena estado, reações faciais, sons e diálogo, e PathForActions executa a tarefa como sequência de passos.",
+    "nodeIds": [
+      "file:Assets/Scripts/Requests/RequestController.cs",
+      "file:Assets/Scripts/Requests/FollowAssistent.cs",
+      "file:Assets/Scripts/Requests/PathForActions.cs",
+      "file:Assets/Scripts/Model/Request.cs"
+    ]
+  },
+  {
+    "order": 10,
+    "title": "Autorrelato emocional",
+    "description": "Para medir o efeito da indução, o participante responde EmojiGrid, SAM, bem/mal e PANAS. Cada painel captura a resposta e a repassa ao registro da sessão, na sequência conduzida pelo MenuPanelUI.",
+    "nodeIds": [
+      "file:Assets/EmojiGridHandler.cs",
+      "file:Assets/Scripts/Player/SamHandler.cs",
+      "file:Assets/Scripts/Player/BemMalHandler.cs",
+      "file:Assets/Scripts/Managers/PanasUI.cs"
+    ]
+  },
+  {
+    "order": 11,
+    "title": "Persistência dos dados",
+    "description": "DatabaseToCsv acumula pontuação, perfil, pedidos de ajuda e autorrelatos e grava tudo em CSV, reunindo o que os passos anteriores produziram. FileManager encapsula a escrita, inclusive a sincronização com IndexedDB no WebGL, e DataExport define onde os arquivos ficam e como chegam ao pesquisador.",
+    "nodeIds": [
+      "file:Assets/Scripts/DatabaseToCsv.cs",
+      "file:Assets/Scripts/FileManager.cs",
+      "file:Assets/Scripts/DataExport.cs",
+      "file:Assets/Scripts/LogToFile.cs"
+    ]
+  },
+  {
+    "order": 12,
+    "title": "Build, distribuição e riscos",
+    "description": "O manifest fixa as dependências do Unity (URP, Input System, Cinemachine, entre outras) e publish-web.sh publica o build WebGL na branch gh-pages com force push. Antes de alterar ou distribuir, leia o plano de distribuição e os pontos de atenção: as coletas já dependem do comportamento atual.",
+    "nodeIds": [
+      "config:Packages/manifest.json",
+      "file:scripts/publish-web.sh",
+      "document:docs/contexto/plano-distribuicao.md",
+      "document:docs/contexto/pontos-de-atencao.md"
+    ]
+  }
+]

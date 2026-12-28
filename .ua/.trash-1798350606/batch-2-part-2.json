@@ -1,0 +1,277 @@
+{
+  "nodes": [
+    {
+      "id": "class:Assets/Scripts/Appliances/Trash.cs:Trash",
+      "type": "class",
+      "name": "Trash",
+      "filePath": "Assets/Scripts/Appliances/Trash.cs",
+      "lineRange": [
+        7,
+        55
+      ],
+      "summary": "Interactable de descarte que nunca permite retirar itens.",
+      "tags": [
+        "appliance",
+        "descarte",
+        "coroutine"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Trash.cs:TryToDropIntoSlot",
+      "type": "function",
+      "name": "TryToDropIntoSlot",
+      "filePath": "Assets/Scripts/Appliances/Trash.cs",
+      "lineRange": [
+        12,
+        28
+      ],
+      "summary": "Esvazia panela ou prato, ou inicia a destruição animada de um ingrediente.",
+      "tags": [
+        "descarte",
+        "pattern-matching",
+        "gameplay"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Appliances/Trash.cs:AnimateAndDestroy",
+      "type": "function",
+      "name": "AnimateAndDestroy",
+      "filePath": "Assets/Scripts/Appliances/Trash.cs",
+      "lineRange": [
+        32,
+        54
+      ],
+      "summary": "Coroutine que gira e encolhe o item antes de destruí-lo.",
+      "tags": [
+        "coroutine",
+        "animação",
+        "descarte"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Model/IPickable.cs",
+      "type": "file",
+      "name": "IPickable.cs",
+      "filePath": "Assets/Scripts/Model/IPickable.cs",
+      "summary": "Contrato dos objetos que o jogador pode pegar e largar no chão ou em um Interactable.",
+      "tags": [
+        "type-definition",
+        "interface",
+        "interação"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Model/IPickable.cs:IPickable",
+      "type": "class",
+      "name": "IPickable",
+      "filePath": "Assets/Scripts/Model/IPickable.cs",
+      "lineRange": [
+        8,
+        13
+      ],
+      "summary": "Interface com gameObject, Pick e Drop.",
+      "tags": [
+        "type-definition",
+        "interface",
+        "pickable"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Model/Ingredient.cs",
+      "type": "file",
+      "name": "Ingredient.cs",
+      "filePath": "Assets/Scripts/Model/Ingredient.cs",
+      "summary": "Ingrediente carregável cujos tipo, cor, tempos, ícone e meshes vêm de IngredientData, com estados cru, processado e cozido.",
+      "tags": [
+        "data-model",
+        "ingrediente",
+        "pickable",
+        "gameplay"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Model/Ingredient.cs:Ingredient",
+      "type": "class",
+      "name": "Ingredient",
+      "filePath": "Assets/Scripts/Model/Ingredient.cs",
+      "lineRange": [
+        6,
+        102
+      ],
+      "summary": "Interactable e IPickable que gerencia o estado do ingrediente, sua aparência e física.",
+      "tags": [
+        "ingrediente",
+        "estado",
+        "física"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Model/Ingredient.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/Model/Ingredient.cs",
+      "lineRange": [
+        27,
+        36
+      ],
+      "summary": "Obtém os componentes de malha e física e executa a configuração.",
+      "tags": [
+        "inicialização",
+        "componentes",
+        "física"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Model/Ingredient.cs:Setup",
+      "type": "function",
+      "name": "Setup",
+      "filePath": "Assets/Scripts/Model/Ingredient.cs",
+      "lineRange": [
+        38,
+        53
+      ],
+      "summary": "Define estado inicial, mesh e material a partir do IngredientData, processando-o se configurado.",
+      "tags": [
+        "inicialização",
+        "estado",
+        "material"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Model/IngredientStatus.cs",
+      "type": "file",
+      "name": "IngredientStatus.cs",
+      "filePath": "Assets/Scripts/Model/IngredientStatus.cs",
+      "summary": "Enum dos estágios de preparo do ingrediente: Raw, Processed e Cooked.",
+      "tags": [
+        "type-definition",
+        "enum",
+        "estado"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Model/IngredientStatus.cs:IngredientStatus",
+      "type": "class",
+      "name": "IngredientStatus",
+      "filePath": "Assets/Scripts/Model/IngredientStatus.cs",
+      "lineRange": [
+        3,
+        8
+      ],
+      "summary": "Estados de preparo usados pela tábua e pela panela.",
+      "tags": [
+        "enum",
+        "estado",
+        "type-definition"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Model/IngredientType.cs",
+      "type": "file",
+      "name": "IngredientType.cs",
+      "filePath": "Assets/Scripts/Model/IngredientType.cs",
+      "summary": "Enum dos tipos de ingrediente do jogo, como cebola, tomate, cogumelo, carne, alface e pão.",
+      "tags": [
+        "type-definition",
+        "enum",
+        "ingrediente"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Model/IngredientType.cs:IngredientType",
+      "type": "class",
+      "name": "IngredientType",
+      "filePath": "Assets/Scripts/Model/IngredientType.cs",
+      "lineRange": [
+        3,
+        11
+      ],
+      "summary": "Catálogo de tipos de ingrediente usado nas regras de sopa e pedidos.",
+      "tags": [
+        "enum",
+        "ingrediente",
+        "type-definition"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Model/Interactable.cs",
+      "type": "file",
+      "name": "Interactable.cs",
+      "filePath": "Assets/Scripts/Model/Interactable.cs",
+      "summary": "Classe base abstrata de tudo que pode ser destacado e receber ou fornecer itens: gerencia slot, item atual e highlight.",
+      "tags": [
+        "type-definition",
+        "classe-base",
+        "interação",
+        "highlight"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Usa MaterialPropertyBlock para destacar malhas sem instanciar materiais."
+    },
+    {
+      "id": "class:Assets/Scripts/Model/Interactable.cs:Interactable",
+      "type": "class",
+      "name": "Interactable",
+      "filePath": "Assets/Scripts/Model/Interactable.cs",
+      "lineRange": [
+        12,
+        104
+      ],
+      "summary": "Define o contrato TryToDropIntoSlot e TryToPickUpFromSlot e o comportamento comum de interação das bancadas e itens.",
+      "tags": [
+        "classe-base",
+        "interação",
+        "slot"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Model/Interactable.cs:CacheMeshRenderersRecursivelyIgnoringSlot",
+      "type": "function",
+      "name": "CacheMeshRenderersRecursivelyIgnoringSlot",
+      "filePath": "Assets/Scripts/Model/Interactable.cs",
+      "lineRange": [
+        42,
+        56
+      ],
+      "summary": "Coleta recursivamente os MeshRenderers do objeto, ignorando o filho Slot.",
+      "tags": [
+        "recursão",
+        "highlight",
+        "cache"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Model/Interactable.cs:ChangePropertyBlock",
+      "type": "function",
+      "name": "ChangePropertyBlock",
+      "filePath": "Assets/Scripts/Model/Interactable.cs",
+      "lineRange": [
+        68,
+        77
+      ],
+      "summary": "Aplica o parâmetro de highlight do shader a todas as malhas em cache.",
+      "tags": [
+        "shader",
+        "highlight",
+        "material"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": []
+}

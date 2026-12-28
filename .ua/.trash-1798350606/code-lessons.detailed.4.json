@@ -1,0 +1,333 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-27T05:48:15.055640+00:00",
+  "files": {
+    "Assets/Scripts/DataExport.cs": {
+      "overview": "Classe estática que centraliza onde os arquivos da sessão são gravados e como chegam ao pesquisador. No passo de persistência do tour, é ela que isola a diferença entre rodar no Unity Editor e num build WebGL, em que o disco é o armazenamento do navegador.",
+      "sections": [
+        {
+          "title": "Imports e contrato da classe",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "O comentário resume a regra: no Editor os arquivos ficam em `Assets/results`; no WebGL vão para `persistentDataPath` (mantido no IndexedDB do navegador) e são oferecidos para download ao fim da sessão. Como é `static`, pode ser chamada sem referência em cena nem instância.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Ponte com JavaScript",
+          "lineRange": [
+            13,
+            16
+          ],
+          "explanation": "`[DllImport(\"__Internal\")]` declara `DownloadTextFile`, uma função implementada em JavaScript por um plugin `.jslib`. O `#if UNITY_WEBGL && !UNITY_EDITOR` é necessário porque essa função só existe no build web; fora dele a declaração nem é compilada.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Pasta de resultados",
+          "lineRange": [
+            18,
+            27
+          ],
+          "explanation": "`ResultsFolder()` escolhe a base em tempo de compilação: `Application.dataPath` no Editor e `persistentDataPath` nos demais alvos (não só WebGL, qualquer player). `Directory.CreateDirectory` é idempotente, então quem chama sempre recebe uma pasta existente. O caminho usa `results` em minúsculas, o que importa em sistemas de arquivos que diferenciam maiúsculas.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Download do arquivo",
+          "lineRange": [
+            29,
+            41
+          ],
+          "explanation": "`DownloadFile` primeiro confere se o arquivo existe e apenas emite um warning se não existir, sem lançar exceção. No WebGL, lê o conteúdo inteiro como texto e o entrega ao JavaScript junto com o nome do arquivo; fora dele, só registra que o download foi ignorado. Por transportar texto, serve para CSVs e não para binários.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "Assets/Scripts/LogToFile.cs": {
+      "overview": "`MonoBehaviour` que copia todas as mensagens do console do Unity para um arquivo `_logFile.txt` da sessão. Complementa os CSVs do passo de persistência com um rastro cronológico do que aconteceu durante a execução.",
+      "sections": [
+        {
+          "title": "Campos serializados",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Guarda o timestamp, o `FileManager` que faz a escrita e o caminho base do arquivo. Os três aparecem no Inspector, mas `_timestamp`, `_basename` e `fileHandler` são sobrescritos em `Awake`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Criação do arquivo em Awake",
+          "lineRange": [
+            12,
+            21
+          ],
+          "explanation": "Monta o caminho com `DataExport.ResultsFolder()` mais o timestamp e cria o `FileManager` para `_logFile.txt`. `DontDestroyOnLoad` mantém o objeto vivo entre cenas. Não há guarda contra instâncias duplicadas, então vale conferir se a cena que o contém pode ser recarregada.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Assinatura do log",
+          "lineRange": [
+            23,
+            30
+          ],
+          "explanation": "`OnEnable` assina `Application.logMessageReceived` e `OnDisable` remove a assinatura. Esse par é o padrão correto para eventos estáticos: sem a remoção, o callback sobreviveria ao objeto.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Formato do timestamp",
+          "lineRange": [
+            32,
+            42
+          ],
+          "explanation": "`GetTimestamp` usa `dd-MM-yyyy_HH-mm`, com precisão de minuto: duas execuções no mesmo minuto geram o mesmo nome. Como o formato começa pelo dia, a ordem alfabética dos arquivos não é cronológica. `Start` está vazio; a limpeza do arquivo foi comentada.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Callback de escrita",
+          "lineRange": [
+            44,
+            47
+          ],
+          "explanation": "`Log` recebe mensagem, stack trace e tipo, mas grava apenas `logString`. Portanto o arquivo não distingue erro de informação nem guarda a pilha de chamadas. Cada mensagem vira uma linha via `fileHandler.writeLine`.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    "Packages/manifest.json": {
+      "overview": "Manifesto do Unity Package Manager que declara as dependências do projeto. No passo de build e distribuição, define o que precisa ser baixado para compilar e revela um ajuste específico da máquina local que afeta a portabilidade.",
+      "sections": [
+        {
+          "title": "Dependência externa via Git",
+          "lineRange": [
+            1,
+            3
+          ],
+          "explanation": "`com.daltonlima.core` vem direto de um repositório GitHub, sem tag nem hash na URL. Se o repositório sumir ou mudar, a instalação em outra máquina pode falhar ou trazer outra versão (o `packages-lock.json`, se versionado, é que costuma fixar o commit).",
+          "tourOrder": 12
+        },
+        {
+          "title": "Pacotes Unity principais",
+          "lineRange": [
+            4,
+            16
+          ],
+          "explanation": "Traz URP (`render-pipelines.universal`), Input System, Cinemachine, uGUI, AI Navigation, ProBuilder, Timeline e o test framework, além de ferramentas de IDE e exportação FBX. São versões fixas, o que ajuda a reproduzir o build usado na pesquisa.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Módulos embutidos da engine",
+          "lineRange": [
+            17,
+            52
+          ],
+          "explanation": "Os `com.unity.modules.*` ligam subsistemas internos da engine (física, áudio, UI, vídeo, XR etc.), todos em `1.0.0`. A lista é ampla; remover módulos sem uso é uma possível forma de reduzir o build, mas exige testar.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Pacote apontando para disco local",
+          "lineRange": [
+            53,
+            55
+          ],
+          "explanation": "`com.unity.pipeline` usa um caminho `file:` absoluto dentro da pasta de um usuário. O plano de distribuição explica que é um contorno para um problema de certificado de rede e que a linha não deve ser versionada; em outra máquina esse caminho não resolve. Antes de distribuir, restaure a versão normal do registro.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "scripts/publish-web.sh": {
+      "overview": "Script Bash que publica o build WebGL de `dist/web` na branch `gh-pages` do GitHub Pages. É a etapa final de distribuição do tour: recria a branch a cada publicação para não acumular builds grandes no histórico.",
+      "sections": [
+        {
+          "title": "Cabeçalho e modo estrito",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Os comentários explicam o uso e a escolha do commit órfão (o build tem cerca de 96 MB). `set -euo pipefail` faz o script parar em erro, em variável não definida e em falha no meio de um pipe, evitando publicar um estado incompleto.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Caminhos e checagem do build",
+          "lineRange": [
+            13,
+            19
+          ],
+          "explanation": "Calcula a raiz do projeto a partir da localização do próprio script, então funciona de qualquer diretório de chamada. Se não existir `dist/web/index.html`, aborta com mensagem em stderr. A checagem não verifica se o build está atualizado.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Área temporária e cópia",
+          "lineRange": [
+            21,
+            28
+          ],
+          "explanation": "Obtém a URL do `origin`, cria um diretório temporário e usa `trap` para removê-lo na saída, inclusive em erro. O arquivo `.nojekyll` impede o GitHub Pages de processar os arquivos da Unity com o Jekyll.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Commit órfão",
+          "lineRange": [
+            30,
+            36
+          ],
+          "explanation": "Inicializa um repositório novo dentro do temporário, na branch `gh-pages`, e faz um único commit com um autor genérico definido via `-c`, sem alterar a configuração global do Git. Como o repositório nasce vazio, o commit não tem histórico anterior.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Force push e confirmação",
+          "lineRange": [
+            38,
+            40
+          ],
+          "explanation": "`git push --force` substitui o conteúdo remoto de `gh-pages`. É intencional e restrito a essa branch, mas é destrutivo: qualquer commit feito manualmente nela é perdido, e a publicação fica visível ao público conforme a configuração do Pages.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "docs/contexto/plano-distribuicao.md": {
+      "overview": "Plano para entregar o projeto a outros pesquisadores sem dados de participantes e sem quebrar a comparabilidade com as coletas já feitas. Também registra decisões e o estado do build web em 2026-10-15; é um retrato datado, então confira o código antes de tratar um item como atual.",
+      "sections": [
+        {
+          "title": "Objetivo e bloqueadores",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "A regra central é não alterar fluxo, pontuação nem formato dos CSVs. Os bloqueadores são dados de participantes versionados em `Assets/Results/`, licenças de assets de terceiros, ausência de uma tag da versão usada na coleta e a visibilidade do repositório.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Limpeza sem mudar comportamento",
+          "lineRange": [
+            16,
+            23
+          ],
+          "explanation": "Separa o que é seguro fazer: organização de cenas, remoção de código comentado, métodos sem uso, verificação de assets e retirada do build web do repositório. Vários itens pedem confirmação na Unity antes de remover.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Mudanças que alteram comportamento",
+          "lineRange": [
+            25,
+            29
+          ],
+          "explanation": "Lista pasta de saída dos dados, parâmetros dos assistentes e a dependência externa. O item sobre gravar em `Application.dataPath` descreve o estado anterior ao `DataExport.cs` descrito na seção 5b.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Estrutura e README propostos",
+          "lineRange": [
+            31,
+            63
+          ],
+          "explanation": "Propõe um layout de pastas, regras de nomeação e o conteúdo de um README para quem for replicar o estudo, incluindo versão da Unity, ordem das cenas, descrição de cada CSV e créditos.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Distribuição web e decisões",
+          "lineRange": [
+            65,
+            96
+          ],
+          "explanation": "Descreve por que o WebGL original não entregava os dados e as decisões tomadas: GitHub Pages, download no navegador e armazenamento em IndexedDB. A implementação envolve `DataExport.cs`, um `.jslib`, `FlushToStorage` e o download no fim do PANAS. Atenção às limitações: fechar a aba antes do PANAS não baixa nada, e recarregar divide os dados em vários arquivos.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Ambiente, verificação e compressão",
+          "lineRange": [
+            98,
+            125
+          ],
+          "explanation": "Documenta o contorno local do `manifest.json` por causa do certificado de rede e a solução de compressão: manter Gzip com Decompression Fallback, porque o `.data` sem compressão passaria do limite de 100 MB do Pages. A lista de pendências inclui testar o build no navegador.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Peso do build e ordem sugerida",
+          "lineRange": [
+            127,
+            147
+          ],
+          "explanation": "Diagnóstico pausado do tamanho do repositório e do build, separando ações sem efeito perceptível das que mudariam o estímulo experimental. Reescrever o histórico é marcado como destrutivo e dependente de autorização. A ordem sugerida começa pelas decisões sobre dados e versão de referência.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "docs/contexto/pontos-de-atencao.md": {
+      "overview": "Registro de riscos e suspeitas de bug levantados por leitura estática em 2026-10-15, com status de cada item. Antes de mexer no código, é o documento a ler: a premissa é documentar e decidir, não corrigir por padrão, porque os dados já foram coletados.",
+      "sections": [
+        {
+          "title": "Status e premissa de trabalho",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "Define os três status (a verificar, confirmado, corrigido) e a premissa de que o código atual é a referência do que os participantes jogaram. Mudar cenas, pontuação ou CSVs pode tornar os dados incomparáveis.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Cena única e índice de nível",
+          "lineRange": [
+            15,
+            26
+          ],
+          "explanation": "Confirma que todos os níveis rodam em `LevelTraining`, diferenciados só pelo `LevelData`, e que isso deve ser documentado e não corrigido. O estouro de índice existe em `goToNextLevel()`, que não tem chamadores segundo o documento.",
+          "tourOrder": 12
+        },
+        {
+          "title": "LevelData e avanço de nível",
+          "lineRange": [
+            28,
+            36
+          ],
+          "explanation": "Fica a verificar se o getter `GameManager.LevelData`, que retorna `level1` e é usado pelo `MenuPanelUI`, pode mostrar dados de um nível diferente do jogado. A suspeita sobre os dois métodos de avanço foi descartada: o fluxo usa `UpToNextLevel()`.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Inconsistências de documentação",
+          "lineRange": [
+            38,
+            43
+          ],
+          "explanation": "Aponta README desatualizado sobre a versão da Unity e sobre os perfis: são 5 assistentes (dois `Good`, um `Neutral`, dois `Bad`), o que afeta o número de participantes por condição na análise.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Dados e privacidade",
+          "lineRange": [
+            45,
+            52
+          ],
+          "explanation": "Prioridade alta: arquivos com dados reais de participantes estão versionados apesar do `.gitignore`. O documento sugere confirmar a visibilidade do remoto, remover do índice e avaliar a reescrita de histórico, sempre com autorização. Não copie nem compartilhe esse conteúdo.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Estado do repositório",
+          "lineRange": [
+            54,
+            58
+          ],
+          "explanation": "Registra `.meta` modificados por provável reimportação, código comentado e logs em excesso, e a dependência Git `com.daltonlima.core`. A orientação é não misturar limpeza com correção de bug.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Bug de câmera no build web",
+          "lineRange": [
+            60,
+            68
+          ],
+          "explanation": "Problema em aberto: no WebGL a câmera da fase fica presa após a animação inicial, embora funcione no Editor. A ordem dos logs enfraquece a hipótese de referência nula; restam Cinemachine, a oscilação do dolly e a ordem com `await Task.Delay`.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Próximas verificações",
+          "lineRange": [
+            70,
+            74
+          ],
+          "explanation": "Três ações objetivas: confirmar a cena de jogo, rastrear os usos dos métodos de nível e resolver os dados de participantes no git.",
+          "tourOrder": 12
+        }
+      ]
+    }
+  }
+}

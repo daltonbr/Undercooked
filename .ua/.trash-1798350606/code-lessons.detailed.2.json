@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-27T05:49:01.527Z",
+  "files": {
+    "Assets/Scripts/Model/IPickable.cs": {
+      "overview": "Define o contrato de tudo o que o participante pode carregar. No passo de contratos de interação, é o par de `Interactable`: um descreve o que recebe itens, o outro o que é carregado. `Ingredient`, `Plate` e `CookingPot` o implementam.",
+      "sections": [
+        {
+          "title": "Contrato do item carregável",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "A interface exige `gameObject` (para reposicionar e reparentar o objeto na cena) e os ganchos `Pick()` e `Drop()`. Declarar `gameObject` como propriedade funciona sem código extra, porque todo `MonoBehaviour` já a possui. Cada implementação decide o que fazer com física e colisor ao ser pega ou solta.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "Assets/Scripts/Model/Ingredient.cs": {
+      "overview": "Representa um ingrediente na cozinha, com estados cru, processado e cozido. É ao mesmo tempo `Interactable` (pode ser destacado) e `IPickable` (pode ser carregado), e tira seus dados de um `IngredientData`.",
+      "sections": [
+        {
+          "title": "Componentes exigidos e dados",
+          "lineRange": [
+            1,
+            25
+          ],
+          "explanation": "`[RequireComponent]` garante `MeshFilter`, `Rigidbody` e `Collider` no mesmo GameObject. Tipo, cor, tempos, sprite e meshes vêm do asset `data`, exposto por propriedades somente leitura. `startingStatus` permite que um prefab já nasça processado.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Inicialização e estado inicial",
+          "lineRange": [
+            27,
+            53
+          ],
+          "explanation": "`Awake` chama `base.Awake()` (que prepara o highlight), guarda os componentes e chama `Setup()`. O `Rigidbody` fica kinematic e o colisor desligado: a física só age quando o item é solto no chão. `Status` sempre começa em `Raw`; apenas `Processed` é tratado como exceção em `startingStatus`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Pegar e soltar",
+          "lineRange": [
+            55,
+            66
+          ],
+          "explanation": "`Pick` congela o corpo e desliga o colisor. `Drop` remove o parent e reativa a física, para que o item caia no chão.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Transições de estado",
+          "lineRange": [
+            68,
+            87
+          ],
+          "explanation": "`ChangeToProcessed` e `ChangeToCooked` atualizam `Status` e trocam a mesh. Se não houver `cookedMesh`, o status muda, mas o visual não; quando há, o renderer é reativado. `SetMeshRendererEnabled` permite que a panela esconda o ingrediente dentro do líquido.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Contrato de Interactable",
+          "lineRange": [
+            89,
+            102
+          ],
+          "explanation": "Um ingrediente não recebe outros itens, então `TryToDropIntoSlot` sempre retorna `false`. `TryToPickUpFromSlot` devolve o próprio objeto, já kinematic.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "Assets/Scripts/Appliances/ChoppingBoard.cs": {
+      "overview": "Bancada de corte: transforma um ingrediente `Raw` em `Processed` com uma coroutine que pode ser pausada e retomada. Publica eventos estáticos de início e fim de corte, assinados por `PlayerController` e `AssistantController`.",
+      "sections": [
+        {
+          "title": "Campos, eventos e Awake",
+          "lineRange": [
+            1,
+            34
+          ],
+          "explanation": "O progresso fica em `_currentProcessTime` e `_finalProcessTime`, fora da coroutine, e por isso sobrevive a uma interrupção. `OnChoppingStart` e `OnChoppingStop` são `static`. O `Assert` sobre `slider` está repetido e nada verifica `knife`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Início e retomada do corte",
+          "lineRange": [
+            37,
+            85
+          ],
+          "explanation": "Há duas sobrecargas com o mesmo corpo: `Interact()` é a usada pelo assistente em `PathForActions`, e `Interact(PlayerController)` pelo participante. Sem coroutine anterior, o progresso é zerado; com o corte pausado, ele apenas é retomado. Nenhuma chama a base, então `LastPlayerControllerInteracting` não é atribuído aqui e os eventos levam `null` nesta classe.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Pausa ao perder o destaque",
+          "lineRange": [
+            87,
+            104
+          ],
+          "explanation": "`ToggleHighlightOff` (quando o participante se afasta) para a coroutine e dispara `OnChoppingStop`, mesmo que nada estivesse sendo cortado. `_chopCoroutine` não é anulado de propósito aparente: ele marca um corte pendente, a retomar.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Coroutine de corte",
+          "lineRange": [
+            106,
+            122
+          ],
+          "explanation": "Avança o tempo com `Time.deltaTime` a cada frame e atualiza o slider. Ao terminar, chama `ChangeToProcessed()`, esconde a barra, limpa o estado e avisa que o corte parou.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Colocar e retirar ingrediente",
+          "lineRange": [
+            124,
+            161
+          ],
+          "explanation": "Só aceita `Ingredient` e apenas se a tábua estiver livre; o item é posicionado no `Slot` e a faca é escondida. A retirada é bloqueada enquanto `_chopCoroutine` existir, mesmo com o corte pausado. Ou seja, o ingrediente fica preso até o fim do processamento.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "Assets/Scripts/Appliances/CookingPot.cs": {
+      "overview": "Panela que cozinha até dois ingredientes processados do mesmo tipo base e transfere a sopa para um prato. É `Interactable` e também `IPickable`. Controla temporizadores, líquido, ícones e efeitos; a lógica de queima existe, mas está desativada no código atual.",
+      "sections": [
+        {
+          "title": "Configuração, flags e estado",
+          "lineRange": [
+            1,
+            75
+          ],
+          "explanation": "`baseIngredientType` restringe o que cada panela aceita. Os campos serializados cobrem UI, líquido e efeitos, e as flags (`_onHob`, `_isCooking`, `_inBurnProcess`) descrevem a máquina de estados. `MaxNumberIngredients` é 2; os comentários sobre sopa mista vêm da regra de só entregar sopas de um único ingrediente.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Inicialização e eventos de fase",
+          "lineRange": [
+            77,
+            112
+          ],
+          "explanation": "`Awake` guarda os componentes e deixa a panela kinematic, sem colisor e com o `CanvasGroup` invisível. `OnEnable`/`OnDisable` assinam e removem os eventos estáticos do `GameManager`, o que evita assinaturas sobrevivendo à troca de cena.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Receber e entregar itens",
+          "lineRange": [
+            114,
+            197
+          ],
+          "explanation": "Aceita apenas ingredientes `Processed` do tipo base. Com um `Plate`, a transferência vai nos dois sentidos: sopa do prato para a panela vazia, ou da panela pronta para um prato limpo; o retorno `false`/`null` mantém o objeto na mão do jogador. `TutorialManager.isCooking` é incrementado antes de `TryDrop`, portanto conta mesmo quando a panela já está cheia.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Recarregar e esvaziar panela",
+          "lineRange": [
+            199,
+            241
+          ],
+          "explanation": "`TryAddIngredients` devolve uma sopa válida à panela e a marca como já pronta. `EmptyPan` é o reset completo: para as coroutines, limpa a lista, zera tempos e flags, baixa o líquido e desliga os efeitos.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Entrar e sair do fogão",
+          "lineRange": [
+            243,
+            297
+          ],
+          "explanation": "`DroppedIntoHob` inicia ou retoma o cozimento, a menos que a panela esteja vazia, queimada ou já pronta. `RemovedFromHob` para a coroutine em curso. Como `_currentCookTime` é um campo da classe, o progresso é preservado. A chamada de `Burn()` após o ponto está comentada.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Coroutine de cozimento",
+          "lineRange": [
+            299,
+            322
+          ],
+          "explanation": "Enche o slider até `_totalCookTime`, que soma o `cookTime` de cada ingrediente. Só com os dois ingredientes o cozimento vira sucesso; com um só, ele termina parcial e espera o segundo.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Queima e alertas visuais",
+          "lineRange": [
+            324,
+            424
+          ],
+          "explanation": "`Burn` segue uma linha do tempo com marca verde, pulsos com bip cada vez mais rápidos, escurecimento do líquido e, por fim, `IsBurned`. Todas as chamadas `StartCoroutine(Burn())` estão comentadas, então esse caminho não é executado: a comida não queima. `AnimateGreenCheck` e `PulseAndBeep` usam Lean Transition.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Sucesso, física e inserção",
+          "lineRange": [
+            426,
+            489
+          ],
+          "explanation": "`TriggerSuccessfulCook` marca `IsCookFinished`, avisa o tutorial e toca o som de pronto. `TryDrop` guarda o ingrediente, soma o tempo, esconde sua mesh e inicia o cozimento se a panela estiver no fogão e parada.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Líquido, ícones e fade",
+          "lineRange": [
+            491,
+            532
+          ],
+          "explanation": "O nível sobe 0.12 por ingrediente e a cor vem do último adicionado; a cor é escrita direto no `liquidMaterial` referenciado, sem instanciar uma cópia aqui. `UpdateIngredientsUI` mostra sprites ou o ícone de mais. Os handlers de fase fazem o fade do `CanvasGroup`.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "Assets/Scripts/Appliances/Plate.cs": {
+      "overview": "Prato que recebe a sopa pronta e a leva até a entrega; também guarda o estado limpo ou sujo usado pela pia. É `Interactable` e `IPickable`, e concentra a validação de sopa em `CheckSoupIngredients`.",
+      "sections": [
+        {
+          "title": "Campos e validação no Editor",
+          "lineRange": [
+            1,
+            48
+          ],
+          "explanation": "Materiais de limpo/sujo, slots de ícone e o objeto `soup` vêm do Inspector. `MaxNumberIngredients` (3) só define a capacidade inicial da lista; a regra de sopa exige 2. Os `Assert` rodam apenas no Editor.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Estado inicial do prato",
+          "lineRange": [
+            50,
+            70
+          ],
+          "explanation": "Deixa a física desligada, obtém o material da sopa (uma instância, por usar `.material`), aplica o visual limpo ou sujo e esconde a sopa.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Adicionar e remover conteúdo",
+          "lineRange": [
+            72,
+            114
+          ],
+          "explanation": "`AddIngredients` só funciona com o prato vazio: copia a lista com `AddRange`, reparenta os objetos, atualiza os ícones e mostra o líquido se for sopa válida. Ele não verifica `IsClean`, ficando isso a cargo de quem chama. `RemoveAllIngredients` esvazia o prato sem destruir os ingredientes.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Regra de sopa válida",
+          "lineRange": [
+            116,
+            156
+          ],
+          "explanation": "Exige exatamente dois ingredientes iguais, sendo cebola, tomate ou cogumelo. O comentário XML ainda fala em três, resquício de uma regra anterior. Por ser `static`, também é usada pela panela.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Limpo, sujo e física",
+          "lineRange": [
+            158,
+            184
+          ],
+          "explanation": "`SetClean` e `SetDirty` trocam o material e a flag, com `[ContextMenu]` para testar no Editor. `Pick` e `Drop` seguem o mesmo padrão dos demais itens carregáveis.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Transferências entre recipientes",
+          "lineRange": [
+            186,
+            245
+          ],
+          "explanation": "Recebe sopa de uma panela pronta ou de outro prato, retornando `false` para o jogador continuar segurando o objeto. O ramo da panela chama `EmptyPan()` sem conferir se `AddIngredients` teve sucesso. Em `TryToPickUpFromSlot`, o prato da mão recebe o conteúdo, mas `this` não chama `RemoveAllIngredients`, e as duas listas passam a referenciar os mesmos objetos.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "Assets/Scripts/Appliances/Sink.cs": {
+      "overview": "Pia que fecha o ciclo dos pratos: recebe pratos sujos e vazios, lava um de cada vez e os empilha limpos. O corte de contato pausa a lavagem, e eventos estáticos informam início e parada.",
+      "sections": [
+        {
+          "title": "Pilhas, tempo e eventos",
+          "lineRange": [
+            1,
+            42
+          ],
+          "explanation": "Duas `Stack<Plate>` separam sujos e limpos. A lavagem dura `CleaningTime` (3 s) por prato. `OnCleanStart` e `OnCleanStop` são assinados pelo jogador e pelo assistente.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Depositar sujos, retirar limpos",
+          "lineRange": [
+            44,
+            78
+          ],
+          "explanation": "Só aceita prato vazio e sujo. A recursão desempilha fisicamente pratos carregados um dentro do outro e os coloca em `_dirtyPlates`; os dois primeiros ficam em slots próprios e os demais dividem o terceiro. Pratos limpos só saem com as mãos vazias.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Interação de lavagem",
+          "lineRange": [
+            80,
+            97
+          ],
+          "explanation": "Chama `base.Interact`, registrando quem interage. Na primeira vez zera o progresso; depois, para e reinicia a coroutine, o que retoma de onde parou e evita duas coroutines em paralelo.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Coroutine de limpeza em cadeia",
+          "lineRange": [
+            99,
+            133
+          ],
+          "explanation": "Ao completar o tempo, tira o prato do topo dos sujos, chama `SetClean()` e o posiciona sobre a pilha de limpos. Se ainda houver sujos, inicia a próxima lavagem automaticamente; senão, encerra e esconde o slider.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Pausa e controle da coroutine",
+          "lineRange": [
+            135,
+            153
+          ],
+          "explanation": "`ToggleHighlightOff` interrompe a lavagem quando o jogador se afasta. `StopCleanCoroutine` não anula `_cleanCoroutine` nem zera o tempo, o que permite retomar.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "Assets/Scripts/Managers/OrderManager.cs": {
+      "overview": "Gera pedidos a partir do `LevelData`, controla o limite de pedidos simultâneos, confere os pratos entregues e calcula a gorjeta. Publica eventos estáticos de pedido criado, expirado e entregue.",
+      "sections": [
+        {
+          "title": "Configuração, coleções e pool",
+          "lineRange": [
+            1,
+            41
+          ],
+          "explanation": "Intervalo, tempo extra e máximo de pedidos são ajustáveis no Inspector. `_orders` guarda os pedidos ativos e `_poolOrders` os entregues, reutilizados antes de instanciar um novo.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Ciclo do gerador",
+          "lineRange": [
+            43,
+            83
+          ],
+          "explanation": "`Init` é chamado pelo `GameManager` e inicia a coroutine que tenta criar um pedido a cada intervalo. `StopAndClear` para o gerador e limpa a lista, sem desassinar os eventos dos pedidos ativos. `ResumeIfPaused` usa `??=`, então só recriaria a coroutine se o campo tivesse sido anulado.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Criação de pedidos",
+          "lineRange": [
+            85,
+            110
+          ],
+          "explanation": "Cada pedido ganha tempo adicional proporcional à quantidade já ativa. `TrySpawnFirstOrder`, chamado pelo `TutorialManager`, usa sempre a primeira receita da fase e não passa pelo pool nem pelo limite.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Assinaturas e devolução ao pool",
+          "lineRange": [
+            112,
+            141
+          ],
+          "explanation": "Os handlers são `static` e apenas a expiração é repassada em `OnOrderExpired`. `DeactivateSendBackToPool` marca o pedido como entregue, desassina, remove da lista e o enfileira para reuso.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Escolha das receitas",
+          "lineRange": [
+            143,
+            153
+          ],
+          "explanation": "`Instantiate` cria uma cópia do `OrderData` para cada pedido, preservando o asset original.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Conferência do prato entregue",
+          "lineRange": [
+            155,
+            183
+          ],
+          "explanation": "Percorre os pendentes por ordem de chegada e exige mesma quantidade e nenhum tipo fora da receita. `Except` opera como conjunto, sem contar repetições: prato cebola+cebola casaria com receita cebola+tomate. No primeiro acerto calcula a gorjeta, dispara `OnOrderDelivered` e reagrupa o HUD.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Cálculo da gorjeta",
+          "lineRange": [
+            185,
+            191
+          ],
+          "explanation": "A fração de tempo restante define 6, 4, 2 ou 0, com cortes em 75%, 50% e 25%.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "Assets/Scripts/Appliances/DeliverCountertop.cs": {
+      "overview": "Balcão de entrega: recebe pratos e avisa o restante do jogo por eventos estáticos, sem conhecer pedidos nem pontuação. O `GameManager` assina a entrega e a repassa ao `OrderManager`.",
+      "sections": [
+        {
+          "title": "Eventos e referências",
+          "lineRange": [
+            1,
+            27
+          ],
+          "explanation": "`OnPlateDropped` leva o prato entregue; `OnPlateMissing` sinaliza tentativa de entregar sem prato. As referências de partículas e áudio são verificadas no Editor.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Recebimento do prato",
+          "lineRange": [
+            29,
+            50
+          ],
+          "explanation": "Para um `Plate`, dispara o evento, toca o feedback e move o objeto para longe da câmera em vez de destruí-lo. Um `Ingredient` solto é recusado e gera `OnPlateMissing`. Nada pode ser retirado do balcão.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Feedback positivo",
+          "lineRange": [
+            52,
+            58
+          ],
+          "explanation": "Marca `TutorialManager.wasDeliver`, toca as estrelas e o som. Acontece para qualquer prato, antes de se saber aqui se ele corresponde a um pedido.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "Assets/Scripts/Model/Order.cs": {
+      "overview": "Modela um pedido ativo: receita, contagem regressiva e eventos de alerta, expiração e entrega. É um `MonoBehaviour` criado e reaproveitado pelo `OrderManager`.",
+      "sections": [
+        {
+          "title": "Estado e eventos",
+          "lineRange": [
+            1,
+            36
+          ],
+          "explanation": "Guarda o `OrderData`, os tempos e a flag de entrega. `AlertLimitTime` (10 s) e `BaseInitialTime` (60 s) são constantes. Os quatro eventos são de instância, um conjunto por pedido.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Preparação do pedido",
+          "lineRange": [
+            38,
+            52
+          ],
+          "explanation": "`Setup` registra a chegada e inicia a contagem. Como `InitialRemainingTime` já começa em 60 e usa `+=`, o primeiro uso dá 120 s mais o extra; num pedido reaproveitado do pool, o valor continua acumulando.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Controle da coroutine",
+          "lineRange": [
+            54,
+            81
+          ],
+          "explanation": "`StopCoroutine(CountdownCoroutine())` recebe um enumerador novo, portanto não para a contagem em andamento (`_countdownCoroutine` é o que a referenciaria). Assim, um pedido entregue e reutilizado pode ter contagens concorrentes. `StopCountdown`, `ResumeCountdown` e `ResetCountdown` devem ser lidos com isso em mente; alterar mudaria o comportamento usado nas coletas.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Contagem regressiva",
+          "lineRange": [
+            83,
+            103
+          ],
+          "explanation": "Decrementa até o limite de alerta, dispara `OnAlertTime`, segue até zero e dispara `OnExpired`. Depois reinicia o pedido com 60 s: ele não some ao expirar.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Marcar como entregue",
+          "lineRange": [
+            105,
+            114
+          ],
+          "explanation": "Registra o tempo restante, marca `IsDelivered` e notifica via `OnDelivered`.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "Assets/Scripts/UI/OrdersPanelUI.cs": {
+      "overview": "Mostra no HUD os pedidos pendentes. Cria um `OrderUI` a cada `OnOrderSpawned`, reaproveita-os em pool e os reorganiza após uma entrega.",
+      "sections": [
+        {
+          "title": "Pool e assinatura de eventos",
+          "lineRange": [
+            1,
+            37
+          ],
+          "explanation": "Mantém a lista de painéis visíveis e uma fila para reuso. A assinatura em `OnEnable` é removida em `OnDisable`, como se espera de um evento estático.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Posicionar novo pedido",
+          "lineRange": [
+            39,
+            64
+          ],
+          "explanation": "Calcula o fim do painel não entregue mais à direita (posição mais largura) e faz o novo deslizar até lá.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Reagrupar após entrega",
+          "lineRange": [
+            66,
+            87
+          ],
+          "explanation": "Chamado diretamente pelo `OrderManager`. Devolve ao pool os painéis entregues (ajustando `i` após `RemoveAt`) e desliza os restantes para a esquerda.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "Assets/Scripts/AssistentModel.cs": {
+      "overview": "`ScriptableObject` que define um perfil de assistente: apelido, personalidade, velocidade, probabilidade de dormir e jogos disponíveis. É onde a variável independente do experimento vira dados.",
+      "sections": [
+        {
+          "title": "Asset e parâmetros do perfil",
+          "lineRange": [
+            1,
+            23
+          ],
+          "explanation": "`[CreateAssetMenu]` permite criar um asset por assistente no Editor. `probalityToSleep` (grafia do código) é uma fração de 0 a 1. O campo `_gamesAvailable` não é usado nesta classe, pois as vidas vêm do `LifeManager`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Vidas e serialização do perfil",
+          "lineRange": [
+            25,
+            43
+          ],
+          "explanation": "`getGameAvailable` e `reduceOneGame` delegam ao `MainDatabase.LifeManager`, indexado por `AssistentIndex`. `getMyData` monta um texto separado por `;` com apelido, velocidade, percentual de sono e personalidade, formato ligado ao registro em CSV.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Sorteio de ajudar ou dormir",
+          "lineRange": [
+            45,
+            62
+          ],
+          "explanation": "Sorteia um inteiro de 0 a 99 e ajuda se ele for maior ou igual a `RoundToInt(p * 100)`, o que faz o assistente dormir exatamente com probabilidade `p`. O comentário registra a correção de um erro de um ponto percentual e o motivo do arredondamento.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Reação facial por persona",
+          "lineRange": [
+            64,
+            88
+          ],
+          "explanation": "Mapeia `Good` para `Happy`, `Neutral` para `Confused` e `Bad` (e o default) para `Angry`. `RequestController` usa o resultado ao responder a um pedido.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "Assets/Scripts/Model/PersonalityType.cs": {
+      "overview": "Enum com as três condições do assistente. É o tipo de `AssistentModel.personality`.",
+      "sections": [
+        {
+          "title": "Os três perfis",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "`Good` (facilitador), `Neutral` e `Bad` (sabotador) correspondem aos perfis descritos na visão geral do projeto. Como enums são serializados pelo Unity como inteiros, mudar a ordem alteraria a personalidade dos assets já configurados.",
+          "tourOrder": 8
+        }
+      ]
+    }
+  }
+}

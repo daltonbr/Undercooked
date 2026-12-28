@@ -50,6 +50,6 @@
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
     "com.unity.modules.xr": "1.0.0",
-    "com.unity.pipeline": "0.8.0-exp.1"
+    "com.unity.pipeline": "file:C:/Users/CabeloFr/UnityLocalPackages/com.unity.pipeline-0.8.0-exp.1.tgz"
   }
 }

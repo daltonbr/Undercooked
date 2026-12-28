@@ -1,0 +1,574 @@
+{
+  "nodes": [
+    {
+      "id": "file:.vsconfig",
+      "type": "file",
+      "name": ".vsconfig",
+      "filePath": ".vsconfig",
+      "summary": "Declara o workload de desenvolvimento de jogos (ManagedGame) exigido pelo Visual Studio para abrir o projeto.",
+      "tags": [
+        "configuração",
+        "visual-studio",
+        "ferramentas"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/2D Atlas Speechbubbles Alphabet Numbers/Assets/Scenes/Example_Demo_SceneSettings.lighting",
+      "type": "file",
+      "name": "Example_Demo_SceneSettings.lighting",
+      "filePath": "Assets/2D Atlas Speechbubbles Alphabet Numbers/Assets/Scenes/Example_Demo_SceneSettings.lighting",
+      "summary": "LightingSettings da cena de demonstração do atlas de balões de fala, sem lightmaps baked nem realtime.",
+      "tags": [
+        "iluminação",
+        "unity-asset",
+        "demo"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Art/Animations/BodyExceptHandsAvatarMask.mask",
+      "type": "file",
+      "name": "BodyExceptHandsAvatarMask.mask",
+      "filePath": "Assets/Art/Animations/BodyExceptHandsAvatarMask.mask",
+      "summary": "AvatarMask que aplica animações ao corpo do personagem, separado da máscara das mãos.",
+      "tags": [
+        "animação",
+        "avatar-mask",
+        "unity-asset"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Art/Animations/HandsAvatarMask.mask",
+      "type": "file",
+      "name": "HandsAvatarMask.mask",
+      "filePath": "Assets/Art/Animations/HandsAvatarMask.mask",
+      "summary": "AvatarMask que restringe a animação às mãos, permitindo sobrepor ações como carregar ou cortar.",
+      "tags": [
+        "animação",
+        "avatar-mask",
+        "unity-asset"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:Assets/Art/Fonts/Boogaloo/OFL.txt",
+      "type": "document",
+      "name": "OFL.txt",
+      "filePath": "Assets/Art/Fonts/Boogaloo/OFL.txt",
+      "summary": "Licença SIL Open Font License 1.1 da fonte Boogaloo.",
+      "tags": [
+        "licença",
+        "fonte",
+        "documentação"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:Assets/Fonts/Roboto/LICENSE.txt",
+      "type": "document",
+      "name": "LICENSE.txt",
+      "filePath": "Assets/Fonts/Roboto/LICENSE.txt",
+      "summary": "Licença Apache 2.0 da fonte Roboto.",
+      "tags": [
+        "licença",
+        "fonte",
+        "documentação"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/LookAndRotate.cs",
+      "type": "file",
+      "name": "LookAndRotate.cs",
+      "filePath": "Assets/Scripts/LookAndRotate.cs",
+      "summary": "Script que mantém o objeto olhando para um alvo enquanto se desloca lateralmente, produzindo uma órbita; também restaura Time.timeScale para 1.",
+      "tags": [
+        "componente",
+        "câmera",
+        "movimento"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/LookAndRotate.cs:LookAndRotate",
+      "type": "class",
+      "name": "LookAndRotate",
+      "filePath": "Assets/Scripts/LookAndRotate.cs",
+      "lineRange": [
+        7,
+        22
+      ],
+      "summary": "MonoBehaviour que orbita um alvo usando LookAt e Translate em FixedUpdate.",
+      "tags": [
+        "componente",
+        "movimento",
+        "unity"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/UI/FollowTarget.cs",
+      "type": "file",
+      "name": "FollowTarget.cs",
+      "filePath": "Assets/Scripts/UI/FollowTarget.cs",
+      "summary": "Faz elementos de UI em modo Overlay seguirem um alvo no espaço do mundo.",
+      "tags": [
+        "ui",
+        "componente",
+        "world-to-screen"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/UI/FollowTarget.cs:FollowTarget",
+      "type": "class",
+      "name": "FollowTarget",
+      "filePath": "Assets/Scripts/UI/FollowTarget.cs",
+      "lineRange": [
+        9,
+        35
+      ],
+      "summary": "MonoBehaviour que projeta a posição do alvo, com offset, para a tela em LateUpdate.",
+      "tags": [
+        "ui",
+        "componente",
+        "unity"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/UI/VersionInfo.cs",
+      "type": "file",
+      "name": "VersionInfo.cs",
+      "filePath": "Assets/Scripts/UI/VersionInfo.cs",
+      "summary": "Exibe na UI a versão do build obtida de Application.version.",
+      "tags": [
+        "ui",
+        "versionamento",
+        "componente"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/UI/VersionInfo.cs:VersionInfo",
+      "type": "class",
+      "name": "VersionInfo",
+      "filePath": "Assets/Scripts/UI/VersionInfo.cs",
+      "lineRange": [
+        7,
+        18
+      ],
+      "summary": "MonoBehaviour que escreve a versão da aplicação num TextMeshProUGUI ao iniciar.",
+      "tags": [
+        "ui",
+        "componente",
+        "unity"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Undercooked.asmdef",
+      "type": "file",
+      "name": "Undercooked.asmdef",
+      "filePath": "Assets/Scripts/Undercooked.asmdef",
+      "summary": "Assembly definition do código de jogo Undercooked, com namespace raiz e referências a pacotes por GUID.",
+      "tags": [
+        "configuração",
+        "assembly",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Utils/MoveDollyTarget.cs",
+      "type": "file",
+      "name": "MoveDollyTarget.cs",
+      "filePath": "Assets/Scripts/Utils/MoveDollyTarget.cs",
+      "summary": "Oscila horizontalmente o alvo do dolly da câmera com LeanTransition.",
+      "tags": [
+        "utilitário",
+        "câmera",
+        "animação"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Utils/MoveDollyTarget.cs:MoveDollyTarget",
+      "type": "class",
+      "name": "MoveDollyTarget",
+      "filePath": "Assets/Scripts/Utils/MoveDollyTarget.cs",
+      "lineRange": [
+        7,
+        43
+      ],
+      "summary": "Componente que alterna o alvo entre +deltaX e -deltaX enquanto estiver habilitado.",
+      "tags": [
+        "câmera",
+        "componente",
+        "async"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Utils/MoveDollyTarget.cs:StartLerp",
+      "type": "function",
+      "name": "StartLerp",
+      "filePath": "Assets/Scripts/Utils/MoveDollyTarget.cs",
+      "lineRange": [
+        30,
+        41
+      ],
+      "summary": "Loop async void que encadeia as transições de ida e volta e aguarda o ciclo com Awaitable.",
+      "tags": [
+        "async",
+        "animação",
+        "transição"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Usa o Awaitable do Unity 6 em vez de Task.Delay."
+    },
+    {
+      "id": "file:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs",
+      "type": "file",
+      "name": "PlayAudioFromAnimationEvent.cs",
+      "filePath": "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs",
+      "summary": "Toca um clipe de áudio aleatório quando acionado por um animation event.",
+      "tags": [
+        "áudio",
+        "animation-event",
+        "utilitário"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs:PlayAudioFromAnimationEvent",
+      "type": "class",
+      "name": "PlayAudioFromAnimationEvent",
+      "filePath": "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs",
+      "lineRange": [
+        7,
+        27
+      ],
+      "summary": "Componente que guarda uma lista de AudioClips e os reproduz sob demanda.",
+      "tags": [
+        "áudio",
+        "componente",
+        "unity"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs:PlayAudioHit",
+      "type": "function",
+      "name": "PlayAudioHit",
+      "filePath": "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs",
+      "lineRange": [
+        22,
+        26
+      ],
+      "summary": "Método público chamado pela animação que sorteia e toca um clipe.",
+      "tags": [
+        "áudio",
+        "animation-event",
+        "aleatoriedade"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs",
+      "lineRange": [
+        11,
+        20
+      ],
+      "summary": "Valida no editor que a lista de clipes e cada clipe estão atribuídos.",
+      "tags": [
+        "validação",
+        "inicialização",
+        "unity"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Settings/New Lighting Settings.lighting",
+      "type": "file",
+      "name": "New Lighting Settings.lighting",
+      "filePath": "Assets/Settings/New Lighting Settings.lighting",
+      "summary": "LightingSettings do projeto com lightmaps baked habilitados e resolução 60.",
+      "tags": [
+        "iluminação",
+        "unity-asset",
+        "configuração"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Settings/Undercooked.inputactions",
+      "type": "file",
+      "name": "Undercooked.inputactions",
+      "filePath": "Assets/Settings/Undercooked.inputactions",
+      "summary": "Mapa do Unity Input System com PlayerControls (mover, pegar, interagir, diálogo, pausa) e ações de UI.",
+      "tags": [
+        "input-system",
+        "controles",
+        "configuração"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:Assets/Shaders/Flames.shadergraph",
+      "type": "file",
+      "name": "Flames.shadergraph",
+      "filePath": "Assets/Shaders/Flames.shadergraph",
+      "summary": "Shader Graph de chamas com ruído Voronoi e gradient noise para distorção e dissolução, mais realce por Fresnel.",
+      "tags": [
+        "shader-graph",
+        "vfx",
+        "chamas"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:Assets/Shaders/Highlight.shadergraph",
+      "type": "file",
+      "name": "Highlight.shadergraph",
+      "filePath": "Assets/Shaders/Highlight.shadergraph",
+      "summary": "Shader Graph de superfície com textura e realce de borda (rim/Fresnel) ligado por um Branch, usado para destacar objetos.",
+      "tags": [
+        "shader-graph",
+        "highlight",
+        "fresnel"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:Assets/Shaders/HighlightFlame.shadergraph",
+      "type": "file",
+      "name": "HighlightFlame.shadergraph",
+      "filePath": "Assets/Shaders/HighlightFlame.shadergraph",
+      "summary": "Shader Graph que combina o realce por Fresnel com oscilação senoidal no tempo para elementos de chama.",
+      "tags": [
+        "shader-graph",
+        "highlight",
+        "vfx"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:Assets/Shaders/ScrollingTexture.shadergraph",
+      "type": "file",
+      "name": "ScrollingTexture.shadergraph",
+      "filePath": "Assets/Shaders/ScrollingTexture.shadergraph",
+      "summary": "Shader Graph que rola uma textura ao longo do tempo com velocidade configurável.",
+      "tags": [
+        "shader-graph",
+        "textura",
+        "animação"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:Assets/Shaders/SwingFlames.shadergraph",
+      "type": "file",
+      "name": "SwingFlames.shadergraph",
+      "filePath": "Assets/Shaders/SwingFlames.shadergraph",
+      "summary": "Shader Graph de chamas com balanço de vértices simulando vento, além de ruído, distorção e realce.",
+      "tags": [
+        "shader-graph",
+        "vfx",
+        "vento"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "document:License.txt",
+      "type": "document",
+      "name": "License.txt",
+      "filePath": "License.txt",
+      "summary": "Licença MIT do projeto, copyright de Dalton Lima (2020), autor da base Undercooked.",
+      "tags": [
+        "licença",
+        "mit",
+        "documentação"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:Packages/manifest.json",
+      "type": "config",
+      "name": "manifest.json",
+      "filePath": "Packages/manifest.json",
+      "summary": "Dependências do Unity Package Manager: URP, Input System, Cinemachine, AI Navigation, pacote core do daltonbr e um pacote local com caminho absoluto.",
+      "tags": [
+        "configuração",
+        "dependências",
+        "upm"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:Packages/packages-lock.json",
+      "type": "config",
+      "name": "packages-lock.json",
+      "filePath": "Packages/packages-lock.json",
+      "summary": "Lock file gerado pelo Unity Package Manager que fixa as versões resolvidas das dependências.",
+      "tags": [
+        "lock-file",
+        "dependências",
+        "upm"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:ProjectSettings/Packages/com.unity.probuilder/Settings.json",
+      "type": "config",
+      "name": "Settings.json",
+      "filePath": "ProjectSettings/Packages/com.unity.probuilder/Settings.json",
+      "summary": "Preferências do editor ProBuilder (log, versão e opções de modelagem).",
+      "tags": [
+        "configuração",
+        "probuilder",
+        "editor"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Apresenta o Let’s Cook como protocolo de indução emocional controlada, com mecânicas e os três perfis do assistente, e o predecessor técnico Undercooked. Ainda cita Unity 2021 LTS.",
+      "tags": [
+        "documentação",
+        "visão-geral",
+        "protocolo-experimental"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/publish-web.sh",
+      "type": "file",
+      "name": "publish-web.sh",
+      "filePath": "scripts/publish-web.sh",
+      "summary": "Publica o build WebGL de dist/web na branch gh-pages, recriada como commit órfão com force push.",
+      "tags": [
+        "deploy",
+        "webgl",
+        "github-pages",
+        "script"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:Assets/Scripts/Undercooked.asmdef",
+      "target": "file:Assets/Scripts/LookAndRotate.cs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:Assets/Scripts/Undercooked.asmdef",
+      "target": "file:Assets/Scripts/UI/FollowTarget.cs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:Assets/Scripts/Undercooked.asmdef",
+      "target": "file:Assets/Scripts/UI/VersionInfo.cs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:Assets/Scripts/Undercooked.asmdef",
+      "target": "file:Assets/Scripts/Utils/MoveDollyTarget.cs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:Assets/Scripts/Undercooked.asmdef",
+      "target": "file:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:Packages/packages-lock.json",
+      "target": "config:Packages/manifest.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:License.txt",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "class:Assets/Scripts/Utils/MoveDollyTarget.cs:MoveDollyTarget",
+      "target": "function:Assets/Scripts/Utils/MoveDollyTarget.cs:StartLerp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs:PlayAudioFromAnimationEvent",
+      "target": "function:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs:PlayAudioHit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "class:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs:PlayAudioFromAnimationEvent",
+      "target": "function:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/LookAndRotate.cs",
+      "target": "class:Assets/Scripts/LookAndRotate.cs:LookAndRotate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/FollowTarget.cs",
+      "target": "class:Assets/Scripts/UI/FollowTarget.cs:FollowTarget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/VersionInfo.cs",
+      "target": "class:Assets/Scripts/UI/VersionInfo.cs:VersionInfo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Utils/MoveDollyTarget.cs",
+      "target": "class:Assets/Scripts/Utils/MoveDollyTarget.cs:MoveDollyTarget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs",
+      "target": "class:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs:PlayAudioFromAnimationEvent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

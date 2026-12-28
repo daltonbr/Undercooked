@@ -1,0 +1,356 @@
+{
+ "nodes": [
+  {
+   "id": "document:docs/contexto/README.md",
+   "summary": "Índice da pasta de contexto: descreve cada nota técnica e define regras de edição, como não incluir dados de participantes.",
+   "tags": [
+    "documentation",
+    "overview",
+    "entry-point",
+    "privacy"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "document:docs/contexto/contexto.md",
+   "summary": "Visão geral do Let's Cook: experimento de indução emocional, perfis dos assistentes e seus parâmetros, arquitetura de scripts, fluxo de cenas, coleta de dados e versões.",
+   "tags": [
+    "documentation",
+    "architecture",
+    "experiment-design",
+    "overview"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "document:docs/contexto/dead-code.md",
+   "summary": "Levantamento estático de candidatos a código morto, com nível de certeza e evidência por método e script, além de itens que não devem ser tratados como mortos.",
+   "tags": [
+    "documentation",
+    "dead-code",
+    "maintenance",
+    "refactoring"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "document:docs/contexto/plano-distribuicao.md",
+   "summary": "Plano para distribuir o projeto a outros pesquisadores sem alterar o protocolo: bloqueadores (dados versionados, licenças), limpeza, build WebGL, exportação dos CSVs no navegador e pendências.",
+   "tags": [
+    "documentation",
+    "distribution",
+    "deployment",
+    "webgl",
+    "research-protocol"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "document:docs/contexto/pontos-de-atencao.md",
+   "summary": "Registro de bugs suspeitos, inconsistências e riscos de privacidade com status de verificação, sob a premissa de não alterar o comportamento do experimento já aplicado.",
+   "tags": [
+    "documentation",
+    "known-issues",
+    "privacy",
+    "maintenance"
+   ],
+   "complexity": "moderate"
+  }
+ ],
+ "edges": [
+  {
+   "source": "document:docs/contexto/contexto.md",
+   "target": "file:Assets/Scripts/Managers/GameManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/contexto.md",
+   "target": "file:Assets/Scripts/Managers/LevelManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/contexto.md",
+   "target": "file:Assets/Scripts/Requests/PathForActions.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/contexto.md",
+   "target": "file:Assets/Scripts/Requests/FollowAssistent.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/contexto.md",
+   "target": "file:Assets/Scripts/Requests/RequestController.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/contexto.md",
+   "target": "file:Assets/Scripts/AssistentModel.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/contexto.md",
+   "target": "file:Assets/Scripts/Data/MainDatabase.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/contexto.md",
+   "target": "file:Assets/Scripts/DatabaseToCsv.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/contexto.md",
+   "target": "file:Assets/Scripts/FileManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/contexto.md",
+   "target": "file:Assets/Scripts/LogToFile.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/Scripts/Managers/LevelManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/Scripts/FileManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/Scripts/DatabaseToCsv.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/Scripts/Managers/GameManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/Scripts/Managers/SoftGameManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/Scripts/Player/SamHandler.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/Scripts/LogToFile.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/Scripts/DialogueSystem.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/Scripts/LookAndRotate.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/Scripts/Utils/MoveDollyTarget.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/Scripts/Utils/PlayAudioFromAnimationEvent.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/Scripts/UI/VersionInfo.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/EmojiGridHandler.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "file:Assets/LastScoreController.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/plano-distribuicao.md",
+   "target": "file:Assets/Scripts/DataExport.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/plano-distribuicao.md",
+   "target": "file:Assets/Scripts/FileManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/plano-distribuicao.md",
+   "target": "file:Assets/Scripts/DatabaseToCsv.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/plano-distribuicao.md",
+   "target": "file:Assets/Scripts/Managers/PanasUI.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/plano-distribuicao.md",
+   "target": "file:Assets/Scripts/Managers/LevelManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/pontos-de-atencao.md",
+   "target": "file:Assets/Scripts/Managers/LevelManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/pontos-de-atencao.md",
+   "target": "file:Assets/Scripts/Managers/GameManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/pontos-de-atencao.md",
+   "target": "file:Assets/Scripts/UI/MenuPanelUI.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/pontos-de-atencao.md",
+   "target": "file:Assets/Scripts/Managers/CameraManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/pontos-de-atencao.md",
+   "target": "file:Assets/Scripts/Managers/TutorialManager.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/pontos-de-atencao.md",
+   "target": "file:Assets/Scripts/Utils/MoveDollyTarget.cs",
+   "type": "documents",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/README.md",
+   "target": "document:docs/contexto/contexto.md",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/README.md",
+   "target": "document:docs/contexto/pontos-de-atencao.md",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/README.md",
+   "target": "document:docs/contexto/dead-code.md",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/dead-code.md",
+   "target": "document:docs/contexto/pontos-de-atencao.md",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/plano-distribuicao.md",
+   "target": "document:docs/contexto/dead-code.md",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/plano-distribuicao.md",
+   "target": "document:docs/contexto/contexto.md",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  },
+  {
+   "source": "document:docs/contexto/contexto.md",
+   "target": "document:docs/contexto/pontos-de-atencao.md",
+   "type": "related",
+   "direction": "forward",
+   "weight": 0.5
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "LetCook",
+  "description": "Let's Cook é um serious game em Unity (2023) para indução emocional controlada em um experimento de laboratório: o participante cozinha em cooperação com um assistente de IA cujo perfil de comportamento (facilitador, neutro ou detrator) é a variável independente.",
+  "languages": [
+    "csharp",
+    "inputactions",
+    "json",
+    "markdown",
+    "shadergraph",
+    "shell"
+  ],
+  "frameworks": [
+    "Unity 6",
+    "Universal Render Pipeline (URP)",
+    "Cinemachine",
+    "Input System",
+    "AI Navigation",
+    "UGUI",
+    "ProBuilder"
+  ]
+}

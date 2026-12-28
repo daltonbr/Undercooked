@@ -1,0 +1,1446 @@
+{
+  "nodes": [
+    {
+      "id": "file:Assets/EmojiGridHandler.cs",
+      "type": "file",
+      "name": "EmojiGridHandler.cs",
+      "filePath": "Assets/EmojiGridHandler.cs",
+      "summary": "Controla o painel EmojiGrid: o participante arrasta o marcador para indicar seu estado emocional e a posição é repassada ao registro em CSV.",
+      "tags": [
+        "emoji-grid",
+        "coleta-emocional",
+        "ui",
+        "unity"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/EmojiGridHandler.cs:EmojiGridHandler",
+      "type": "class",
+      "name": "EmojiGridHandler",
+      "filePath": "Assets/EmojiGridHandler.cs",
+      "lineRange": [
+        7,
+        39
+      ],
+      "summary": "MonoBehaviour que acompanha o mouse dentro da área do EmojiGrid, move o marcador e guarda a última posição no DatabaseToCsv.",
+      "tags": [
+        "component",
+        "emoji-grid",
+        "input-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/EmojiGridHandler.cs:Update",
+      "type": "function",
+      "name": "Update",
+      "filePath": "Assets/EmojiGridHandler.cs",
+      "lineRange": [
+        28,
+        38
+      ],
+      "summary": "A cada frame, enquanto o botão do mouse está pressionado dentro dos limites, move o marcador e salva a posição.",
+      "tags": [
+        "input-handler",
+        "event-handler",
+        "emoji-grid"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/LastScoreController.cs",
+      "type": "file",
+      "name": "LastScoreController.cs",
+      "filePath": "Assets/LastScoreController.cs",
+      "summary": "Exibe as pontuações das fases anteriores e, ao fim das fases, um painel final com o placar das 10 fases.",
+      "tags": [
+        "ui",
+        "pontuacao",
+        "component",
+        "unity"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/LastScoreController.cs:LastScoreController",
+      "type": "class",
+      "name": "LastScoreController",
+      "filePath": "Assets/LastScoreController.cs",
+      "lineRange": [
+        9,
+        82
+      ],
+      "summary": "MonoBehaviour que lê os LevelData do LevelManager e preenche os textos de placar recente e final.",
+      "tags": [
+        "component",
+        "pontuacao",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/LastScoreController.cs:ShowLastScores",
+      "type": "function",
+      "name": "ShowLastScores",
+      "filePath": "Assets/LastScoreController.cs",
+      "lineRange": [
+        32,
+        53
+      ],
+      "summary": "Mostra o score das duas últimas fases jogadas e aciona o placar final depois da fase 10.",
+      "tags": [
+        "pontuacao",
+        "ui",
+        "leitura-de-nivel"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/LastScoreController.cs:GetTop10Scores",
+      "type": "function",
+      "name": "GetTop10Scores",
+      "filePath": "Assets/LastScoreController.cs",
+      "lineRange": [
+        61,
+        81
+      ],
+      "summary": "Monta em duas colunas a tabela com o score das fases 1 a 10 e abre o painel de encerramento.",
+      "tags": [
+        "pontuacao",
+        "ui",
+        "formatacao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/DataExport.cs",
+      "type": "file",
+      "name": "DataExport.cs",
+      "filePath": "Assets/Scripts/DataExport.cs",
+      "summary": "Define onde os arquivos da sessão são gravados e como chegam ao pesquisador: pasta local no Editor, persistentDataPath e download pelo navegador no WebGL.",
+      "tags": [
+        "exportacao",
+        "webgl",
+        "utility",
+        "persistencia"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Usa compilação condicional e DllImport(\"__Internal\") para chamar uma função JavaScript do plugin WebGL."
+    },
+    {
+      "id": "class:Assets/Scripts/DataExport.cs:DataExport",
+      "type": "class",
+      "name": "DataExport",
+      "filePath": "Assets/Scripts/DataExport.cs",
+      "lineRange": [
+        11,
+        42
+      ],
+      "summary": "Classe estática que resolve a pasta de resultados e dispara o download de arquivos.",
+      "tags": [
+        "utility",
+        "exportacao",
+        "webgl"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/DataExport.cs:ResultsFolder",
+      "type": "function",
+      "name": "ResultsFolder",
+      "filePath": "Assets/Scripts/DataExport.cs",
+      "lineRange": [
+        18,
+        27
+      ],
+      "summary": "Retorna e cria a pasta de resultados conforme a plataforma.",
+      "tags": [
+        "utility",
+        "sistema-de-arquivos",
+        "webgl"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/DataExport.cs:DownloadFile",
+      "type": "function",
+      "name": "DownloadFile",
+      "filePath": "Assets/Scripts/DataExport.cs",
+      "lineRange": [
+        29,
+        41
+      ],
+      "summary": "Lê o arquivo e pede o download ao navegador no WebGL; fora dele, apenas registra em log.",
+      "tags": [
+        "exportacao",
+        "webgl",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "type": "file",
+      "name": "DatabaseToCsv.cs",
+      "filePath": "Assets/Scripts/DatabaseToCsv.cs",
+      "summary": "Armazenamento central dos dados do experimento: acumula pontuação, perfil do assistente, pedidos de ajuda, EmojiGrid, SAM e PANAS e grava tudo em CSV.",
+      "tags": [
+        "data-model",
+        "persistencia",
+        "csv",
+        "experimento",
+        "singleton"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:Assets/Scripts/DatabaseToCsv.cs:DatabaseToCsv",
+      "type": "class",
+      "name": "DatabaseToCsv",
+      "filePath": "Assets/Scripts/DatabaseToCsv.cs",
+      "lineRange": [
+        10,
+        341
+      ],
+      "summary": "ScriptableObject singleton que guarda o estado da sessão, assina a entrega de pedidos e escreve os CSVs de fases e de PANAS.",
+      "tags": [
+        "singleton",
+        "persistencia",
+        "csv",
+        "experimento"
+      ],
+      "complexity": "complex",
+      "languageNotes": "ScriptableObject como singleton preserva o estado entre cenas e recompilações no Play Mode."
+    },
+    {
+      "id": "function:Assets/Scripts/DatabaseToCsv.cs:GetInstance",
+      "type": "function",
+      "name": "GetInstance",
+      "filePath": "Assets/Scripts/DatabaseToCsv.cs",
+      "lineRange": [
+        48,
+        63
+      ],
+      "summary": "Localiza ou cria a instância única e inicializa a assinatura de eventos.",
+      "tags": [
+        "singleton",
+        "factory",
+        "inicializacao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/DatabaseToCsv.cs:getAssistantModel",
+      "type": "function",
+      "name": "getAssistantModel",
+      "filePath": "Assets/Scripts/DatabaseToCsv.cs",
+      "lineRange": [
+        147,
+        160
+      ],
+      "summary": "Serializa apelido, velocidade, probabilidade de dormir, jogos disponíveis e personalidade do assistente.",
+      "tags": [
+        "serialization",
+        "assistente",
+        "csv"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/DatabaseToCsv.cs:writePanas",
+      "type": "function",
+      "name": "writePanas",
+      "filePath": "Assets/Scripts/DatabaseToCsv.cs",
+      "lineRange": [
+        168,
+        180
+      ],
+      "summary": "Grava uma linha com as perguntas e respostas PANAS da página atual e sincroniza o armazenamento.",
+      "tags": [
+        "panas",
+        "csv",
+        "persistencia"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/DatabaseToCsv.cs:writeLines",
+      "type": "function",
+      "name": "writeLines",
+      "filePath": "Assets/Scripts/DatabaseToCsv.cs",
+      "lineRange": [
+        204,
+        240
+      ],
+      "summary": "Escreve os resultados da fase no CSV, com uma linha por pedido feito ao assistente (ou só o prefixo quando não houve pedidos).",
+      "tags": [
+        "csv",
+        "serialization",
+        "experimento"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/DatabaseToCsv.cs:HandleOrderDelivered",
+      "type": "function",
+      "name": "HandleOrderDelivered",
+      "filePath": "Assets/Scripts/DatabaseToCsv.cs",
+      "lineRange": [
+        259,
+        271
+      ],
+      "summary": "Handler do evento de pedido entregue: incrementa o total de entregas e registra o perfil do assistente em log.",
+      "tags": [
+        "event-handler",
+        "pedido",
+        "logging"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/DatabaseToCsv.cs:calculateY_EmojiGrid",
+      "type": "function",
+      "name": "calculateY_EmojiGrid",
+      "filePath": "Assets/Scripts/DatabaseToCsv.cs",
+      "lineRange": [
+        313,
+        322
+      ],
+      "summary": "Converte a coordenada vertical de tela do EmojiGrid para uma escala percentual.",
+      "tags": [
+        "emoji-grid",
+        "normalizacao",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/DebugUndercooked.cs",
+      "type": "file",
+      "name": "DebugUndercooked.cs",
+      "filePath": "Assets/Scripts/DebugUndercooked.cs",
+      "summary": "Utilitário de depuração que imprime qualquer objeto como JSON no console.",
+      "tags": [
+        "utility",
+        "debug",
+        "logging"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/DebugUndercooked.cs:DebugUndercooked",
+      "type": "class",
+      "name": "DebugUndercooked",
+      "filePath": "Assets/Scripts/DebugUndercooked.cs",
+      "lineRange": [
+        18,
+        26
+      ],
+      "summary": "Classe auxiliar com o método estático DumpToConsole para inspeção de objetos.",
+      "tags": [
+        "utility",
+        "debug",
+        "serialization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/FileManager.cs",
+      "type": "file",
+      "name": "FileManager.cs",
+      "filePath": "Assets/Scripts/FileManager.cs",
+      "summary": "Encapsula a escrita de um arquivo de texto da sessão, incluindo a sincronização com o IndexedDB no WebGL.",
+      "tags": [
+        "utility",
+        "sistema-de-arquivos",
+        "webgl",
+        "persistencia"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "DllImport(\"__Internal\") liga o C# à função JavaScript JS_FileSystem_Sync; a chamada em FlushToStorage fica restrita ao build WebGL."
+    },
+    {
+      "id": "class:Assets/Scripts/FileManager.cs:FileManager",
+      "type": "class",
+      "name": "FileManager",
+      "filePath": "Assets/Scripts/FileManager.cs",
+      "lineRange": [
+        8,
+        99
+      ],
+      "summary": "Cria o arquivo se necessário, acrescenta linhas, fornece um TextWriter e sincroniza o sistema de arquivos virtual.",
+      "tags": [
+        "utility",
+        "sistema-de-arquivos",
+        "persistencia"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/FileManager.cs:writeLineInWeb",
+      "type": "function",
+      "name": "writeLineInWeb",
+      "filePath": "Assets/Scripts/FileManager.cs",
+      "lineRange": [
+        39,
+        68
+      ],
+      "summary": "Variante de escrita com tratamento de exceção que cria o arquivo ou anexa o texto.",
+      "tags": [
+        "sistema-de-arquivos",
+        "webgl",
+        "tratamento-de-erro"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/LogToFile.cs",
+      "type": "file",
+      "name": "LogToFile.cs",
+      "filePath": "Assets/Scripts/LogToFile.cs",
+      "summary": "Redireciona as mensagens do console do Unity para um arquivo de log da sessão.",
+      "tags": [
+        "logging",
+        "persistencia",
+        "component",
+        "unity"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/LogToFile.cs:LogToFile",
+      "type": "class",
+      "name": "LogToFile",
+      "filePath": "Assets/Scripts/LogToFile.cs",
+      "lineRange": [
+        6,
+        48
+      ],
+      "summary": "MonoBehaviour persistente entre cenas que assina Application.logMessageReceived e grava cada mensagem.",
+      "tags": [
+        "logging",
+        "event-handler",
+        "component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/LogToFile.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/LogToFile.cs",
+      "lineRange": [
+        12,
+        21
+      ],
+      "summary": "Gera o timestamp, cria o arquivo de log na pasta de resultados e mantém o objeto entre cenas.",
+      "tags": [
+        "inicializacao",
+        "logging",
+        "persistencia"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Managers/LevelManager.cs",
+      "type": "file",
+      "name": "LevelManager.cs",
+      "filePath": "Assets/Scripts/Managers/LevelManager.cs",
+      "summary": "Gerencia a progressão do experimento: carrega os LevelData, controla o índice da fase atual e troca as cenas do fluxo.",
+      "tags": [
+        "service",
+        "navegacao-de-cenas",
+        "singleton",
+        "progressao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Managers/LevelManager.cs:LevelManager",
+      "type": "class",
+      "name": "LevelManager",
+      "filePath": "Assets/Scripts/Managers/LevelManager.cs",
+      "lineRange": [
+        12,
+        178
+      ],
+      "summary": "ScriptableObject singleton com os 12 níveis (treino, 10 fases e treino final), avanço de fase e carregamento das cenas.",
+      "tags": [
+        "singleton",
+        "navegacao-de-cenas",
+        "progressao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/LevelManager.cs:StartLevels",
+      "type": "function",
+      "name": "StartLevels",
+      "filePath": "Assets/Scripts/Managers/LevelManager.cs",
+      "lineRange": [
+        28,
+        57
+      ],
+      "summary": "Carrega os LevelData de Resources e monta o vetor ordenado de fases.",
+      "tags": [
+        "inicializacao",
+        "dados-de-nivel",
+        "factory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/LevelManager.cs:GetInstance",
+      "type": "function",
+      "name": "GetInstance",
+      "filePath": "Assets/Scripts/Managers/LevelManager.cs",
+      "lineRange": [
+        58,
+        74
+      ],
+      "summary": "Retorna a instância única, criando e inicializando os níveis quando preciso.",
+      "tags": [
+        "singleton",
+        "factory",
+        "inicializacao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/LevelManager.cs:LoadGameScene",
+      "type": "function",
+      "name": "LoadGameScene",
+      "filePath": "Assets/Scripts/Managers/LevelManager.cs",
+      "lineRange": [
+        107,
+        128
+      ],
+      "summary": "Limpa os dados da fase no DatabaseToCsv, registra o índice atual e carrega a cena de jogo ou de treino.",
+      "tags": [
+        "navegacao-de-cenas",
+        "progressao",
+        "experimento"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/LevelManager.cs:goToNextLevel",
+      "type": "function",
+      "name": "goToNextLevel",
+      "filePath": "Assets/Scripts/Managers/LevelManager.cs",
+      "lineRange": [
+        164,
+        173
+      ],
+      "summary": "Avança o índice e o nível atual, sinalizando o fim do jogo após a fase 10.",
+      "tags": [
+        "progressao",
+        "dados-de-nivel",
+        "navegacao"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Managers/PanasUI.cs",
+      "type": "file",
+      "name": "PanasUI.cs",
+      "filePath": "Assets/Scripts/Managers/PanasUI.cs",
+      "summary": "Interface do questionário PANAS: lê as respostas marcadas em cada página, grava no CSV e encerra a sessão na última.",
+      "tags": [
+        "panas",
+        "questionario",
+        "ui",
+        "experimento"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Managers/PanasUI.cs:CurrentAnswer",
+      "type": "class",
+      "name": "CurrentAnswer",
+      "filePath": "Assets/Scripts/Managers/PanasUI.cs",
+      "lineRange": [
+        8,
+        11
+      ],
+      "summary": "Estrutura simples com o texto da pergunta PANAS e o índice da resposta escolhida.",
+      "tags": [
+        "data-model",
+        "panas",
+        "type-definition"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Managers/PanasUI.cs:PanasUI",
+      "type": "class",
+      "name": "PanasUI",
+      "filePath": "Assets/Scripts/Managers/PanasUI.cs",
+      "lineRange": [
+        14,
+        78
+      ],
+      "summary": "MonoBehaviour que pagina o PANAS e, no painel final, grava o rodapé, oferece o download dos CSVs e volta ao menu.",
+      "tags": [
+        "component",
+        "panas",
+        "questionario"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/PanasUI.cs:GetQuestion",
+      "type": "function",
+      "name": "GetQuestion",
+      "filePath": "Assets/Scripts/Managers/PanasUI.cs",
+      "lineRange": [
+        33,
+        49
+      ],
+      "summary": "Extrai da hierarquia de UI o enunciado e o Toggle marcado de um grupo de pergunta.",
+      "tags": [
+        "panas",
+        "ui",
+        "parsing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Managers/PanasUI.cs:NextPage",
+      "type": "function",
+      "name": "NextPage",
+      "filePath": "Assets/Scripts/Managers/PanasUI.cs",
+      "lineRange": [
+        51,
+        70
+      ],
+      "summary": "Salva a página atual e avança; na última, finaliza os arquivos, dispara o download e carrega o menu.",
+      "tags": [
+        "panas",
+        "navegacao",
+        "persistencia"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:Assets/Scripts/Player/BemMalHandler.cs",
+      "type": "file",
+      "name": "BemMalHandler.cs",
+      "filePath": "Assets/Scripts/Player/BemMalHandler.cs",
+      "summary": "Painel com dois sliders (bem e mal) para o autorrelato do participante, que repassa os valores ao MenuPanelUI para fechar o painel.",
+      "tags": [
+        "autorrelato",
+        "ui",
+        "coleta-emocional",
+        "component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:Assets/Scripts/Player/BemMalHandler.cs:BemMalHandler",
+      "type": "class",
+      "name": "BemMalHandler",
+      "filePath": "Assets/Scripts/Player/BemMalHandler.cs",
+      "lineRange": [
+        11,
+        51
+      ],
+      "summary": "MonoBehaviour que lê os sliders bom e mal; os valores são apenas registrados em log, pois o MenuPanelUI não os persiste.",
+      "tags": [
+        "component",
+        "autorrelato",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Player/SamHandler.cs",
+      "type": "file",
+      "name": "SamHandler.cs",
+      "filePath": "Assets/Scripts/Player/SamHandler.cs",
+      "summary": "Painel SAM (Self-Assessment Manikin): captura valência e ativação pelo mouse, converte para a escala de 1 a 9 e envia ao registro.",
+      "tags": [
+        "sam",
+        "coleta-emocional",
+        "ui",
+        "experimento"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Player/SamHandler.cs:SamHandler",
+      "type": "class",
+      "name": "SamHandler",
+      "filePath": "Assets/Scripts/Player/SamHandler.cs",
+      "lineRange": [
+        10,
+        80
+      ],
+      "summary": "MonoBehaviour que move os marcadores de valência e ativação e envia os valores ao DatabaseToCsv.",
+      "tags": [
+        "component",
+        "sam",
+        "input-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/SamHandler.cs:calculateX_Sam",
+      "type": "function",
+      "name": "calculateX_Sam",
+      "filePath": "Assets/Scripts/Player/SamHandler.cs",
+      "lineRange": [
+        44,
+        53
+      ],
+      "summary": "Converte a posição horizontal do clique em um valor inteiro limitado entre 1 e 9.",
+      "tags": [
+        "normalizacao",
+        "sam",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/SamHandler.cs:Update",
+      "type": "function",
+      "name": "Update",
+      "filePath": "Assets/Scripts/Player/SamHandler.cs",
+      "lineRange": [
+        56,
+        79
+      ],
+      "summary": "Detecta o arraste nas áreas de ativação e valência, posiciona os marcadores e atualiza os valores.",
+      "tags": [
+        "input-handler",
+        "sam",
+        "event-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/Player/TutorialHandler.cs",
+      "type": "file",
+      "name": "TutorialHandler.cs",
+      "filePath": "Assets/Scripts/Player/TutorialHandler.cs",
+      "summary": "Controla o tutorial escrito em páginas, navegável por teclado, e leva à seleção de assistente ao final.",
+      "tags": [
+        "tutorial",
+        "ui",
+        "input-handler",
+        "navegacao"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:Assets/Scripts/Player/TutorialHandler.cs:TutorialHandler",
+      "type": "class",
+      "name": "TutorialHandler",
+      "filePath": "Assets/Scripts/Player/TutorialHandler.cs",
+      "lineRange": [
+        7,
+        101
+      ],
+      "summary": "MonoBehaviour que usa o Input System para avançar e voltar páginas com som de clique.",
+      "tags": [
+        "component",
+        "tutorial",
+        "input-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/TutorialHandler.cs:HandleEnterTutorial",
+      "type": "function",
+      "name": "HandleEnterTutorial",
+      "filePath": "Assets/Scripts/Player/TutorialHandler.cs",
+      "lineRange": [
+        29,
+        43
+      ],
+      "summary": "Avança a página ao pressionar Enter ou Espaço.",
+      "tags": [
+        "event-handler",
+        "input-handler",
+        "tutorial"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/TutorialHandler.cs:HandleMoveTutorial",
+      "type": "function",
+      "name": "HandleMoveTutorial",
+      "filePath": "Assets/Scripts/Player/TutorialHandler.cs",
+      "lineRange": [
+        45,
+        59
+      ],
+      "summary": "Navega entre páginas pelas teclas A e D.",
+      "tags": [
+        "event-handler",
+        "input-handler",
+        "tutorial"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/TutorialHandler.cs:NextPage",
+      "type": "function",
+      "name": "NextPage",
+      "filePath": "Assets/Scripts/Player/TutorialHandler.cs",
+      "lineRange": [
+        62,
+        79
+      ],
+      "summary": "Exibe a próxima página ou segue para a seleção de assistente na última.",
+      "tags": [
+        "tutorial",
+        "navegacao",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/Player/TutorialHandler.cs:PreviousPage",
+      "type": "function",
+      "name": "PreviousPage",
+      "filePath": "Assets/Scripts/Player/TutorialHandler.cs",
+      "lineRange": [
+        81,
+        92
+      ],
+      "summary": "Volta uma página, sem passar da primeira.",
+      "tags": [
+        "tutorial",
+        "navegacao",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:Assets/Scripts/UI/MenuPanelUI.cs",
+      "type": "file",
+      "name": "MenuPanelUI.cs",
+      "filePath": "Assets/Scripts/UI/MenuPanelUI.cs",
+      "summary": "Hub da interface de menus: pausa, fim de fase com estrelas, TCLE, sequência de coleta emocional (EmojiGrid, SAM, bem/mal) e transições entre cenas.",
+      "tags": [
+        "ui",
+        "menu",
+        "navegacao",
+        "component",
+        "experimento"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:Assets/Scripts/UI/MenuPanelUI.cs:MenuPanelUI",
+      "type": "class",
+      "name": "MenuPanelUI",
+      "filePath": "Assets/Scripts/UI/MenuPanelUI.cs",
+      "lineRange": [
+        14,
+        410
+      ],
+      "summary": "Singleton de UI com handlers estáticos ligados aos botões que orquestram painéis, gravação dos dados e mudança de fase.",
+      "tags": [
+        "singleton",
+        "component",
+        "event-handler",
+        "menu"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Os handlers estáticos acessam os campos serializados por meio de Instance, herdada de Singleton<MenuPanelUI>."
+    },
+    {
+      "id": "function:Assets/Scripts/UI/MenuPanelUI.cs:Awake",
+      "type": "function",
+      "name": "Awake",
+      "filePath": "Assets/Scripts/UI/MenuPanelUI.cs",
+      "lineRange": [
+        79,
+        108
+      ],
+      "summary": "Obtém os CanvasGroup dos menus e, no Editor, valida as referências da UI.",
+      "tags": [
+        "inicializacao",
+        "validation",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/MenuPanelUI.cs:SendEmojigridToDatabase",
+      "type": "function",
+      "name": "SendEmojigridToDatabase",
+      "filePath": "Assets/Scripts/UI/MenuPanelUI.cs",
+      "lineRange": [
+        178,
+        203
+      ],
+      "summary": "Fecha os painéis de humor, grava a fase no CSV e segue para o próximo nível ou para a tela de estrelas.",
+      "tags": [
+        "persistencia",
+        "event-handler",
+        "experimento"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/MenuPanelUI.cs:NextLevel",
+      "type": "function",
+      "name": "NextLevel",
+      "filePath": "Assets/Scripts/UI/MenuPanelUI.cs",
+      "lineRange": [
+        205,
+        219
+      ],
+      "summary": "Decide entre abrir o tutorial de treino ou a seleção de assistente.",
+      "tags": [
+        "navegacao",
+        "progressao",
+        "event-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/MenuPanelUI.cs:OpenPause",
+      "type": "function",
+      "name": "OpenPause",
+      "filePath": "Assets/Scripts/UI/MenuPanelUI.cs",
+      "lineRange": [
+        307,
+        319
+      ],
+      "summary": "Congela o tempo e exibe o menu de pausa com animação.",
+      "tags": [
+        "pausa",
+        "ui",
+        "event-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/MenuPanelUI.cs:PauseUnpause",
+      "type": "function",
+      "name": "PauseUnpause",
+      "filePath": "Assets/Scripts/UI/MenuPanelUI.cs",
+      "lineRange": [
+        322,
+        332
+      ],
+      "summary": "Alterna entre pausar e retomar o jogo.",
+      "tags": [
+        "pausa",
+        "ui",
+        "event-handler"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/MenuPanelUI.cs:GameOverMenu",
+      "type": "function",
+      "name": "GameOverMenu",
+      "filePath": "Assets/Scripts/UI/MenuPanelUI.cs",
+      "lineRange": [
+        334,
+        364
+      ],
+      "summary": "Abre ou fecha o menu de fim de fase, controlando o tempo de jogo e as estrelas.",
+      "tags": [
+        "ui",
+        "menu",
+        "event-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:Assets/Scripts/UI/MenuPanelUI.cs:UpdateStars",
+      "type": "function",
+      "name": "UpdateStars",
+      "filePath": "Assets/Scripts/UI/MenuPanelUI.cs",
+      "lineRange": [
+        367,
+        409
+      ],
+      "summary": "Exibe as metas e a pontuação e anima de zero a três estrelas conforme o score.",
+      "tags": [
+        "pontuacao",
+        "animacao",
+        "ui"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "function:Assets/EmojiGridHandler.cs:Update",
+      "target": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/LastScoreController.cs:ShowLastScores",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:GetInstance",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/LastScoreController.cs:GetTop10Scores",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:GetInstance",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "target": "function:Assets/Scripts/DataExport.cs:ResultsFolder",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "target": "function:Assets/Scripts/DataExport.cs:DownloadFile",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "target": "class:Assets/Scripts/FileManager.cs:FileManager",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/LogToFile.cs:Awake",
+      "target": "function:Assets/Scripts/DataExport.cs:ResultsFolder",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/LogToFile.cs:Awake",
+      "target": "class:Assets/Scripts/FileManager.cs:FileManager",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/LevelManager.cs:StartLevels",
+      "target": "class:Assets/Scripts/DebugUndercooked.cs:DebugUndercooked",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/LevelManager.cs:LoadGameScene",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:GetInstance",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/PanasUI.cs:NextPage",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:writePanas",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/PanasUI.cs:NextPage",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:GetInstance",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/Managers/PanasUI.cs:NextPage",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:GetInstance",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Player/BemMalHandler.cs",
+      "target": "file:Assets/Scripts/UI/MenuPanelUI.cs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Player/SamHandler.cs",
+      "target": "function:Assets/Scripts/UI/MenuPanelUI.cs:SendEmojigridToDatabase",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Player/SamHandler.cs",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:GetInstance",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/Player/TutorialHandler.cs",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:GetInstance",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:Assets/Scripts/UI/MenuPanelUI.cs:SendEmojigridToDatabase",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:GetInstance",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/UI/MenuPanelUI.cs",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:GetInstance",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "target": "file:Assets/Scripts/Managers/OrderManager.cs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "target": "file:Assets/Scripts/AssistentModel.cs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:Assets/EmojiGridHandler.cs",
+      "target": "class:Assets/EmojiGridHandler.cs:EmojiGridHandler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/EmojiGridHandler.cs",
+      "target": "function:Assets/EmojiGridHandler.cs:Update",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/LastScoreController.cs",
+      "target": "class:Assets/LastScoreController.cs:LastScoreController",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/LastScoreController.cs",
+      "target": "function:Assets/LastScoreController.cs:ShowLastScores",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/LastScoreController.cs",
+      "target": "function:Assets/LastScoreController.cs:GetTop10Scores",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DataExport.cs",
+      "target": "class:Assets/Scripts/DataExport.cs:DataExport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DataExport.cs",
+      "target": "function:Assets/Scripts/DataExport.cs:ResultsFolder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DataExport.cs",
+      "target": "function:Assets/Scripts/DataExport.cs:DownloadFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "target": "class:Assets/Scripts/DatabaseToCsv.cs:DatabaseToCsv",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:GetInstance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:getAssistantModel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:writePanas",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:writeLines",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:HandleOrderDelivered",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DatabaseToCsv.cs",
+      "target": "function:Assets/Scripts/DatabaseToCsv.cs:calculateY_EmojiGrid",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/DebugUndercooked.cs",
+      "target": "class:Assets/Scripts/DebugUndercooked.cs:DebugUndercooked",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/FileManager.cs",
+      "target": "class:Assets/Scripts/FileManager.cs:FileManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/FileManager.cs",
+      "target": "function:Assets/Scripts/FileManager.cs:writeLineInWeb",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/LogToFile.cs",
+      "target": "class:Assets/Scripts/LogToFile.cs:LogToFile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/LogToFile.cs",
+      "target": "function:Assets/Scripts/LogToFile.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/LevelManager.cs",
+      "target": "class:Assets/Scripts/Managers/LevelManager.cs:LevelManager",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/LevelManager.cs",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:StartLevels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/LevelManager.cs",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:GetInstance",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/LevelManager.cs",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:LoadGameScene",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/LevelManager.cs",
+      "target": "function:Assets/Scripts/Managers/LevelManager.cs:goToNextLevel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/PanasUI.cs",
+      "target": "class:Assets/Scripts/Managers/PanasUI.cs:CurrentAnswer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/PanasUI.cs",
+      "target": "class:Assets/Scripts/Managers/PanasUI.cs:PanasUI",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/PanasUI.cs",
+      "target": "function:Assets/Scripts/Managers/PanasUI.cs:GetQuestion",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Managers/PanasUI.cs",
+      "target": "function:Assets/Scripts/Managers/PanasUI.cs:NextPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/BemMalHandler.cs",
+      "target": "class:Assets/Scripts/Player/BemMalHandler.cs:BemMalHandler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/SamHandler.cs",
+      "target": "class:Assets/Scripts/Player/SamHandler.cs:SamHandler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/SamHandler.cs",
+      "target": "function:Assets/Scripts/Player/SamHandler.cs:calculateX_Sam",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/SamHandler.cs",
+      "target": "function:Assets/Scripts/Player/SamHandler.cs:Update",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/TutorialHandler.cs",
+      "target": "class:Assets/Scripts/Player/TutorialHandler.cs:TutorialHandler",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/TutorialHandler.cs",
+      "target": "function:Assets/Scripts/Player/TutorialHandler.cs:HandleEnterTutorial",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/TutorialHandler.cs",
+      "target": "function:Assets/Scripts/Player/TutorialHandler.cs:HandleMoveTutorial",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/TutorialHandler.cs",
+      "target": "function:Assets/Scripts/Player/TutorialHandler.cs:NextPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/Player/TutorialHandler.cs",
+      "target": "function:Assets/Scripts/Player/TutorialHandler.cs:PreviousPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/MenuPanelUI.cs",
+      "target": "class:Assets/Scripts/UI/MenuPanelUI.cs:MenuPanelUI",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/MenuPanelUI.cs",
+      "target": "function:Assets/Scripts/UI/MenuPanelUI.cs:Awake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/MenuPanelUI.cs",
+      "target": "function:Assets/Scripts/UI/MenuPanelUI.cs:SendEmojigridToDatabase",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/MenuPanelUI.cs",
+      "target": "function:Assets/Scripts/UI/MenuPanelUI.cs:NextLevel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/MenuPanelUI.cs",
+      "target": "function:Assets/Scripts/UI/MenuPanelUI.cs:OpenPause",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/MenuPanelUI.cs",
+      "target": "function:Assets/Scripts/UI/MenuPanelUI.cs:PauseUnpause",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/MenuPanelUI.cs",
+      "target": "function:Assets/Scripts/UI/MenuPanelUI.cs:GameOverMenu",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:Assets/Scripts/UI/MenuPanelUI.cs",
+      "target": "function:Assets/Scripts/UI/MenuPanelUI.cs:UpdateStars",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}
